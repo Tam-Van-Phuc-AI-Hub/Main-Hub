@@ -3,302 +3,508 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tối Ưu Công Việc - Tâm Vạn Phúc</title>
-    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+    <title>Tối Ưu Công Việc & An Lạc - Tâm Vạn Phúc</title>
+    <link rel="icon" href="https://via.placeholder.com/32/4CAF50/ffffff?text=TVP" type="image/x-icon">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <style>
+        /* Basic Resets & Global Styles */
         :root {
-            --primary-color: #4CAF50; /* Green for growth, balance */
-            --secondary-color: #2196F3; /* Blue for trust, professionalism */
-            --text-color: #333;
-            --light-bg: #f8f8f8;
-            --dark-bg: #ffffff;
-            --accent-color: #FFC107; /* Yellow for attention */
+            --primary-color: #4CAF50; /* Green - growth, calm, nature, balance */
+            --secondary-color: #2196F3; /* Blue - professionalism, trust, calm */
+            --accent-color: #FFC107; /* Amber/Yellow - energy, optimism */
+            --text-dark: #333;
+            --text-light: #555;
+            --bg-light: #f8f8f8;
+            --bg-dark: #eee;
+            --white: #ffffff;
+            --shadow: rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
         }
 
         body {
-            font-family: 'Quicksand', sans-serif;
-            margin: 0;
-            padding: 0;
-            background-color: var(--light-bg);
-            color: var(--text-color);
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
             line-height: 1.6;
-            scroll-behavior: smooth;
+            color: var(--text-dark);
+            background: var(--white);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
         }
 
         .container {
             max-width: 1200px;
             margin: 0 auto;
-            padding: 20px;
+            padding: 0 20px;
         }
 
-        header {
-            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
-            color: white;
-            padding: 80px 20px;
-            text-align: center;
-            position: relative;
-            overflow: hidden;
-            border-bottom-left-radius: 50% 20px;
-            border-bottom-right-radius: 50% 20px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        h1, h2, h3 {
+            margin-bottom: 1rem;
+            line-height: 1.2;
+            color: var(--text-dark);
         }
 
-        header::before {
-            content: '';
-            position: absolute;
-            top: -50px;
-            left: -50px;
-            width: 200px;
-            height: 200px;
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 50%;
-            transform: rotate(45deg);
+        h1 { font-size: 2.8rem; }
+        h2 { font-size: 2.2rem; }
+        h3 { font-size: 1.6rem; }
+
+        p {
+            margin-bottom: 1rem;
         }
 
-        header h1 {
-            font-size: 3em;
-            margin-bottom: 20px;
-            font-weight: 700;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
-        }
-
-        header p {
-            font-size: 1.4em;
-            max-width: 800px;
-            margin: 0 auto 40px auto;
-            font-weight: 400;
-        }
-
-        .cta-button {
-            display: inline-block;
-            background-color: var(--accent-color);
-            color: var(--text-color);
-            padding: 18px 35px;
-            border-radius: 50px;
+        a {
             text-decoration: none;
-            font-size: 1.2em;
-            font-weight: 700;
-            transition: all 0.3s ease;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
-            border: none;
-            cursor: pointer;
-        }
-
-        .cta-button:hover {
-            background-color: #f7a900;
-            transform: translateY(-3px);
-            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
-        }
-
-        section {
-            padding: 60px 20px;
-            text-align: center;
-            background-color: var(--dark-bg);
-            margin-bottom: 20px;
-            border-radius: 10px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
-        }
-
-        section:nth-of-type(even) {
-            background-color: var(--light-bg);
-        }
-
-        h2 {
-            font-size: 2.5em;
             color: var(--primary-color);
-            margin-bottom: 40px;
-            font-weight: 700;
         }
 
-        .features-grid, .benefits-list {
+        .text-center {
+            text-align: center;
+        }
+
+        .mt-4 {
+            margin-top: 2rem;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            border: none;
+        }
+
+        .primary-btn {
+            background: var(--primary-color);
+            color: var(--white);
+            box-shadow: 0 4px 15px rgba(76, 175, 80, 0.4);
+        }
+
+        .primary-btn:hover {
+            background: #43a047; /* Slightly darker green */
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(76, 175, 80, 0.6);
+        }
+
+        .secondary-btn {
+            background: var(--secondary-color);
+            color: var(--white);
+            box-shadow: 0 4px 15px rgba(33, 150, 243, 0.4);
+        }
+
+        .secondary-btn:hover {
+            background: #1e88e5; /* Slightly darker blue */
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(33, 150, 243, 0.6);
+        }
+
+        .hero-btn { /* A more prominent button for final CTA */
+            background: var(--accent-color);
+            color: var(--text-dark);
+            padding: 18px 35px;
+            font-size: 1.2rem;
+            box-shadow: 0 6px 20px rgba(255,193,7,0.4);
+        }
+
+        .hero-btn:hover {
+            background: #ffb300; /* Slightly darker amber */
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255,193,7,0.6);
+        }
+
+        /* Sections */
+        .section {
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .section.bg-light {
+            background: var(--bg-light);
+        }
+
+        .section.bg-primary {
+            background: var(--primary-color);
+            color: var(--white);
+        }
+        .section.bg-primary h2, .section.bg-primary p {
+            color: var(--white);
+        }
+
+
+        /* Header/Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://source.unsplash.com/1600x900/?productivity,meditation,zen') no-repeat center center/cover;
+            color: var(--white);
+            padding: 150px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            min-height: 60vh;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--white);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.6);
+        }
+
+        .hero .subtitle {
+            font-size: 1.4rem;
+            margin-bottom: 2.5rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            color: var(--white);
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+        }
+
+        /* Grid Layouts */
+        .grid-2 {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
             gap: 30px;
-            margin-top: 40px;
+            margin-top: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 3rem;
+        }
+
+        /* Problem/Solution Section */
+        .problem-card {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px var(--shadow);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
             text-align: left;
         }
 
-        .feature-item, .benefit-item {
-            background-color: white;
+        .problem-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .problem-card .icon {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            display: block; /* Ensures icon takes full width for centering (if needed) */
+            text-align: center;
+        }
+
+        .problem-card h3 {
+            color: var(--secondary-color);
+            font-size: 1.4rem;
+            text-align: center;
+        }
+        .problem-card p {
+            text-align: center;
+        }
+
+        .solution-intro {
+            font-size: 1.3rem;
+            margin-top: 4rem;
+            color: var(--text-light);
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+
+        /* Features Section */
+        .feature-item {
+            background: var(--white);
             padding: 30px;
             border-radius: 10px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            box-shadow: 0 5px 20px var(--shadow);
             transition: transform 0.3s ease, box-shadow 0.3s ease;
-            border-left: 5px solid var(--secondary-color);
+            text-align: left; /* Align text left within feature cards */
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start; /* Align icon and text to start */
         }
 
-        .feature-item:hover, .benefit-item:hover {
+        .feature-item:hover {
             transform: translateY(-5px);
-            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
         }
 
-        .feature-item h3, .benefit-item h3 {
+        .feature-item .icon {
+            font-size: 2.5rem;
             color: var(--secondary-color);
-            font-size: 1.5em;
-            margin-top: 0;
-            margin-bottom: 15px;
-            font-weight: 600;
+            margin-bottom: 1rem;
+            background: var(--bg-light);
+            padding: 15px;
+            border-radius: 50%;
+            display: inline-flex; /* Use inline-flex for proper centering if needed */
+            align-items: center;
+            justify-content: center;
         }
-        .benefit-item h3 {
+        .feature-item h3 {
+            color: var(--primary-color);
+            margin-bottom: 0.8rem;
+        }
+        .feature-item p {
+            color: var(--text-light);
+            font-size: 1rem;
+        }
+
+        /* Testimonials Section */
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 3rem;
+        }
+
+        .testimonial-card {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px var(--shadow);
+            text-align: left;
+        }
+        .testimonial-card p {
+            font-style: italic;
+            font-size: 1.1rem;
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+        }
+        .testimonial-card .author {
+            font-weight: 600;
             color: var(--primary-color);
         }
 
-        .feature-item p, .benefit-item p {
-            color: #555;
-        }
 
-        .testimonial {
-            background-color: var(--primary-color);
-            color: white;
-            padding: 60px 20px;
-            border-radius: 10px;
-            margin-top: 40px;
+        /* Final CTA Section */
+        .final-cta {
+            padding: 100px 0;
+            background: var(--primary-color);
         }
-
-        .testimonial p {
-            font-size: 1.6em;
-            font-style: italic;
+        .final-cta h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .final-cta p {
+            font-size: 1.2rem;
+            margin-bottom: 2.5rem;
             max-width: 800px;
-            margin: 0 auto 20px auto;
-            line-height: 1.4;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.8;
         }
 
-        .testimonial .author {
-            font-size: 1.2em;
-            font-weight: 600;
-            opacity: 0.9;
+
+        /* Footer */
+        .footer {
+            background: #333;
+            color: var(--white);
+            padding: 40px 0;
+            font-size: 0.9rem;
         }
 
-        footer {
-            background-color: #333;
-            color: white;
-            text-align: center;
-            padding: 30px 20px;
-            margin-top: 50px;
-            border-top-left-radius: 10px;
-            border-top-right-radius: 10px;
+        .footer p {
+            margin-bottom: 0.5rem;
+            color: #ccc;
         }
 
-        footer p {
-            margin: 0;
-            font-size: 0.9em;
-        }
-
+        /* Responsive Adjustments */
         @media (max-width: 768px) {
-            header h1 {
-                font-size: 2.2em;
+            h1 { font-size: 2.5rem; }
+            h2 { font-size: 1.8rem; }
+            h3 { font-size: 1.4rem; }
+
+            .hero {
+                padding: 100px 0;
+                min-height: 50vh;
             }
 
-            header p {
-                font-size: 1.1em;
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            .hero .subtitle {
+                font-size: 1.2rem;
             }
 
-            h2 {
-                font-size: 2em;
+            .btn {
+                padding: 12px 25px;
+                font-size: 1rem;
             }
 
-            .cta-button {
-                padding: 15px 25px;
-                font-size: 1.1em;
+            .section {
+                padding: 60px 0;
             }
 
-            .features-grid, .benefits-list {
+            .grid-2, .grid-3, .testimonial-grid {
                 grid-template-columns: 1fr;
             }
 
-            .testimonial p {
-                font-size: 1.2em;
+            .problem-card, .feature-item, .testimonial-card {
+                padding: 25px;
+            }
+
+            .final-cta {
+                padding: 80px 0;
+            }
+            .final-cta h2 {
+                font-size: 2rem;
+            }
+            .final-cta p {
+                font-size: 1.1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 { font-size: 2rem; }
+            h2 { font-size: 1.6rem; }
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            .hero .subtitle {
+                font-size: 1rem;
+            }
+            .btn {
+                padding: 10px 20px;
+                font-size: 0.9rem;
+            }
+            .hero-btn {
+                padding: 15px 30px;
+                font-size: 1rem;
             }
         }
     </style>
 </head>
 <body>
-    <header>
+    <!-- Header/Hero Section -->
+    <header class="hero">
         <div class="container">
-            <h1>Biến Áp Lực Thành Năng Suất: <br>Tối Ưu Hóa Công Việc Cùng Tâm Vạn Phúc</h1>
-            <p>Khám phá bí quyết làm việc thông minh hơn, không phải cực nhọc hơn, để đạt được mục tiêu và tận hưởng cuộc sống trọn vẹn. Nâng tầm hiệu suất của bạn ngay hôm nay!</p>
-            <a href="afl_b08327f13ac81560aef9d64707d0592420ac9cda" target="_blank" class="cta-button">Bắt Đầu Tối Ưu Ngay Hôm Nay!</a>
+            <h1>Chinh Phục Công Việc, Khám Phá An Lạc Thực Sự</h1>
+            <p class="subtitle">Hệ thống tối ưu công việc toàn diện từ Tâm Vạn Phúc giúp bạn làm việc hiệu quả hơn, giảm căng thẳng và tận hưởng cuộc sống trọn vẹn.</p>
+            <a href="afl_b08327f13ac81560aef9d64707d0592420ac9cda" class="btn primary-btn">Bắt Đầu Hành Trình Của Bạn Ngay!</a>
         </div>
     </header>
 
-    <main>
-        <section id="problems">
-            <div class="container">
-                <h2>Bạn có đang gặp phải những vấn đề này?</h2>
-                <div class="features-grid">
-                    <div class="feature-item">
-                        <h3>Mệt mỏi vì công việc chồng chất?</h3>
-                        <p>Bạn luôn cảm thấy thiếu thời gian, deadline dồn dập và không biết bắt đầu từ đâu?</p>
-                    </div>
-                    <div class="feature-item">
-                        <h3>Hiệu suất làm việc thấp?</h3>
-                        <p>Dù cố gắng nhiều nhưng kết quả không như mong đợi, dễ bị phân tâm và trì hoãn?</p>
-                    </div>
-                    <div class="feature-item">
-                        <h3>Căng thẳng vì thiếu cân bằng cuộc sống?</h3>
-                        <p>Công việc chiếm hết thời gian, không còn năng lượng cho gia đình, bạn bè và sở thích cá nhân?</p>
-                    </div>
-                    <div class="feature-item">
-                        <h3>Không nhìn thấy cơ hội phát triển?</h3>
-                        <p>Bạn loay hoay với những nhiệm vụ lặp đi lặp lại và cảm thấy sự nghiệp dậm chân tại chỗ?</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="solution">
-            <div class="container">
-                <h2>Giải pháp toàn diện từ Tâm Vạn Phúc</h2>
-                <p style="font-size: 1.2em; max-width: 900px; margin: 0 auto 50px auto;">Chương trình "Tối Ưu Công Việc" của Tâm Vạn Phúc sẽ trang bị cho bạn những công cụ, kỹ năng và tư duy cần thiết để làm chủ thời gian, tăng cường năng suất và đạt được sự cân bằng cuộc sống lý tưởng.</p>
-                <div class="benefits-list">
-                    <div class="benefit-item">
-                        <h3>Tiết kiệm thời gian mỗi ngày</h3>
-                        <p>Học cách sắp xếp công việc khoa học, loại bỏ lãng phí thời gian và hoàn thành nhiều hơn trong ít thời gian hơn.</p>
-                    </div>
-                    <div class="benefit-item">
-                        <h3>Giảm căng thẳng, tăng sự tập trung</h3>
-                        <p>Áp dụng các kỹ thuật quản lý năng lượng, kiểm soát căng thẳng để làm việc hiệu quả và tinh thần thoải mái.</p>
-                    </div>
-                    <div class="benefit-item">
-                        <h3>Đạt hiệu quả cao hơn trong mọi nhiệm vụ</h3>
-                        <p>Nắm vững phương pháp làm việc thông minh, tối ưu quy trình để tạo ra kết quả vượt trội.</p>
-                    </div>
-                    <div class="benefit-item">
-                        <h3>Cân bằng công việc và cuộc sống</h3>
-                        <p>Xây dựng ranh giới rõ ràng giữa công việc và cuộc sống cá nhân, tận hưởng thời gian chất lượng bên người thân.</p>
-                    </div>
-                    <div class="benefit-item">
-                        <h3>Nâng tầm sự nghiệp của bạn</h3>
-                        <p>Trở thành một người làm việc hiệu quả, được công nhận và mở ra nhiều cơ hội thăng tiến.</p>
-                    </div>
-                    <div class="benefit-item">
-                        <h3>Tạo lập thói quen làm việc bền vững</h3>
-                        <p>Phát triển các thói quen tích cực, giúp bạn duy trì hiệu suất cao trong dài hạn.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="testimonial">
-            <div class="container testimonial">
-                <p>"Kể từ khi áp dụng các phương pháp từ Tâm Vạn Phúc, tôi đã thấy sự thay đổi rõ rệt. Không chỉ hoàn thành công việc nhanh hơn, tôi còn có nhiều thời gian hơn cho gia đình và bản thân. Thật sự biết ơn!"</p>
-                <div class="author">- Nguyễn Thị Lan Anh, Quản lý Dự án</div>
-            </div>
-        </section>
-
-        <section id="cta-final">
-            <div class="container">
-                <h2>Đừng Để Sự Quá Tải Giữ Chân Bạn!</h2>
-                <p style="font-size: 1.2em; max-width: 800px; margin: 0 auto 40px auto;">Đã đến lúc chấm dứt vòng luẩn quẩn của công việc không ngừng và bắt đầu một hành trình làm việc hiệu quả, tràn đầy năng lượng. Tâm Vạn Phúc sẵn sàng đồng hành cùng bạn.</p>
-                <a href="afl_b08327f13ac81560aef9d64707d0592420ac9cda" target="_blank" class="cta-button">Khám Phá Giải Pháp Của Bạn Ngay!</a>
-            </div>
-        </section>
-    </main>
-
-    <footer>
+    <!-- Why Optimize Section (Problem/Solution) -->
+    <section class="section problem-solution">
         <div class="container">
+            <h2>Bạn có đang đối mặt với?</h2>
+            <div class="grid-2">
+                <div class="problem-card">
+                    <i class="icon fa-solid fa-hourglass-half"></i>
+                    <h3>Quá tải công việc, thiếu thời gian cá nhân</h3>
+                    <p>Cảm thấy mắc kẹt trong vòng xoáy deadline và email, ít thời gian cho bản thân và gia đình?</p>
+                </div>
+                <div class="problem-card">
+                    <i class="icon fa-solid fa-head-side-mask"></i>
+                    <h3>Stress và kiệt sức kéo dài</h3>
+                    <p>Áp lực công việc khiến bạn căng thẳng, mất ngủ và giảm sút năng lượng, khó tìm lại sự cân bằng?</p>
+                </div>
+                <div class="problem-card">
+                    <i class="icon fa-solid fa-chart-line"></i>
+                    <h3>Hiệu suất không như mong muốn</h3>
+                    <p>Dù làm việc chăm chỉ, kết quả vẫn chưa thực sự đột phá, bạn muốn tăng cường hiệu suất đáng kể?</p>
+                </div>
+                <div class="problem-card">
+                    <i class="icon fa-solid fa-leaf"></i>
+                    <h3>Thiếu đi sự an lạc trong công việc</h3>
+                    <p>Mong muốn tìm thấy niềm vui, sự tập trung và bình yên ngay trong quá trình làm việc hàng ngày của mình?</p>
+                </div>
+            </div>
+            <p class="solution-intro">Tâm Vạn Phúc mang đến giải pháp toàn diện để bạn không chỉ làm việc hiệu quả mà còn tìm thấy sự an lạc trong từng khoảnh khắc.</p>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="section features bg-light">
+        <div class="container">
+            <h2>Hệ Sinh Thái Tối Ưu Công Việc Toàn Diện</h2>
+            <div class="grid-3">
+                <div class="feature-item">
+                    <i class="icon fa-solid fa-clipboard-check"></i>
+                    <h3>Quản lý Nhiệm vụ Thông minh</h3>
+                    <p>Sắp xếp công việc khoa học, ưu tiên các tác vụ quan trọng và theo dõi tiến độ dễ dàng.</p>
+                </div>
+                <div class="feature-item">
+                    <i class="icon fa-solid fa-brain"></i>
+                    <h3>Kỹ Thuật Tập Trung Sâu</h3>
+                    <p>Khám phá các phương pháp giúp bạn duy trì sự tập trung cao độ, loại bỏ xao nhãng và hoàn thành công việc nhanh hơn.</p>
+                </div>
+                <div class="feature-item">
+                    <i class="icon fa-solid fa-balance-scale"></i>
+                    <h3>Cân Bằng Cuộc Sống & Công Việc</h3>
+                    <p>Hướng dẫn xây dựng thói quen lành mạnh, giúp bạn tái tạo năng lượng và dành thời gian chất lượng cho bản thân.</p>
+                </div>
+                <div class="feature-item">
+                    <i class="icon fa-solid fa-chart-simple"></i>
+                    <h3>Phân Tích & Cải Thiện Hiệu Suất</h3>
+                    <p>Theo dõi và đánh giá hiệu suất của bạn để liên tục tối ưu hóa quy trình làm việc.</p>
+                </div>
+                <div class="feature-item">
+                    <i class="icon fa-solid fa-users-line"></i>
+                    <h3>Cộng Đồng Hỗ Trợ & Chia Sẻ</h3>
+                    <p>Kết nối với những người cùng chí hướng, học hỏi kinh nghiệm và nhận sự động viên trên hành trình tối ưu.</p>
+                </div>
+                <div class="feature-item">
+                    <i class="icon fa-solid fa-heart-pulse"></i>
+                    <h3>An Lạc Từ Tâm</h3>
+                    <p>Tích hợp các kỹ thuật thiền định và chánh niệm giúp bạn giảm căng thẳng, tăng cường bình an nội tâm.</p>
+                </div>
+            </div>
+            <div class="text-center mt-4">
+                <a href="afl_b08327f13ac81560aef9d64707d0592420ac9cda" class="btn secondary-btn">Tôi Muốn Tối Ưu Ngay!</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="section testimonials">
+        <div class="container">
+            <h2>Những Câu Chuyện Thành Công</h2>
+            <div class="testimonial-grid">
+                <div class="testimonial-card">
+                    <p>"Từ khi áp dụng phương pháp của Tâm Vạn Phúc, tôi không chỉ hoàn thành công việc nhanh hơn mà còn cảm thấy nhẹ nhõm và thư thái hơn rất nhiều. Cuộc sống của tôi đã thay đổi!"</p>
+                    <div class="author">- Nguyễn Thị Lan, Chuyên viên Marketing</div>
+                </div>
+                <div class="testimonial-card">
+                    <p>"Trước đây tôi luôn cảm thấy quá tải, nhưng giờ đây tôi có thể cân bằng giữa công việc và gia đình một cách hoàn hảo. Cảm ơn Tâm Vạn Phúc đã mở ra một con đường mới!"</p>
+                    <div class="author">- Trần Văn Dũng, Giám đốc Dự án</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action Section -->
+    <section class="section final-cta bg-primary">
+        <div class="container text-center">
+            <h2>Đừng Để Công Việc Chi Phối Cuộc Sống Của Bạn Nữa!</h2>
+            <p>Tham gia cùng hàng ngàn người đã biến đổi cách làm việc và sống của họ. Bắt đầu hành trình tối ưu công việc và tìm thấy sự an lạc thực sự ngay hôm nay.</p>
+            <a href="afl_b08327f13ac81560aef9d64707d0592420ac9cda" class="btn hero-btn">Khám Phá Giải Pháp Của Tâm Vạn Phúc</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container text-center">
             <p>&copy; 2023 Tâm Vạn Phúc. Mọi quyền được bảo lưu.</p>
-            <p>Phát triển bởi hệ sinh thái Tâm Vạn Phúc.</p>
+            <p>Hệ sinh thái kiến tạo giá trị cuộc sống.</p>
         </div>
     </footer>
 </body>
