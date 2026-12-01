@@ -1,477 +1,443 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html>
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tâm Vạn Phúc - Quản Lý Tài Chính Cá Nhân</title>
-    <meta name="description" content="Khám phá bí quyết quản lý tài chính cá nhân hiệu quả, xây dựng tương lai vững chắc cùng Tâm Vạn Phúc.">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <title>Tâm Vạn Phúc: Chinh Phục Tự Do Tài Chính</title>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
     <style>
         :root {
-            --primary-color: #4CAF50; /* Green for growth/money */
-            --secondary-color: #2196F3; /* Blue for stability/trust */
-            --accent-color: #FFC107; /* Yellow for success/highlight */
+            --primary-color: #2c3e50; /* Dark Blue/Grey */
+            --accent-color: #2ecc71; /* Emerald Green */
+            --secondary-accent-color: #f39c12; /* Orange/Gold */
             --text-color: #333;
-            --light-text-color: #f4f4f4;
-            --background-light: #f9f9f9;
-            --background-dark: #333;
-            --header-bg: #ffffff;
-            --footer-bg: #222;
-            --border-radius: 8px;
-            --shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            --light-bg: #f8f9fa;
+            --white: #ffffff;
+            --gradient: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
         }
 
-        /* Base Styles */
-        body {
-            font-family: 'Open Sans', sans-serif;
+        * {
+            box-sizing: border-box;
             margin: 0;
             padding: 0;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
             line-height: 1.6;
             color: var(--text-color);
-            background-color: var(--background-light);
+            background-color: var(--light-bg);
             scroll-behavior: smooth;
-        }
-
-        h1, h2, h3 {
-            font-family: 'Montserrat', sans-serif;
-            color: var(--text-color);
-            margin-bottom: 1rem;
-        }
-
-        h1 { font-size: 2.8em; }
-        h2 { font-size: 2.2em; }
-        h3 { font-size: 1.6em; }
-
-        p {
-            margin-bottom: 1em;
-        }
-
-        a {
-            text-decoration: none;
-            color: var(--secondary-color);
         }
 
         .container {
             max-width: 1200px;
             margin: 0 auto;
-            padding: 20px;
+            padding: 0 20px;
         }
 
-        /* Buttons */
-        .btn {
-            display: inline-block;
-            background-color: var(--primary-color);
-            color: white;
-            padding: 15px 30px;
-            border-radius: var(--border-radius);
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            transition: background-color 0.3s ease, transform 0.2s ease;
-            box-shadow: var(--shadow);
-            border: none;
-            cursor: pointer;
-        }
-
-        .btn:hover {
-            background-color: #43A047; /* Slightly darker green */
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
-        }
-
-        .btn-secondary {
-            background-color: var(--secondary-color);
-        }
-
-        .btn-secondary:hover {
-            background-color: #1976D2; /* Slightly darker blue */
-        }
-
-        /* Header */
         header {
-            background-color: var(--header-bg);
-            padding: 20px 0;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-        }
-
-        .header-content {
-            display: flex;
-            justify-content: center; /* Centered for a simple LP */
-            align-items: center;
+            background: var(--gradient);
+            color: var(--white);
+            padding: 1rem 0;
+            text-align: center;
         }
 
         .logo {
             font-family: 'Montserrat', sans-serif;
+            font-size: 1.8rem;
             font-weight: 700;
-            font-size: 1.8em;
-            color: var(--primary-color);
+            color: var(--white);
+            text-decoration: none;
+            display: inline-block;
+            margin-bottom: 0.5rem;
+        }
+        .logo span {
+            color: var(--accent-color);
         }
 
-        /* Hero Section */
-        #hero {
-            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
-            color: var(--light-text-color);
-            padding: 80px 0;
+        .hero {
+            background: url('https://source.unsplash.com/1600x900/?financial-freedom,money,growth') no-repeat center center/cover;
+            color: var(--white);
             text-align: center;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            min-height: 70vh;
+            padding: 100px 20px;
+            position: relative;
+            isolation: isolate;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: -1;
         }
 
-        #hero .hero-content {
-            max-width: 800px;
-        }
-
-        #hero h1 {
-            color: white;
-            font-size: 3.5em;
-            margin-bottom: 0.5em;
+        .hero h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            font-weight: 700;
             line-height: 1.2;
         }
 
-        #hero p {
-            font-size: 1.4em;
-            margin-bottom: 2em;
-            opacity: 0.9;
+        .hero p {
+            font-size: 1.4rem;
+            margin-bottom: 40px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
         }
 
-        /* General Section Styling */
-        section {
-            padding: 60px 0;
+        .btn {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: var(--white);
+            padding: 18px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 600;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn:hover {
+            background-color: #27ae60;
+            transform: translateY(-3px);
+        }
+
+        .section {
+            padding: 80px 0;
             text-align: center;
         }
 
-        section:nth-of-type(even) {
-            background-color: var(--background-light);
+        .section:nth-of-type(even) {
+            background-color: var(--white);
         }
 
-        section:nth-of-type(odd) {
-            background-color: white;
-        }
-
-        section h2 {
-            margin-bottom: 30px;
+        .section h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
             color: var(--primary-color);
-            position: relative;
         }
 
-        section h2::after {
-            content: '';
-            display: block;
-            width: 80px;
-            height: 4px;
-            background-color: var(--accent-color);
-            margin: 15px auto 0;
-            border-radius: 2px;
+        .section h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: var(--primary-color);
         }
 
-        /* Feature/Problem/Solution Grids */
-        .grid-3-cols {
+        .section p {
+            font-size: 1.1rem;
+            max-width: 800px;
+            margin: 0 auto 30px auto;
+        }
+
+        .features-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
             gap: 30px;
             margin-top: 40px;
         }
 
-        .feature-card {
-            background-color: white;
+        .feature-item {
+            background-color: var(--white);
             padding: 30px;
-            border-radius: var(--border-radius);
-            box-shadow: var(--shadow);
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
             text-align: left;
             transition: transform 0.3s ease;
         }
-
-        .feature-card:hover {
-            transform: translateY(-5px);
+        .feature-item:hover {
+            transform: translateY(-10px);
         }
 
-        .feature-card h3 {
-            color: var(--secondary-color);
-            margin-bottom: 15px;
-            font-size: 1.4em;
+        .feature-item svg {
+            color: var(--accent-color);
+            font-size: 3rem;
+            margin-bottom: 20px;
         }
-
-        .feature-card p {
-            font-size: 0.95em;
-            color: #555;
-        }
-
-        .icon {
-            font-size: 3em;
+        .feature-item h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
             color: var(--primary-color);
-            margin-bottom: 15px;
         }
-
-        /* Call to Action Bottom Section */
-        #cta-bottom {
-            background: linear-gradient(90deg, var(--secondary-color) 0%, #1a7bbd 100%);
-            color: white;
-            padding: 80px 0;
-            text-align: center;
-        }
-
-        #cta-bottom h2 {
-            color: white;
-            font-size: 2.5em;
-            margin-bottom: 1em;
-        }
-
-        #cta-bottom h2::after {
-            background-color: white;
-        }
-
-        #cta-bottom p {
-            font-size: 1.2em;
-            margin-bottom: 2em;
-            opacity: 0.9;
-        }
-
-        /* Footer */
-        footer {
-            background-color: var(--footer-bg);
-            color: var(--light-text-color);
-            padding: 40px 0;
-            text-align: center;
-            font-size: 0.9em;
-        }
-
-        footer p {
+        .feature-item p {
+            font-size: 1rem;
             margin: 0;
+            max-width: none;
         }
 
-        footer .footer-links {
-            margin-top: 15px;
+        .testimonial-carousel {
+            display: flex;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            padding: 20px 0;
+            gap: 20px;
+            -webkit-overflow-scrolling: touch; /* for smooth scrolling on iOS */
         }
 
-        footer .footer-links a {
-            color: var(--light-text-color);
-            margin: 0 10px;
-            opacity: 0.8;
-            transition: opacity 0.3s ease;
+        .testimonial-item {
+            flex: 0 0 80%; /* Show part of next card */
+            scroll-snap-align: start;
+            background-color: var(--white);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            text-align: left;
+            min-width: 300px;
+        }
+        .testimonial-item blockquote {
+            font-style: italic;
+            margin-bottom: 15px;
+            color: #555;
+            font-size: 1.1rem;
+        }
+        .testimonial-item .author {
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+        .testimonial-item .author span {
+            color: #777;
+            font-weight: 400;
         }
 
-        footer .footer-links a:hover {
-            opacity: 1;
-            text-decoration: underline;
+        .cta-footer {
+            background: var(--gradient);
+            color: var(--white);
+            padding: 80px 20px;
+            text-align: center;
+        }
+        .cta-footer h2 {
+            color: var(--white);
+            margin-bottom: 30px;
+        }
+        .cta-footer p {
+            font-size: 1.2rem;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+            margin-bottom: 40px;
+        }
+
+        footer {
+            background-color: var(--primary-color);
+            color: var(--white);
+            text-align: center;
+            padding: 30px 0;
+            font-size: 0.9rem;
         }
 
         /* Responsive Design */
-        @media (max-width: 900px) {
-            #hero h1 {
-                font-size: 2.8em;
-            }
-            #hero p {
-                font-size: 1.2em;
-            }
-            section h2 {
-                font-size: 1.8em;
-            }
-        }
-
         @media (max-width: 768px) {
-            h1 { font-size: 2.5em; }
-            h2 { font-size: 1.8em; }
-            h3 { font-size: 1.4em; }
-
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            .hero p {
+                font-size: 1.2rem;
+            }
             .btn {
-                padding: 12px 25px;
-                font-size: 0.9em;
+                padding: 15px 30px;
+                font-size: 1rem;
             }
-
-            #hero {
-                padding: 60px 0;
-                min-height: 60vh;
+            .section h2 {
+                font-size: 2rem;
             }
-            #hero h1 {
-                font-size: 2.5em;
+            .section h3 {
+                font-size: 1.5rem;
             }
-            #hero p {
-                font-size: 1.1em;
-            }
-
-            .grid-3-cols {
+            .features-grid {
                 grid-template-columns: 1fr;
             }
-            .feature-card {
-                text-align: center;
+            .testimonial-item {
+                flex: 0 0 90%;
             }
-            .feature-card h3 {
-                margin-bottom: 10px;
+            .cta-footer h2 {
+                font-size: 2rem;
             }
-            .feature-card p {
-                font-size: 0.9em;
-            }
-
-            #cta-bottom {
-                padding: 60px 0;
-            }
-            #cta-bottom h2 {
-                font-size: 2em;
-            }
-            #cta-bottom p {
-                font-size: 1em;
-            }
-
-            footer {
-                padding: 30px 0;
-            }
-            footer .footer-links a {
-                display: block;
-                margin: 5px 0;
+            .cta-footer p {
+                font-size: 1rem;
             }
         }
 
         @media (max-width: 480px) {
-            .container {
-                padding: 15px;
+            .hero h1 {
+                font-size: 2rem;
             }
-            h1 { font-size: 2em; }
-            h2 { font-size: 1.6em; }
-            h3 { font-size: 1.2em; }
-
-            #hero {
-                padding: 40px 0;
-                min-height: 50vh;
+            .hero p {
+                font-size: 1rem;
             }
-            #hero h1 {
-                font-size: 2em;
-            }
-            #hero p {
-                font-size: 1em;
-            }
-
             .btn {
-                padding: 10px 20px;
-                font-size: 0.85em;
+                padding: 12px 25px;
+                font-size: 0.9rem;
+            }
+            .section {
+                padding: 60px 0;
+            }
+            .section h2 {
+                font-size: 1.8rem;
+            }
+            .testimonial-item {
+                flex: 0 0 100%;
             }
         }
     </style>
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
 </head>
 <body>
     <header>
-        <div class="container header-content">
-            <div class="logo">Tâm Vạn Phúc</div>
+        <div class="container">
+            <a href="#" class="logo">Tâm Vạn Phúc <span>Tài Chính</span></a>
         </div>
     </header>
 
-    <main>
-        <section id="hero">
-            <div class="container hero-content">
-                <h1>Kiểm Soát Tài Chính, Kiến Tạo Tương Lai An Yên</h1>
-                <p>Không còn lo lắng về tiền bạc. Bắt đầu hành trình tài chính cá nhân thông minh, hiệu quả và bền vững cùng Tâm Vạn Phúc ngay hôm nay.</p>
-                <a href="https://tavanphuc.vn/afl_b08327f13ac81560aef9d64707d0592420ac9cda" target="_blank" class="btn">Khám Phá Giải Pháp Của Chúng Tôi</a>
-            </div>
-        </section>
+    <section class="hero">
+        <div class="container">
+            <h1>Chinh Phục Tự Do Tài Chính Cùng Tâm Vạn Phúc</h1>
+            <p>Giải pháp toàn diện giúp bạn quản lý tiền bạc hiệu quả, đầu tư thông minh và đạt được mọi mục tiêu tài chính trong cuộc sống.</p>
+            <a href="afl_b08327f13ac81560aef9d64707d0592420ac9cda" target="_blank" class="btn">Bắt Đầu Hành Trình Thịnh Vượng!</a>
+        </div>
+    </section>
 
-        <section id="problems">
-            <div class="container">
-                <h2>Bạn đang đối mặt với những thách thức nào?</h2>
-                <div class="grid-3-cols">
-                    <div class="feature-card">
-                        <div class="icon">💰</div>
-                        <h3>Tiền lương "bốc hơi"</h3>
-                        <p>Bạn tự hỏi tiền của mình đã đi đâu mỗi tháng mà không hề hay biết? Cảm thấy khó kiểm soát chi tiêu?</p>
-                    </div>
-                    <div class="feature-card">
-                        <div class="icon">📈</div>
-                        <h3>Khó khăn tiết kiệm & đầu tư</h3>
-                        <p>Muốn tiết kiệm nhưng luôn thất bại? Không biết bắt đầu đầu tư từ đâu để gia tăng tài sản?</p>
-                    </div>
-                    <div class="feature-card">
-                        <div class="icon">❓</div>
-                        <h3>Thiếu kế hoạch rõ ràng</h3>
-                        <p>Bạn thiếu một lộ trình tài chính cụ thể cho các mục tiêu lớn như mua nhà, nghỉ hưu hay giáo dục con cái?</p>
-                    </div>
+    <section class="section" id="problem">
+        <div class="container">
+            <h2>Bạn Đang Đối Mặt Với Điều Gì?</h2>
+            <p>Trong hành trình tài chính cá nhân, nhiều người cảm thấy lạc lối, khó khăn trong việc quản lý chi tiêu, tiết kiệm hay đầu tư. Những nỗi lo này cản trở bạn đạt được cuộc sống mơ ước.</p>
+            <div class="features-grid">
+                <div class="feature-item">
+                    <i class="fas fa-wallet"></i>
+                    <h3>Không Kiểm Soát Được Chi Tiêu</h3>
+                    <p>Tiền cứ "bay" đi mỗi tháng mà không rõ lý do? Bạn vật lộn để giữ ngân sách của mình.</p>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-piggy-bank"></i>
+                    <h3>Khó Khăn Trong Tiết Kiệm</h3>
+                    <p>Mục tiêu tiết kiệm luôn bị trì hoãn? Bạn muốn có quỹ dự phòng nhưng chưa biết bắt đầu từ đâu.</p>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-chart-line"></i>
+                    <h3>Băn Khoăn Về Đầu Tư</h3>
+                    <p>Thị trường tài chính phức tạp, bạn không biết nên đầu tư vào đâu để sinh lời an toàn và hiệu quả.</p>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-hand-holding-usd"></i>
+                    <h3>Thiếu Kế Hoạch Tài Chính Dài Hạn</h3>
+                    <p>Bạn muốn nghỉ hưu sớm, mua nhà, cho con đi học quốc tế nhưng chưa có lộ trình rõ ràng.</p>
                 </div>
             </div>
-        </section>
+        </div>
+    </section>
 
-        <section id="solutions">
-            <div class="container">
-                <h2>Tâm Vạn Phúc Mang Đến Cho Bạn Điều Gì?</h2>
-                <div class="grid-3-cols">
-                    <div class="feature-card">
-                        <div class="icon">📋</div>
-                        <h3>Kế hoạch cá nhân hóa</h3>
-                        <p>Xây dựng lộ trình tài chính riêng biệt, phù hợp với mục tiêu, thu nhập và hoàn cảnh của bạn.</p>
-                    </div>
-                    <div class="feature-card">
-                        <div class="icon">💡</div>
-                        <h3>Kiến thức chuyên sâu</h3>
-                        <p>Tiếp cận các khóa học, bài viết, và tư vấn từ chuyên gia về quản lý chi tiêu, tiết kiệm, đầu tư hiệu quả.</p>
-                    </div>
-                    <div class="feature-card">
-                        <div class="icon">🛠️</div>
-                        <h3>Công cụ hỗ trợ</h3>
-                        <p>Sử dụng các mẫu biểu, ứng dụng thông minh giúp bạn theo dõi tài chính, đặt ngân sách và phân tích chi tiêu dễ dàng.</p>
-                    </div>
-                    <div class="feature-card">
-                        <div class="icon">🤝</div>
-                        <h3>Cộng đồng đồng hành</h3>
-                        <p>Tham gia vào một cộng đồng tích cực, nơi bạn có thể chia sẻ, học hỏi và nhận sự động viên từ những người cùng chí hướng.</p>
-                    </div>
-                    <div class="feature-card">
-                        <div class="icon">🔒</div>
-                        <h3>Tối ưu hóa nợ & chi phí</h3>
-                        <p>Tìm hiểu các chiến lược hiệu quả để giảm thiểu nợ xấu, tối ưu hóa các khoản vay và cắt giảm chi phí không cần thiết.</p>
-                    </div>
-                    <div class="feature-card">
-                        <div class="icon">🌱</div>
-                        <h3>Phát triển nguồn thu nhập</h3>
-                        <p>Khám phá cách thức đa dạng hóa nguồn thu nhập, từ đầu tư thụ động đến phát triển kỹ năng tạo thu nhập mới.</p>
-                    </div>
+    <section class="section" id="solution">
+        <div class="container">
+            <h2>Giải Pháp Toàn Diện Từ Tâm Vạn Phúc</h2>
+            <p>Chúng tôi cung cấp các công cụ và kiến thức thực tiễn để bạn xây dựng nền tảng tài chính vững chắc, hướng tới sự thịnh vượng bền vững.</p>
+            <div class="features-grid">
+                <div class="feature-item">
+                    <i class="fas fa-lightbulb"></i>
+                    <h3>Kiến Thức Chuyên Sâu</h3>
+                    <p>Học hỏi từ các chuyên gia hàng đầu về quản lý tiền bạc, tiết kiệm và đầu tư thông minh.</p>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-cogs"></i>
+                    <h3>Công Cụ Hỗ Trợ Đắc Lực</h3>
+                    <p>Sử dụng các công cụ lập ngân sách, theo dõi chi tiêu và phân tích đầu tư dễ dàng.</p>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-users"></i>
+                    <h3>Cộng Đồng Hỗ Trợ</h3>
+                    <p>Tham gia cộng đồng những người cùng chí hướng, chia sẻ kinh nghiệm và động lực.</p>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-trophy"></i>
+                    <h3>Lộ Trình Thành Công</h3>
+                    <p>Thiết lập mục tiêu rõ ràng và theo dõi tiến độ, biến ước mơ tài chính thành hiện thực.</p>
                 </div>
             </div>
-        </section>
+        </div>
+    </section>
 
-        <section id="benefits">
-            <div class="container">
-                <h2>Sau khi tham gia Tâm Vạn Phúc, bạn sẽ nhận được...</h2>
-                <div class="grid-3-cols">
-                    <div class="feature-card">
-                        <div class="icon">🧘‍♀️</div>
-                        <h3>An Tâm Tài Chính</h3>
-                        <p>Giải tỏa mọi căng thẳng và lo âu về tiền bạc, để bạn tập trung vào những điều quan trọng hơn trong cuộc sống.</p>
-                    </div>
-                    <div class="feature-card">
-                        <div class="icon">🏆</div>
-                        <h3>Độc Lập Tài Chính</h3>
-                        <p>Tự tin đưa ra các quyết định chi tiêu và đầu tư, làm chủ cuộc sống mà không phụ thuộc vào bất kỳ ai.</p>
-                    </div>
-                    <div class="feature-card">
-                        <div class="icon">🌟</div>
-                        <h3>Tương Lai Vững Chắc</h3>
-                        <p>Xây dựng quỹ khẩn cấp, tiết kiệm cho hưu trí, đầu tư sinh lời, đảm bảo một tương lai tài chính an toàn và thịnh vượng.</p>
-                    </div>
+    <section class="section" id="testimonials">
+        <div class="container">
+            <h2>Học Viên Nói Gì Về Chúng Tôi?</h2>
+            <div class="testimonial-carousel">
+                <div class="testimonial-item">
+                    <blockquote>"Trước đây tôi không thể kiểm soát chi tiêu, nhưng nhờ Tâm Vạn Phúc, tôi đã học được cách quản lý ngân sách và tiết kiệm hiệu quả. Cuộc sống của tôi đã thay đổi hoàn toàn!"</blockquote>
+                    <p class="author">Nguyễn Thị Thu Hương <span>- Chủ doanh nghiệp nhỏ</span></p>
+                </div>
+                <div class="testimonial-item">
+                    <blockquote>"Các bài học về đầu tư rất thực tế và dễ hiểu. Tôi đã áp dụng và thấy lợi nhuận tăng lên đáng kể. Cảm ơn Tâm Vạn Phúc!"</blockquote>
+                    <p class="author">Lê Văn Tuấn <span>- Chuyên viên IT</span></p>
+                </div>
+                <div class="testimonial-item">
+                    <blockquote>"Cộng đồng ở đây thật tuyệt vời! Mọi người luôn sẵn lòng chia sẻ và động viên lẫn nhau. Tôi tìm thấy sự tự tin hơn nhiều trong việc ra quyết định tài chính."</blockquote>
+                    <p class="author">Phạm Thị Mai <span>- Giáo viên</span></p>
                 </div>
             </div>
-        </section>
+        </div>
+    </section>
 
-        <section id="cta-bottom">
-            <div class="container">
-                <h2>Đừng để tài chính cản trở hạnh phúc của bạn.</h2>
-                <p>Bắt đầu hành trình kiến tạo cuộc sống thịnh vượng, an yên và đầy đủ ngay hôm nay cùng Tâm Vạn Phúc!</p>
-                <a href="https://tavanphuc.vn/afl_b08327f13ac81560aef9d64707d0592420ac9cda" target="_blank" class="btn btn-secondary">Tham Gia Cùng Tâm Vạn Phúc Ngay!</a>
-            </div>
-        </section>
-    </main>
+    <section class="cta-footer">
+        <div class="container">
+            <h2>Bạn đã sẵn sàng Kiến Tạo Tương Lai Tài Chính Vững Chắc?</h2>
+            <p>Đừng để những lo toan tài chính cản bước bạn. Hãy để Tâm Vạn Phúc đồng hành cùng bạn trên con đường chinh phục sự thịnh vượng và tự do.</p>
+            <a href="afl_b08327f13ac81560aef9d64707d0592420ac9cda" target="_blank" class="btn">Đăng Ký Khóa Học Ngay Hôm Nay!</a>
+        </div>
+    </section>
 
     <footer>
         <div class="container">
             <p>&copy; 2023 Tâm Vạn Phúc. Mọi quyền được bảo lưu.</p>
-            <div class="footer-links">
-                <a href="#hero">Về chúng tôi</a> |
-                <a href="#problems">Dịch vụ</a> |
-                <a href="#benefits">Liên hệ</a>
-            </div>
         </div>
     </footer>
+
+    <script>
+        // Smooth scroll for internal links (optional, for demo)
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Basic carousel scroll for testimonials (for desktop, touch devices have native scroll)
+        const testimonialCarousel = document.querySelector('.testimonial-carousel');
+        if (testimonialCarousel) {
+            let isDown = false;
+            let startX;
+            let scrollLeft;
+
+            testimonialCarousel.addEventListener('mousedown', (e) => {
+                isDown = true;
+                testimonialCarousel.classList.add('active');
+                startX = e.pageX - testimonialCarousel.offsetLeft;
+                scrollLeft = testimonialCarousel.scrollLeft;
+            });
+
+            testimonialCarousel.addEventListener('mouseleave', () => {
+                isDown = false;
+                testimonialCarousel.classList.remove('active');
+            });
+
+            testimonialCarousel.addEventListener('mouseup', () => {
+                isDown = false;
+                testimonialCarousel.classList.remove('active');
+            });
+
+            testimonialCarousel.addEventListener('mousemove', (e) => {
+                if (!isDown) return;
+                e.preventDefault();
+                const x = e.pageX - testimonialCarousel.offsetLeft;
+                const walk = (x - startX) * 1.5; //scroll-fast
+                testimonialCarousel.scrollLeft = scrollLeft - walk;
+            });
+        }
+    </script>
 </body>
 </html>
