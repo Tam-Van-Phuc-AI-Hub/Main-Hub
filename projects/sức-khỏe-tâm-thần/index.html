@@ -3,166 +3,291 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Chữa Lành Tâm Trí & Khám Phá Bình An | Tâm Vạn Phúc</title>
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-    <!-- Font Awesome for Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Google Fonts -->
+    <title>Chữa Lành Tâm Trí &amp; Tìm Lại Bình An | Tâm Vạn Phúc</title>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        body {
+        :root {
+            --primary: #2C5E4B;
+            --primary-light: #4A856D;
+            --accent: #E09F3E;
+            --bg-color: #F8F9FA;
+            --text-dark: #2B2D42;
+            --text-light: #6C757D;
+            --white: #FFFFFF;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
             font-family: 'Plus Jakarta Sans', sans-serif;
-            scroll-behavior: smooth;
         }
-        .gradient-bg {
-            background: linear-gradient(135deg, #f0fdf4 0%, #e0f2fe 100%);
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            line-height: 1.6;
         }
-        .card-hover {
+
+        header {
+            background: var(--white);
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, rgba(44, 94, 75, 0.05) 0%, rgba(224, 159, 62, 0.05) 100%);
+            padding: 80px 5%;
+            text-align: center;
+        }
+
+        .hero-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .badge {
+            background-color: rgba(44, 94, 75, 0.1);
+            color: var(--primary);
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-size: 2.75rem;
+            color: var(--text-dark);
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 1.125rem;
+            color: var(--text-light);
+            margin-bottom: 40px;
+        }
+
+        .cta-button {
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 16px 36px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.125rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
             transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(44, 94, 75, 0.3);
         }
-        .card-hover:hover {
+
+        .cta-button:hover {
+            background-color: var(--primary-light);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(44, 94, 75, 0.4);
+        }
+
+        .features {
+            padding: 80px 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 2.25rem;
+            color: var(--text-dark);
+            margin-bottom: 15px;
+        }
+
+        .section-title p {
+            color: var(--text-light);
+            font-size: 1.1rem;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: var(--white);
+            padding: 40px 30px;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.03);
+            transition: transform 0.3s ease;
+        }
+
+        .feature-card:hover {
             transform: translateY(-5px);
-            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(44, 94, 75, 0.1);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 1.5rem;
+            margin-bottom: 25px;
+        }
+
+        .feature-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 15px;
+            color: var(--text-dark);
+        }
+
+        .feature-card p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        .quote-section {
+            background: var(--primary);
+            color: var(--white);
+            padding: 80px 5%;
+            text-align: center;
+        }
+
+        .quote-container {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .quote-container i {
+            font-size: 2.5rem;
+            color: var(--accent);
+            margin-bottom: 20px;
+        }
+
+        .quote-container p {
+            font-size: 1.5rem;
+            font-weight: 300;
+            line-height: 1.5;
+            margin-bottom: 30px;
+        }
+
+        .quote-container span {
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-size: 0.875rem;
+            color: var(--accent);
+        }
+
+        footer {
+            background: #1E3D31;
+            color: #A3B8B0;
+            text-align: center;
+            padding: 40px 5%;
+            font-size: 0.9rem;
+        }
+
+        footer p {
+            margin-bottom: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .hero p {
+                font-size: 1rem;
+            }
         }
     </style>
 </head>
-<body class="bg-slate-50 text-slate-800">
+<body>
 
-    <!-- Header / Navbar -->
-    <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md shadow-xs">
-        <div class="max-w-6xl mx-auto px-4 py-3 flex justify-between items-center">
-            <div class="flex items-center space-x-2">
-                <div class="bg-teal-600 text-white p-2 rounded-xl">
-                    <i class="fa-solid fa-spa text-xl"></i>
-                </div>
-                <span class="font-bold text-xl tracking-tight text-teal-900">Tâm Vạn Phúc</span>
-            </div>
-            <a href="afl_b08327f13ac81560aef9d64707d0592420ac9cda" class="bg-teal-600 hover:bg-teal-700 text-white px-5 py-2.5 rounded-full font-medium transition shadow-sm hover:shadow">
-                Nhận Tư Vấn Ngay
-            </a>
-        </div>
+    <header>
+        <a href="#" class="logo">
+            <i class="fa-solid fa-spa"></i> Tâm Vạn Phúc
+        </a>
     </header>
 
-    <!-- Hero Section -->
-    <section class="gradient-bg py-20 px-4">
-        <div class="max-w-5xl mx-auto text-center">
-            <span class="bg-teal-100 text-teal-800 text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider">Hệ Sinh Thái Sức Khỏe Tinh Thần</span>
-            <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold text-slate-900 mt-6 mb-6 leading-tight">
-                Tìm Lại Sự Bình An Nội Tâm Trong Một Thế Giới Đầy Áp Lực
-            </h1>
-            <p class="text-lg md:text-xl text-slate-600 max-w-3xl mx-auto mb-10">
-                Bạn không đơn độc trên hành trình này. Tâm Vạn Phúc đồng hành cùng bạn vượt qua lo âu, stress và phục hồi năng lượng sống tích cực mỗi ngày.
-            </p>
-            <div class="flex flex-col sm:flex-row justify-center gap-4">
-                <a href="afl_b08327f13ac81560aef9d64707d0592420ac9cda" class="bg-teal-600 hover:bg-teal-700 text-white text-lg font-semibold px-8 py-4 rounded-full shadow-lg hover:shadow-xl transition transform hover:-translate-y-0.5">
-                    Khám Phá Liệu Pháp Chữa Lành <i class="fa-solid fa-arrow-right ml-2"></i>
-                </a>
-            </div>
-            <p class="text-xs text-slate-500 mt-4"><i class="fa-solid fa-shield-halved text-teal-600 mr-1"></i> Bảo mật thông tin tuyệt đối 100%</p>
+    <section class="hero">
+        <div class="hero-container">
+            <span class="badge">Hệ sinh thái Tâm Vạn Phúc</span>
+            <h1>Lắng Nghe Tâm Trí, Nuôi Dưỡng Bình An</h1>
+            <p>Sức khỏe tinh thần là nền tảng của một cuộc sống hạnh phúc. Hãy để chúng tôi đồng hành cùng bạn trên hành trình thấu hiểu bản thân và vượt qua những âu lo thường nhật.</p>
+            <a href="afl_b08327f13ac81560aef9d64707d0592420ac9cda" class="cta-button">
+                <span>Bắt Đầu Hành Trình Chữa Lành</span>
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
         </div>
     </section>
 
-    <!-- Features / Pain Points Section -->
-    <section class="py-20 px-4 max-w-6xl mx-auto">
-        <div class="text-center max-w-2xl mx-auto mb-16">
-            <h2 class="text-3xl font-bold text-slate-900 mb-4">Bạn Có Đang Trải Qua Những Điều Này?</h2>
-            <p class="text-slate-600">Sức khỏe tâm thần quan trọng không kém gì thể chất. Đừng bỏ qua những tín hiệu cầu cứu từ bên trong.</p>
+    <section class="features">
+        <div class="section-title">
+            <h2>Giải Pháp Cho Sức Khỏe Tinh Thần</h2>
+            <p>Những phương pháp khoa học và thực tiễn giúp bạn tìm lại sự cân bằng</p>
         </div>
-
-        <div class="grid md:grid-cols-3 gap-8">
-            <div class="bg-white p-8 rounded-2xl shadow-sm card-hover border border-slate-100">
-                <div class="w-14 h-14 bg-amber-100 text-amber-600 rounded-2xl flex items-center justify-center text-2xl mb-6">
-                    <i class="fa-solid fa-cloud-rain"></i>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fa-solid fa-brain"></i>
                 </div>
-                <h3 class="text-xl font-bold text-slate-900 mb-3">Căng Thẳng & Lo âu</h3>
-                <p class="text-slate-600">Áp lực công việc, tài chính và cuộc sống khiến bạn luôn trong trạng thái lo lắng tột độ, mất ngủ và kiệt sức.</p>
+                <h3>Quản Lý Cảm Xúc</h3>
+                <p>Nhận diện và điều hòa những cảm xúc tiêu cực, biến áp lực thành động lực phát triển bản thân mỗi ngày.</p>
             </div>
-
-            <div class="bg-white p-8 rounded-2xl shadow-sm card-hover border border-slate-100">
-                <div class="w-14 h-14 bg-teal-100 text-teal-600 rounded-2xl flex items-center justify-center text-2xl mb-6">
-                    <i class="fa-solid fa-heart-crack"></i>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fa-solid fa-moon"></i>
                 </div>
-                <h3 class="text-xl font-bold text-slate-900 mb-3">Mất Kết Nối Bản Thân</h3>
-                <p class="text-slate-600">Cảm giác trống rỗng, cô đơn ngay cả khi ở đông người, mất định hướng và không tìm thấy niềm vui sống.</p>
+                <h3>Cải Thiện Giấc Ngủ</h3>
+                <p>Loại bỏ tình trạng mất ngủ, trằn trọc do suy nghĩ nhiều, giúp não bộ được nghỉ ngơi và phục hồi hoàn toàn.</p>
             </div>
-
-            <div class="bg-white p-8 rounded-2xl shadow-sm card-hover border border-slate-100">
-                <div class="w-14 h-14 bg-indigo-100 text-indigo-600 rounded-2xl flex items-center justify-center text-2xl mb-6">
-                    <i class="fa-solid fa-battery-quarter"></i>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fa-solid fa-seedling"></i>
                 </div>
-                <h3 class="text-xl font-bold text-slate-900 mb-3">Kiệt Quệ Năng Lượng (Burnout)</h3>
-                <p class="text-slate-600">Thức dậy với sự mệt mỏi nặng nề, thiếu động lực để làm bất cứ việc gì và dễ cáu gắt với người xung quanh.</p>
+                <h3>Thiền Định &amp; Tỉnh Thức</h3>
+                <p>Thực hành các bài tập chánh niệm đơn giản giúp tâm trí tịnh tâm, sống trọn vẹn với hiện tại.</p>
             </div>
         </div>
     </section>
 
-    <!-- Solution Section -->
-    <section class="bg-teal-900 text-white py-20 px-4">
-        <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-12 items-center">
-            <div>
-                <span class="text-teal-400 font-semibold uppercase tracking-wider text-xs bg-teal-800/60 px-3 py-1 rounded-full">Giải pháp từ Tâm Vạn Phúc</span>
-                <h2 class="text-3xl md:text-4xl font-bold mt-4 mb-6">Hành Trình Trở Về Sự An Yên & Chữa Lành Sâu Sắc</h2>
-                <p class="text-teal-100 mb-6 leading-relaxed">
-                    Chúng tôi cung cấp các phương pháp tiếp cận toàn diện kết hợp giữa tâm lý học hiện đại và thực hành tỉnh thức, giúp bạn tháo gỡ nút thắt trong tâm trí một cách nhẹ nhàng nhất.
-                </p>
-                <ul class="space-y-3 mb-8">
-                    <li class="flex items-center text-teal-100">
-                        <i class="fa-solid fa-circle-check text-teal-400 mr-3"></i> Liệu pháp giảm stress & chữa lành tổn thương
-                    </li>
-                    <li class="flex items-center text-teal-100">
-                        <i class="fa-solid fa-circle-check text-teal-400 mr-3"></i> Hướng dẫn thiền định & thực hành tỉnh thức mỗi ngày
-                    </li>
-                    <li class="flex items-center text-teal-100">
-                        <i class="fa-solid fa-circle-check text-teal-400 mr-3"></i> Đồng hành cùng chuyên gia tâm lý giàu kinh nghiệm
-                    </li>
-                </ul>
-                <a href="afl_b08327f13ac81560aef9d64707d0592420ac9cda" class="inline-block bg-white text-teal-900 font-bold px-8 py-4 rounded-full shadow-lg hover:bg-teal-50 transition">
-                    Bắt Đầu Chữa Lành Ngay
-                </a>
-            </div>
-            <div class="bg-teal-800/50 p-8 rounded-3xl border border-teal-700/50 backdrop-blur-sm">
-                <div class="text-center">
-                    <i class="fa-solid fa-quote-left text-teal-400 text-4xl mb-4"></i>
-                    <p class="text-lg italic text-teal-100 mb-6">
-                        "Tâm trí giống như một mặt hồ. Khi gió ngừng thổi, mặt hồ tự khắc sẽ phẳng lặng và trong trẻo. Bình an luôn có sẵn bên trong bạn."
-                    </p>
-                    <span class="font-bold text-white block">Đội Ngũ Tâm Vạn Phúc</span>
-                    <span class="text-xs text-teal-300">Hệ sinh thái Sức khỏe Tinh thần</span>
-                </div>
-            </div>
+    <section class="quote-section">
+        <div class="quote-container">
+            <i class="fa-solid fa-quote-left"></i>
+            <p>"Tâm bình thế giới bình. Khi bạn chăm sóc cho tâm hồn mình, bạn đang tạo ra nền tảng vững chắc nhất cho mọi thành công trong cuộc sống."</p>
+            <span>— Tâm Vạn Phúc —</span>
         </div>
     </section>
 
-    <!-- Final Call to Action -->
-    <section class="py-20 px-4 max-w-4xl mx-auto text-center">
-        <h2 class="text-3xl md:text-4xl font-bold text-slate-900 mb-6">Đã Đến Lúc Ưu Tiên Cho Sức Khỏe Tinh Thần Của Bạn</h2>
-        <p class="text-slate-600 text-lg mb-8 max-w-2xl mx-auto">
-            Một quyết định nhỏ hôm nay có thể thay đổi hoàn toàn chất lượng cuộc sống và sự bình yên của bạn trong tương lai.
-        </p>
-        <a href="afl_b08327f13ac81560aef9d64707d0592420ac9cda" class="inline-block bg-teal-600 hover:bg-teal-700 text-white text-xl font-bold px-10 py-5 rounded-full shadow-xl hover:shadow-2xl transition transform hover:-translate-y-1">
-            Nhận Đề Xuất Liệu Trình Phù Hợp <i class="fa-solid fa-arrow-right ml-2"></i>
-        </a>
-    </section>
-
-    <!-- Footer -->
-    <footer class="bg-slate-900 text-slate-400 py-12 px-4 border-t border-slate-800">
-        <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center text-center md:text-left gap-6">
-            <div class="flex items-center space-x-2">
-                <div class="bg-teal-600 text-white p-2 rounded-xl">
-                    <i class="fa-solid fa-spa"></i>
-                </div>
-                <span class="font-bold text-lg text-white">Tâm Vạn Phúc</span>
-            </div>
-            <p class="text-sm">
-                &copy; 2026 Tâm Vạn Phúc. Đồng hành cùng sự bình an của bạn. Mọi quyền được bảo lưu.
-            </p>
-            <div class="flex space-x-4 text-slate-400">
-                <a href="afl_b08327f13ac81560aef9d64707d0592420ac9cda" class="hover:text-white transition"><i class="fa-brands fa-facebook-f"></i></a>
-                <a href="afl_b08327f13ac81560aef9d64707d0592420ac9cda" class="hover:text-white transition"><i class="fa-brands fa-instagram"></i></a>
-                <a href="afl_b08327f13ac81560aef9d64707d0592420ac9cda" class="hover:text-white transition"><i class="fa-brands fa-youtube"></i></a>
-            </div>
-        </div>
+    <footer>
+        <p>&copy; 2024 Tâm Vạn Phúc. Bảo lưu mọi quyền.</p>
+        <p>Đồng hành cùng sức khỏe thể chất và tinh thần của bạn.</p>
     </footer>
 
 </body>
