@@ -18,29 +18,48 @@
             background-color: #0f1020;
             color: #e2e8f0;
             overflow-x: hidden;
+            position: relative;
         }
 
-        /* Background Animation */
-        .bg-animation {
-            position: fixed;
-            top: 0;
-            left: 0;
+        /* Background Animated Glow */
+        .bg-glow {
+            position: absolute;
             width: 100%;
             height: 100%;
+            overflow: hidden;
             z-index: -1;
-            background: linear-gradient(135deg, #1a1c29 0%, #0f1020 100%);
+            top: 0;
+            left: 0;
         }
 
-        .star {
+        .glow-circle {
             position: absolute;
-            background: #fff;
             border-radius: 50%;
-            animation: twinkle 5s infinite ease-in-out;
+            filter: blur(120px);
+            opacity: 0.15;
         }
 
-        @keyframes twinkle {
-            0%, 100% { opacity: 0.2; transform: scale(0.8); }
-            50% { opacity: 1; transform: scale(1.2); }
+        .glow-1 {
+            width: 400px;
+            height: 400px;
+            background: #ff758c;
+            top: -100px;
+            left: -100px;
+            animation: float 8s ease-in-out infinite;
+        }
+
+        .glow-2 {
+            width: 500px;
+            height: 500px;
+            background: #7579ff;
+            bottom: -150px;
+            right: -150px;
+            animation: float 10s ease-in-out infinite reverse;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) scale(1); }
+            50% { transform: translateY(-30px) scale(1.05); }
         }
 
         /* Header */
@@ -49,49 +68,69 @@
             justify-content: space-between;
             align-items: center;
             padding: 20px 8%;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
             background: rgba(15, 16, 32, 0.8);
             backdrop-filter: blur(10px);
-            position: fixed;
-            width: 100%;
+            position: sticky;
             top: 0;
             z-index: 100;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
         }
 
         .logo {
-            font-size: 1.5rem;
             font-weight: 700;
-            color: #f6ad55;
+            font-size: 1.2rem;
+            color: #ffb199;
+            letter-spacing: 1px;
             display: flex;
             align-items: center;
             gap: 10px;
         }
 
-        .brand-tag {
-            font-size: 0.8rem;
-            background: rgba(246, 173, 85, 0.2);
+        .ecosystem-tag {
+            font-size: 0.75rem;
+            background: rgba(255, 177, 153, 0.1);
             padding: 4px 10px;
             border-radius: 20px;
-            color: #f6ad55;
+            color: #ffb199;
+            border: 1px solid rgba(255, 177, 153, 0.2);
         }
 
         /* Hero Section */
         .hero {
-            min-height: 100vh;
             display: flex;
             flex-direction: column;
-            justify-content: center;
             align-items: center;
             text-align: center;
-            padding: 120px 20px 60px;
-            position: relative;
+            padding: 80px 20px 60px;
+            max-width: 800px;
+            margin: 0 auto;
         }
 
+        .hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            background: linear-gradient(to right, #ff758c, #ff7eb3, #7579ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.3;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: #94a3b8;
+            margin-bottom: 40px;
+            line-height: 1.6;
+        }
+
+        /* Vinyl Player Simulator */
         .vinyl-container {
             position: relative;
-            width: 250px;
-            height: 250px;
+            width: 240px;
+            height: 240px;
             margin-bottom: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
         }
 
         .vinyl {
@@ -102,7 +141,10 @@
             border: 8px solid #222;
             box-shadow: 0 10px 30px rgba(0,0,0,0.5);
             position: relative;
-            animation: spin 10s linear infinite;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            animation: spin 8s linear infinite;
             animation-play-state: paused;
         }
 
@@ -113,14 +155,32 @@
         .vinyl::before {
             content: '';
             position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: repeating-radial-gradient(#111, #111 4px, #222 5px, #111 6px);
+            opacity: 0.7;
+        }
+
+        .vinyl-center {
             width: 80px;
             height: 80px;
-            background: #f6ad55;
+            background: linear-gradient(135deg, #ff758c, #7579ff);
             border-radius: 50%;
-            border: 5px solid #fff;
+            position: relative;
+            z-index: 2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 0 10px rgba(0,0,0,0.3);
+        }
+
+        .vinyl-center::after {
+            content: '';
+            width: 16px;
+            height: 16px;
+            background: #0f1020;
+            border-radius: 50%;
         }
 
         @keyframes spin {
@@ -128,57 +188,39 @@
             100% { transform: rotate(360deg); }
         }
 
-        h1 {
-            font-size: 2.5rem;
-            margin-bottom: 15px;
-            color: #fff;
-            font-weight: 700;
-        }
-
-        h1 span {
-            color: #f6ad55;
-        }
-
-        p.subtitle {
-            font-size: 1.1rem;
-            max-width: 600px;
-            color: #a0aec0;
-            margin-bottom: 30px;
-            line-height: 1.6;
-        }
-
-        /* Music Player Box */
-        .player-box {
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            padding: 20px 40px;
-            border-radius: 20px;
+        /* Player Controls */
+        .player-controls {
+            background: rgba(25, 27, 48, 0.6);
             backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 15px 30px;
+            border-radius: 50px;
             display: flex;
             align-items: center;
             gap: 20px;
             margin-bottom: 40px;
-            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
         }
 
         .play-btn {
-            background: #f6ad55;
-            color: #0f1020;
+            background: linear-gradient(135deg, #ff758c, #ff7eb3);
             border: none;
-            width: 60px;
-            height: 60px;
+            width: 50px;
+            height: 50px;
             border-radius: 50%;
+            color: white;
             font-size: 1.2rem;
             cursor: pointer;
-            transition: 0.3s;
             display: flex;
-            align-items: center;
             justify-content: center;
+            align-items: center;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 4px 15px rgba(255, 117, 140, 0.4);
         }
 
         .play-btn:hover {
-            transform: scale(1.1);
-            background: #ed8936;
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(255, 117, 140, 0.6);
         }
 
         .track-info {
@@ -187,176 +229,175 @@
 
         .track-title {
             font-weight: 600;
-            font-size: 1.1rem;
+            font-size: 0.95rem;
             color: #fff;
         }
 
         .track-artist {
-            font-size: 0.9rem;
-            color: #a0aec0;
+            font-size: 0.8rem;
+            color: #94a3b8;
         }
 
         /* CTA Button */
+        .cta-box {
+            background: rgba(25, 27, 48, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 40px;
+            border-radius: 24px;
+            max-width: 600px;
+            width: 100%;
+            margin: 0 auto 60px;
+            backdrop-filter: blur(10px);
+        }
+
         .cta-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 12px;
-            background: linear-gradient(135deg, #f6ad55 0%, #ed8936 100%);
-            color: #0f1020;
-            padding: 16px 36px;
-            border-radius: 30px;
+            display: inline-block;
+            background: linear-gradient(135deg, #ff758c, #7579ff);
+            color: white;
+            padding: 16px 40px;
+            border-radius: 50px;
+            text-decoration: none;
             font-weight: 700;
             font-size: 1.1rem;
-            text-decoration: none;
-            transition: 0.3s;
-            box-shadow: 0 10px 25px rgba(246, 173, 85, 0.3);
+            box-shadow: 0 10px 25px rgba(117, 121, 255, 0.3);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
         }
 
         .cta-btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 15px 30px rgba(246, 173, 85, 0.4);
+            transform: translateY(-2px);
+            box-shadow: 0 15px 30px rgba(117, 121, 255, 0.5);
         }
 
         /* Features Section */
         .features {
-            padding: 80px 8%;
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 30px;
-            background: rgba(0,0,0,0.2);
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            max-width: 900px;
+            margin: 0 auto 80px;
+            padding: 0 20px;
         }
 
         .feature-card {
-            background: rgba(255, 255, 255, 0.02);
+            background: rgba(25, 27, 48, 0.3);
             border: 1px solid rgba(255, 255, 255, 0.05);
-            padding: 30px;
-            border-radius: 15px;
+            padding: 30px 20px;
+            border-radius: 16px;
             text-align: center;
-            transition: 0.3s;
+            transition: transform 0.3s;
         }
 
         .feature-card:hover {
             transform: translateY(-5px);
-            background: rgba(255, 255, 255, 0.04);
-            border-color: rgba(246, 173, 85, 0.3);
+            background: rgba(25, 27, 48, 0.5);
         }
 
         .feature-card i {
-            font-size: 2.5rem;
-            color: #f6ad55;
-            margin-bottom: 20px;
+            font-size: 2rem;
+            color: #ffb199;
+            margin-bottom: 15px;
         }
 
         .feature-card h3 {
-            font-size: 1.2rem;
+            font-size: 1.1rem;
             margin-bottom: 10px;
             color: #fff;
         }
 
         .feature-card p {
-            font-size: 0.95rem;
-            color: #a0aec0;
+            font-size: 0.9rem;
+            color: #94a3b8;
             line-height: 1.5;
         }
 
         /* Footer */
         footer {
             text-align: center;
-            padding: 40px;
-            background: #0a0b14;
-            color: #718096;
-            font-size: 0.9rem;
+            padding: 30px;
             border-top: 1px solid rgba(255, 255, 255, 0.05);
+            color: #64748b;
+            font-size: 0.85rem;
         }
 
         footer span {
-            color: #f6ad55;
-        }
-
-        @media (max-width: 768px) {
-            h1 { font-size: 2rem; }
-            .player-box { flex-direction: column; text-align: center; }
-            .track-info { text-align: center; }
+            color: #ffb199;
         }
     </style>
 </head>
 <body>
 
-    <div class="bg-animation" id="bgAnimation"></div>
+    <div class="bg-glow">
+        <div class="glow-circle glow-1"></div>
+        <div class="glow-circle glow-2"></div>
+    </div>
 
     <header>
         <div class="logo">
-            <i class="fa-solid fa-headphones-simple"></i> Tâm Vạn Phúc
+            <i class="fa-solid fa-headphones"></i> Tâm Vạn Phúc
         </div>
-        <div class="brand-tag">Lofi Space</div>
+        <div class="ecosystem-tag">Lofi-Music Station</div>
     </header>
 
-    <section class="hero">
-        <div class="vinyl-container">
-            <div class="vinyl" id="vinylDisc"></div>
-        </div>
+    <main>
+        <section class="hero">
+            <h1>Gác Lại Bộn Bề,<br>Tìm Về Sự An Yên</h1>
+            <p>Không gian âm nhạc Lofi êm dịu, giúp bạn chữa lành tâm hồn, tập trung làm việc và thư giãn sau những giờ phút căng thẳng.</p>
 
-        <h1>Chữa Lành Tâm Hồn Cùng <span>Lofi An Nhiên</span></h1>
-        <p class="subtitle">Gác lại những bộn bề, thả mình vào không gian âm nhạc dịu êm để tìm lại sự bình yên sâu thẳm bên trong.</p>
-
-        <div class="player-box">
-            <button class="play-btn" id="playBtn" onclick="togglePlay()">
-                <i class="fa-solid fa-play" id="playIcon"></i>
-            </button>
-            <div class="track-info">
-                <div class="track-title">Cà Phê Sáng & Những Giấc Mơ</div>
-                <div class="track-artist">Tâm Vạn Phúc Lofi Radio</div>
+            <div class="vinyl-container">
+                <div class="vinyl" id="vinylDisc">
+                    <div class="vinyl-center"></div>
+                </div>
             </div>
-        </div>
 
-        <a href="afl_b08327f13ac81560aef9d64707d0592420ac9cda" class="cta-btn">
-            <i class="fa-solid fa-compact-disc"></i> Trải Nghiệm Trọn Vẹn Không Gian Lofi
-        </a>
-    </section>
+            <div class="player-controls">
+                <button class="play-btn" id="playBtn" onclick="togglePlay()">
+                    <i class="fa-solid fa-play" id="playIcon"></i>
+                </button>
+                <div class="track-info">
+                    <div class="track-title" id="trackTitle">Cà Phê Sáng & Mưa Bay</div>
+                    <div class="track-artist">Tâm Vạn Phúc Lofi Chill</div>
+                </div>
+            </div>
 
-    <section class="features">
-        <div class="feature-card">
-            <i class="fa-solid fa-mug-hot"></i>
-            <h3>Thư Giãn Tối Đa</h3>
-            <p>Những giai điệu chậm rãi giúp xua tan căng thẳng, lấy lại năng lượng tích cực sau giờ làm việc.</p>
-        </div>
-        <div class="feature-card">
-            <i class="fa-solid fa-book-open"></i>
-            <h3>Tập Trung Học Tập</h3>
-            <p>Nhịp beat nhẹ nhàng không lời là người bạn đồng hành hoàn hảo cho việc đọc sách và làm việc.</p>
-        </div>
-        <div class="feature-card">
-            <i class="fa-solid fa-moon"></i>
-            <h3>Giấc Ngủ An Lành</h3>
-            <p>Âm thanh mưa nhẹ và tiếng đàn lofi đưa bạn chìm vào giấc ngủ sâu và ngon hơn mỗi đêm.</p>
-        </div>
-    </section>
+            <div class="cta-box">
+                <p style="margin-bottom: 20px; color: #cbd5e1; font-size: 1rem;">Trải nghiệm trọn bộ thư viện âm thanh chữa lành độc quyền từ hệ sinh thái của chúng tôi.</p>
+                <a href="afl_b08327f13ac81560aef9d64707d0592420ac9cda" class="cta-btn" target="_blank" rel="nofollow">
+                    Khám Phá Ngay <i class="fa-solid fa-arrow-right" style="margin-left: 8px;"></i>
+                </a>
+            </div>
+        </section>
+
+        <section class="features">
+            <div class="feature-card">
+                <i class="fa-solid fa-mug-hot"></i>
+                <h3>Thư Giãn Tuyệt Đối</h3>
+                <p>Giai điệu chậm rãi kết hợp âm thanh mưa rơi tự nhiên, xoa dịu mọi lo âu.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fa-solid fa-brain"></i>
+                <h3>Tập Trung Tối Đa</h3>
+                <p>Nhịp beat nhẹ nhàng giúp não bộ kích thích sự sáng tạo và năng suất làm việc.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fa-solid fa-moon"></i>
+                <h3>Giấc Ngủ Ngon</h3>
+                <p>Âm thanh tần số thấp giúp dễ dàng chìm sâu vào giấc ngủ và phục hồi năng lượng.</p>
+            </div>
+        </section>
+    </main>
 
     <footer>
-        <p>&copy; 2024 Thuộc hệ sinh thái <span>Tâm Vạn Phúc</span>. All rights reserved.</p>
+        <p>&copy; 2024 <span>Tâm Vạn Phúc Ecosystem</span>. All rights reserved.</p>
     </footer>
 
     <script>
-        // Tạo hiệu ứng sao rơi
-        const bgAnimation = document.getElementById('bgAnimation');
-        const numberOfStars = 50;
-
-        for (let i = 0; i < numberOfStars; i++) {
-            const star = document.createElement('div');
-            star.classList.add('star');
-            star.style.width = `${Math.random() * 3}px`;
-            star.style.height = star.style.width;
-            star.style.top = `${Math.random() * 100}%`;
-            star.style.left = `${Math.random() * 100}%`;
-            star.style.animationDuration = `${Math.random() * 3 + 2}s`;
-            star.style.animationDelay = `${Math.random() * 5}s`;
-            bgAnimation.appendChild(star);
-        }
-
-        // Xử lý nút play/pause giả lập đĩa than
-        let isPlaying = false;
         const vinylDisc = document.getElementById('vinylDisc');
+        const playBtn = document.getElementById('playBtn');
         const playIcon = document.getElementById('playIcon');
+        
+        let isPlaying = false;
 
         function togglePlay() {
             isPlaying = !isPlaying;
