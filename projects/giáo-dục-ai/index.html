@@ -8,12 +8,12 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         :root {
-            --primary: #6C5CE7;
-            --secondary: #00CEC9;
-            --dark: #2D3436;
-            --light: #F9FAFB;
-            --accent: #FF7675;
-            --gradient: linear-gradient(135deg, #6C5CE7 0%, #a29bfe 100%);
+            --primary: #6366f1;
+            --secondary: #a855f7;
+            --accent: #ec4899;
+            --dark: #0f172a;
+            --light: #f8fafc;
+            --gradient: linear-gradient(135deg, #6366f1 0%, #a855f7 50%, #ec4899 100%);
         }
 
         * {
@@ -24,8 +24,9 @@
         }
 
         body {
-            background-color: var(--light);
-            color: var(--dark);
+            background-color: var(--dark);
+            color: var(--light);
+            overflow-x: hidden;
             line-height: 1.6;
         }
 
@@ -37,253 +38,339 @@
 
         /* Header */
         header {
-            background: white;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            padding: 20px 0;
             position: fixed;
-            width: 100%;
             top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(15, 23, 42, 0.9);
+            backdrop-filter: blur(10px);
             z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
         }
 
         .nav {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            height: 70px;
         }
 
         .logo {
-            font-weight: 800;
             font-size: 24px;
-            color: var(--primary);
-            text-transform: uppercase;
+            font-weight: 800;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
 
-        .logo span {
-            color: var(--secondary);
-        }
-
-        .cta-btn {
-            background: var(--primary);
-            color: white;
-            padding: 12px 25px;
-            border-radius: 50px;
-            text-decoration: none;
-            font-weight: 650;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 15px rgba(108, 92, 231, 0.3);
-        }
-
-        .cta-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(108, 92, 231, 0.4);
-            background: #5b4be2;
+        .eco-tag {
+            font-size: 12px;
+            background: rgba(99, 102, 241, 0.2);
+            padding: 4px 12px;
+            border-radius: 20px;
+            border: 1px solid var(--primary);
+            color: #818cf8;
+            font-weight: 600;
         }
 
         /* Hero Section */
         .hero {
             padding: 160px 0 100px;
-            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
             text-align: center;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 600px;
+            height: 600px;
+            background: var(--gradient);
+            filter: blur(150px);
+            opacity: 0.15;
+            z-index: -1;
+            border-radius: 50%;
         }
 
         .hero h1 {
-            font-size: 42px;
-            color: var(--dark);
-            margin-bottom: 20px;
+            font-size: clamp(32px, 5vw, 56px);
             font-weight: 800;
+            margin-bottom: 24px;
+            line-height: 1.2;
         }
 
         .hero h1 span {
-            color: var(--primary);
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
 
         .hero p {
-            font-size: 18px;
+            font-size: clamp(16px, 2vw, 20px);
+            color: #94a3b8;
             max-width: 800px;
-            margin: 0 auto 30px;
-            color: #636e72;
+            margin: 0 auto 40px;
         }
 
-        .hero-badge {
+        .cta-btn {
             display: inline-block;
-            background: rgba(108, 92, 231, 0.1);
-            color: var(--primary);
-            padding: 8px 16px;
-            border-radius: 20px;
-            font-weight: 600;
-            margin-bottom: 20px;
+            background: var(--gradient);
+            color: white;
+            padding: 18px 40px;
+            font-size: 18px;
+            font-weight: 700;
+            border-radius: 50px;
+            text-decoration: none;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 10px 25px -5px rgba(99, 102, 241, 0.4);
+            border: none;
+            cursor: pointer;
         }
 
-        /* Features */
+        .cta-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px -5px rgba(99, 102, 241, 0.6);
+        }
+
+        /* Features Section */
         .features {
-            padding: 80px 0;
-            background: white;
+            padding: 100px 0;
+            background: rgba(30, 41, 59, 0.5);
         }
 
         .section-title {
             text-align: center;
-            margin-bottom: 50px;
+            font-size: 36px;
+            font-weight: 800;
+            margin-bottom: 60px;
         }
 
-        .section-title h2 {
-            font-size: 32px;
-            color: var(--dark);
-            margin-bottom: 15px;
+        .section-title span {
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
 
-        .grid-3 {
+        .grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
             gap: 30px;
         }
 
         .card {
-            background: var(--light);
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.1);
             padding: 40px 30px;
-            border-radius: 15px;
-            text-align: center;
-            transition: all 0.3s ease;
-            border: 1px solid #edf2f7;
+            border-radius: 20px;
+            transition: transform 0.3s, border-color 0.3s;
         }
 
         .card:hover {
             transform: translateY(-5px);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
-            background: white;
+            border-color: var(--primary);
         }
 
         .card i {
             font-size: 40px;
-            color: var(--primary);
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
             margin-bottom: 20px;
         }
 
         .card h3 {
             font-size: 20px;
             margin-bottom: 15px;
-        }
-
-        /* Ecosystem Banner */
-        .ecosystem {
-            padding: 60px 0;
-            background: var(--gradient);
-            color: white;
-            text-align: center;
-        }
-
-        .ecosystem h2 {
-            font-size: 28px;
-            margin-bottom: 15px;
-        }
-
-        .ecosystem p {
-            font-size: 16px;
-            max-width: 700px;
-            margin: 0 auto 30px;
-            opacity: 0.9;
-        }
-
-        .btn-light {
-            background: white;
-            color: var(--primary);
-            padding: 15px 35px;
-            border-radius: 50px;
-            text-decoration: none;
             font-weight: 700;
-            display: inline-block;
-            transition: all 0.3s ease;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
         }
 
-        .btn-light:hover {
-            background: var(--dark);
+        .card p {
+            color: #94a3b8;
+            font-size: 15px;
+        }
+
+        /* Benefits Section */
+        .benefits {
+            padding: 100px 0;
+        }
+
+        .benefit-item {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .benefit-item:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .benefit-text {
+            flex: 1;
+        }
+
+        .benefit-text h2 {
+            font-size: 32px;
+            margin-bottom: 20px;
+        }
+
+        .benefit-text p {
+            color: #94a3b8;
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+
+        .benefit-image {
+            flex: 1;
+            background: var(--gradient);
+            height: 300px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 80px;
             color: white;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        /* Testimonials */
+        .testimonials {
+            padding: 100px 0;
+            background: rgba(30, 41, 59, 0.5);
+        }
+
+        .testimonial-card {
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 20px;
+            position: relative;
+        }
+
+        .testimonial-card p {
+            font-style: italic;
+            color: #cbd5e1;
+            margin-bottom: 20px;
+        }
+
+        .author {
+            font-weight: 700;
+            color: var(--accent);
         }
 
         /* Footer */
         footer {
-            background: var(--dark);
-            color: white;
-            padding: 40px 0;
+            padding: 60px 0;
             text-align: center;
-            font-size: 14px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #64748b;
         }
 
         footer p {
-            opacity: 0.7;
+            margin-bottom: 10px;
         }
 
         @media (max-width: 768px) {
-            .hero h1 {
-                font-size: 32px;
+            .benefit-item {
+                flex-direction: column !important;
+                gap: 20px;
             }
-            .hero p {
-                font-size: 16px;
+            .benefit-image {
+                width: 100%;
+                height: 200px;
             }
         }
     </style>
 </head>
 <body>
 
-    <!-- Header -->
     <header>
         <div class="container nav">
-            <div class="logo">Tâm Vạn Phúc <span>AI</span></div>
-            <a href="afl_b08327f13ac81560aef9d64707d0592420ac9cda" class="cta-btn">Nhận Tư Vấn Ngay</a>
+            <div class="logo">Tâm Vạn Phúc</div>
+            <div class="eco-tag">Hệ Sinh Thái Giáo Dục AI</div>
         </div>
     </header>
 
-    <!-- Hero Section -->
     <section class="hero">
         <div class="container">
-            <span class="hero-badge">Hệ sinh thái Giáo Dục AI - Tâm Vạn Phúc</span>
-            <h1>Làm Chủ <span>Trí Tuệ Nhân Tạo</span> Trong Giảng Dạy & Học Tập</h1>
-            <p>Khám phá giải pháp ứng dụng AI tiên tiến giúp giáo viên tối ưu 80% thời gian soạn giáo án, cá nhân hóa lộ trình học tập và bứt phá hiệu suất cùng Tâm Vạn Phúc.</p>
-            <a href="afl_b08327f13ac81560aef9d64707d0592420ac9cda" class="cta-btn" style="font-size: 18px; padding: 15px 35px;">Đăng Ký Trải Nghiệm Ngay</a>
+            <h1>Cách Mạng Hóa Giảng Dạy Cùng <span>Trí Tuệ Nhân Tạo</span></h1>
+            <p>Trang bị cho giáo viên và học sinh những công cụ AI tiên tiến nhất từ Tâm Vạn Phúc. Tối ưu 80% thời gian soạn án, cá nhân hóa lộ trình học tập chỉ trong vài giây.</p>
+            <a href="afl_b08327f13ac81560aef9d64707d0592420ac9cda" class="cta-btn">Nhận Giải Pháp AI Ngay <i class="fas fa-arrow-right"></i></a>
         </div>
     </section>
 
-    <!-- Features Section -->
     <section class="features">
         <div class="container">
-            <div class="section-title">
-                <h2>Giải Pháp Toàn Diện Cho Giáo Dục Thời Đại Số</h2>
-                <p>Được thiết kế chuyên biệt cho nhà giáo và học sinh Việt Nam</p>
-            </div>
-            <div class="grid-3">
+            <h2 class="section-title">Tại Sao Chọn <span>Giáo Dục AI</span>?</h2>
+            <div class="grid">
                 <div class="card">
-                    <i class="fas fa-robot"></i>
-                    <h3>Trợ Lý AI Soạn Giáo Án</h3>
-                    <p>Tự động hóa việc tạo kế hoạch bài dạy chuẩn Bộ GD&ĐT chỉ trong vài phút với sự hỗ trợ của AI.</p>
+                    <i class="fas fa-bolt"></i>
+                    <h3>Tối Ưu Thời Gian</h3>
+                    <p>Tạo giáo án, bài tập và đề kiểm tra chuẩn hóa chỉ với vài câu lệnh đơn giản, tiết kiệm hàng giờ làm việc mỗi ngày.</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-brain"></i>
+                    <h3>Cá Nhân Hóa Học Tập</h3>
+                    <p>AI phân tích năng lực từng học sinh, đưa ra lộ trình học tập riêng biệt giúp bứt phá điểm số nhanh chóng.</p>
                 </div>
                 <div class="card">
                     <i class="fas fa-chart-line"></i>
-                    <h3>Cá Nhân Hóa Lộ Trình</h3>
-                    <p>Phân tích điểm mạnh, điểm yếu của từng học viên để đưa ra phương pháp tiếp thu kiến thức tối ưu nhất.</p>
-                </div>
-                <div class="card">
-                    <i class="fas fa-graduation-cap"></i>
-                    <h3>Kỹ Năng Thế Kỷ 21</h3>
-                    <p>Trang bị tư duy công nghệ và kỹ năng prompt engineering giúp người học làm chủ tương lai.</p>
+                    <h3>Bắt Kịp Xu Thế</h3>
+                    <p>Trang bị kỹ năng số thế hệ mới, giúp học sinh tự tin bước vào kỷ nguyên công nghệ toàn cầu.</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Ecosystem Banner -->
-    <section class="ecosystem">
+    <section class="benefits">
         <div class="container">
-            <h2>Đồng Hành Cùng Hệ Sinh Thái Tâm Vạn Phúc</h2>
-            <p>Chúng tôi cam kết mang lại các giá trị giáo dục bền vững, kết hợp giữa tâm huyết nhà giáo và sức mạnh công nghệ đột phá.</p>
-            <a href="afl_b08327f13ac81560aef9d64707d0592420ac9cda" class="btn-light">Khám Phá Ngay Khóa Học AI</a>
+            <div class="benefit-item">
+                <div class="benefit-text">
+                    <h2>Giải pháp toàn diện cho Giáo Viên hiện đại</h2>
+                    <p>Không còn áp lực sổ sách hay thức đêm soạn giáo án. Hệ thống trợ lý ảo AI của Tâm Vạn Phúc sẽ đồng hành cùng bạn tạo ra những giờ học hứng khởi, sáng tạo và đầy cảm xúc.</p>
+                    <a href="afl_b08327f13ac81560aef9d64707d0592420ac9cda" class="cta-btn" style="padding: 12px 30px; font-size: 16px;">Khám Phá Ngay</a>
+                </div>
+                <div class="benefit-image">
+                    <i class="fas fa-chalkboard-teacher"></i>
+                </div>
+            </div>
+
+            <div class="benefit-item">
+                <div class="benefit-text">
+                    <h2>Đột phá năng lực tự học cho Học Sinh</h2>
+                    <p>Biến AI thành gia sư riêng 1 kèm 1 sẵn sàng giải đáp mọi thắc mắc 24/7. Khơi gợi tư duy phản biện và khả năng sáng tạo vô hạn từ mỗi học viên.</p>
+                    <a href="afl_b08327f13ac81560aef9d64707d0592420ac9cda" class="cta-btn" style="padding: 12px 30px; font-size: 16px;">Đăng Ký Trải Nghiệm</a>
+                </div>
+                <div class="benefit-image">
+                    <i class="fas fa-user-graduate"></i>
+                </div>
+            </div>
         </div>
     </section>
 
-    <!-- Footer -->
+    <section class="testimonials">
+        <div class="container">
+            <h2 class="section-title">Phản Hồi Từ <span>Người Dùng</span></h2>
+            <div class="grid">
+                <div class="testimonial-card">
+                    <p>"Từ khi áp dụng hệ thống AI của Tâm Vạn Phúc, tôi tiết kiệm được 70% thời gian soạn bài mà chất lượng tiết học lại tăng lên rõ rệt. Học sinh vô cùng hào hứng!"</p>
+                    <div class="author">- Cô Nguyễn Thị Mai (Giáo viên THPT)</div>
+                </div>
+                <div class="testimonial-card">
+                    <p>"Con tôi đã tự giác học tập hơn rất nhiều nhờ có trợ lý AI hướng dẫn chi tiết từng bài toán khó. Cảm ơn hệ sinh thái Tâm Vạn Phúc rất nhiều!"</p>
+                    <div class="author">- Anh Trần Văn Nam (Phụ huynh học sinh)</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <footer>
         <div class="container">
-            <p>&copy; 2024 Tâm Vạn Phúc - Giáo Dục AI. Bảo lưu mọi quyền.</p>
+            <p>&copy; 2024 Tâm Vạn Phúc - Hệ sinh thái Giáo Dục AI hàng đầu.</p>
+            <p>Bản quyền thuộc về Tâm Vạn Phúc. All rights reserved.</p>
         </div>
     </footer>
 
