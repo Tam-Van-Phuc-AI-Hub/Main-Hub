@@ -8,325 +8,335 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         :root {
-            --bg-color: #121826;
+            --bg-color: #121216;
             --card-bg: rgba(255, 255, 255, 0.05);
-            --accent-color: #ff9a9e;
-            --accent-gradient: linear-gradient(135deg, #fbc2eb 0%, #a6c1ee 100%);
-            --text-color: #e2e8f0;
-            --text-muted: #94a3b8;
+            --primary-color: #ff9a9e;
+            --secondary-color: #fecfef;
+            --accent-color: #a18cd1;
+            --text-color: #e0e0e0;
+            --text-muted: #a0a0a0;
         }
 
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
+            font-family: 'Quicksand', sans-serif;
         }
 
         body {
-            font-family: 'Quicksand', sans-serif;
             background-color: var(--bg-color);
             color: var(--text-color);
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(161, 140, 209, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(255, 154, 158, 0.15) 0%, transparent 40%);
+            background-attachment: fixed;
             min-height: 100vh;
             display: flex;
             flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            overflow-x: hidden;
-            position: relative;
-        }
-
-        /* Background Animated Particles/Glow */
-        .bg-glow {
-            position: absolute;
-            width: 400px;
-            height: 400px;
-            background: linear-gradient(135deg, rgba(251, 194, 235, 0.15), rgba(166, 193, 238, 0.15));
-            filter: blur(80px);
-            border-radius: 50%;
-            z-index: -1;
-            animation: float 10s ease-in-out infinite alternate;
-        }
-
-        .bg-glow:nth-child(2) {
-            top: 10%;
-            right: 10%;
-            animation-delay: -5s;
-        }
-
-        @keyframes float {
-            0% { transform: translateY(0) scale(1); }
-            100% { transform: translateY(-30px) scale(1.1); }
+            justify-content: space-between;
         }
 
         .container {
-            width: 100%;
-            max-width: 480px;
+            max-width: 600px;
+            margin: 0 auto;
             padding: 20px;
-            text-align: center;
-            z-index: 1;
-        }
-
-        /* Ecosystem Brand */
-        .brand {
-            font-size: 0.9rem;
-            text-transform: uppercase;
-            letter-spacing: 3px;
-            color: var(--text-muted);
-            margin-bottom: 15px;
-            font-weight: 600;
-        }
-
-        /* Vinyl Disc Animation */
-        .vinyl-container {
-            position: relative;
-            width: 180px;
-            height: 180px;
-            margin: 0 auto 25px auto;
-        }
-
-        .vinyl {
             width: 100%;
-            height: 100%;
-            background: #000;
+        }
+
+        header {
+            text-align: center;
+            padding: 30px 0;
+        }
+
+        .brand-logo {
+            width: 100px;
+            height: 100px;
             border-radius: 50%;
-            border: 8px solid #2a2a2a;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-            position: relative;
-            animation: rotate 10s linear infinite;
-            animation-play-state: paused;
+            object-fit: cover;
+            border: 3px solid var(--primary-color);
+            box-shadow: 0 0 20px rgba(255, 154, 158, 0.4);
+            margin-bottom: 15px;
+            animation: pulse 4s infinite ease-in-out;
         }
 
-        .vinyl.playing {
-            animation-play-state: running;
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 0 20px rgba(255, 154, 158, 0.4); }
+            50% { transform: scale(1.05); box-shadow: 0 0 30px rgba(161, 140, 209, 0.6); }
+            100% { transform: scale(1); box-shadow: 0 0 20px rgba(255, 154, 158, 0.4); }
         }
 
-        .vinyl::before {
-            content: '';
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            width: 60px;
-            height: 60px;
-            background: var(--accent-gradient);
-            border-radius: 50%;
-            border: 3px solid #fff;
-        }
-
-        .vinyl::after {
-            content: '';
-            position: absolute;
-            top: 0; left: 0; right: 0; bottom: 0;
-            background: repeating-radial-gradient(circle at center, transparent, transparent 4px, rgba(255,255,255,0.05) 5px, rgba(255,255,255,0.05) 6px);
-            border-radius: 50%;
-            pointer-events: none;
-        }
-
-        @keyframes rotate {
-            100% { transform: rotate(360deg); }
-        }
-
-        /* Main Heading */
         h1 {
             font-size: 1.8rem;
-            margin-bottom: 10px;
-            font-weight: 700;
-            background: var(--accent-gradient);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        p.subtitle {
-            font-size: 1rem;
-            color: var(--text-muted);
-            margin-bottom: 30px;
-        }
-
-        /* Audio Player Box */
-        .player-box {
-            background: var(--card-bg);
-            backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            padding: 20px;
-            border-radius: 20px;
-            margin-bottom: 30px;
-            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
-        }
-
-        .track-info {
-            margin-bottom: 15px;
-        }
-
-        .track-title {
-            font-weight: 600;
-            font-size: 1.1rem;
+            color: #fff;
             margin-bottom: 5px;
+            font-weight: 700;
         }
 
-        .track-artist {
+        .ecosystem-tag {
             font-size: 0.85rem;
-            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--accent-color);
+            margin-bottom: 15px;
+            font-weight: 600;
         }
 
-        .controls {
+        .bio {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin-bottom: 30px;
+            padding: 0 10px;
+        }
+
+        .player-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            text-align: center;
+        }
+
+        .now-playing {
             display: flex;
             align-items: center;
             justify-content: center;
+            gap: 10px;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+            color: var(--primary-color);
+        }
+
+        .equalizer {
+            display: flex;
+            align-items: flex-end;
+            gap: 3px;
+            height: 15px;
+        }
+
+        .bar {
+            width: 3px;
+            background: var(--primary-color);
+            animation: bounce 1.2s infinite ease-in-out;
+        }
+
+        .bar:nth-child(2) { animation-delay: 0.2s; }
+        .bar:nth-child(3) { animation-delay: 0.4s; }
+        .bar:nth-child(4) { animation-delay: 0.6s; }
+
+        @keyframes bounce {
+            0%, 100% { height: 4px; }
+            50% { height: 15px; }
+        }
+
+        .audio-controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
             gap: 20px;
         }
 
-        .btn-control {
-            background: none;
+        .control-btn {
+            background: rgba(255, 255, 255, 0.1);
             border: none;
-            color: var(--text-color);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            color: white;
             font-size: 1.2rem;
             cursor: pointer;
-            transition: 0.2s;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
 
-        .btn-control:hover {
-            color: var(--accent-color);
+        .control-btn:hover {
+            background: var(--primary-color);
+            color: var(--bg-color);
             transform: scale(1.1);
         }
 
-        .btn-play-toggle {
-            width: 50px;
-            height: 50px;
-            background: var(--accent-gradient);
-            border: none;
-            border-radius: 50%;
-            color: #121826;
-            font-size: 1.2rem;
-            cursor: pointer;
+        .link-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+
+        .link-item {
             display: flex;
             align-items: center;
-            justify-content: center;
-            box-shadow: 0 4px 15px rgba(251, 194, 235, 0.4);
-            transition: 0.3s;
-        }
-
-        .btn-play-toggle:hover {
-            transform: scale(1.05);
-            box-shadow: 0 6px 20px rgba(251, 194, 235, 0.6);
-        }
-
-        /* Affiliate CTA Button */
-        .cta-container {
-            margin-top: 20px;
-        }
-
-        .btn-cta {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 12px;
-            width: 100%;
-            padding: 16px 24px;
-            background: var(--accent-gradient);
-            color: #121826;
-            font-weight: 700;
-            font-size: 1.05rem;
+            justify-content: space-between;
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 16px 20px;
             border-radius: 16px;
+            color: white;
             text-decoration: none;
-            box-shadow: 0 10px 25px -5px rgba(166, 193, 238, 0.4);
+            font-weight: 500;
             transition: all 0.3s ease;
             position: relative;
             overflow: hidden;
         }
 
-        .btn-cta:hover {
+        .link-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.05), transparent);
+            transition: 0.5s;
+        }
+
+        .link-item:hover::before {
+            left: 100%;
+        }
+
+        .link-item:hover {
             transform: translateY(-3px);
-            box-shadow: 0 15px 30px -5px rgba(166, 193, 238, 0.6);
+            border-color: var(--primary-color);
+            box-shadow: 0 5px 20px rgba(255, 154, 158, 0.2);
+            background: rgba(255, 255, 255, 0.08);
         }
 
-        .btn-cta:active {
-            transform: translateY(0);
+        .link-content {
+            display: flex;
+            align-items: center;
+            gap: 15px;
         }
 
-        /* Footer */
+        .link-content i {
+            font-size: 1.2rem;
+            color: var(--primary-color);
+            width: 24px;
+            text-align: center;
+        }
+
+        .link-arrow {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            transition: transform 0.3s ease;
+        }
+
+        .link-item:hover .link-arrow {
+            transform: translateX(5px);
+            color: var(--primary-color);
+        }
+
         footer {
-            margin-top: 40px;
+            text-align: center;
+            padding: 20px 0;
             font-size: 0.8rem;
             color: var(--text-muted);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
         }
 
-        footer a {
-            color: var(--text-muted);
-            text-decoration: none;
+        footer span {
+            color: var(--primary-color);
         }
     </style>
 </head>
 <body>
 
-    <div class="bg-glow"></div>
-    <div class="bg-glow"></div>
-
     <div class="container">
-        <div class="brand">Tâm Vạn Phúc • Lofi Space</div>
-        
-        <div class="vinyl-container">
-            <div class="vinyl" id="vinylDisc"></div>
-        </div>
+        <header>
+            <img src="https://images.unsplash.com/photo-1518609878373-06d740f60d8b?w=300&h=300&fit=crop" alt="Lofi Avatar" class="brand-logo">
+            <div class="ecosystem-tag">Hệ sinh thái Tâm Vạn Phúc</div>
+            <h1>Góc Lofi An Nhiên</h1>
+            <p class="bio">Chữa lành tâm hồn qua từng giai điệu lofi du dương. Nơi tìm lại sự bình yên giữa những bộn bề cuộc sống.</p>
+        </header>
 
-        <h1>Góc Nhỏ Bình Yên</h1>
-        <p class="subtitle">Thả lỏng tâm hồn theo từng giai điệu Lofi chữa lành</p>
-
-        <div class="player-box">
-            <div class="track-info">
-                <div class="track-title" id="trackTitle">Cà Phê Sớm Mai & Mưa Bay</div>
-                <div class="track-artist">Tâm Vạn Phúc Lofi Radio</div>
+        <div class="player-card">
+            <div class="now-playing">
+                <span>Giai điệu chữa lành đang phát</span>
+                <div class="equalizer">
+                    <div class="bar"></div>
+                    <div class="bar"></div>
+                    <div class="bar"></div>
+                    <div class="bar"></div>
+                </div>
             </div>
-            
-            <div class="controls">
-                <button class="btn-control" id="prevBtn"><i class="fa-solid fa-backward-step"></i></button>
-                <button class="btn-play-toggle" id="playBtn"><i class="fa-solid fa-play" id="playIcon"></i></button>
-                <button class="btn-control" id="nextBtn"><i class="fa-solid fa-forward-step"></i></button>
+            <div class="audio-controls">
+                <button class="control-btn" id="playBtn" onclick="togglePlay()"><i class="fas fa-play" id="playIcon"></i></button>
             </div>
-            
-            <!-- Audio source mẫu không bản quyền chữa lành -->
-            <audio id="audioSource" loop>
-                <source src="https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf756.mp3?filename=lofi-study-112191.mp3" type="audio/mpeg">
+            <!-- Hidden Audio -->
+            <audio id="lofiAudio" loop>
+                <source src="https://assets.mixkit.co/music/preview/mixkit-spirit-in-the-woods-139.mp3" type="audio/mpeg">
                 Trình duyệt của bạn không hỗ trợ thẻ audio.
             </audio>
         </div>
 
-        <div class="cta-container">
-            <!-- Link Affiliate được cung cấp -->
-            <a href="afl_b08327f13ac81560aef9d64707d0592420ac9cda" class="btn-cta" target="_blank" rel="noopener noreferrer">
-                <i class="fa-solid fa-headphones"></i> Nhận Trọn Bộ Playlist & Tai Nghe Thư Giãn
+        <div class="link-list">
+            <!-- Link Affiliate Chính Thức -->
+            <a href="afl_b08327f13ac81560aef9d64707d0592420ac9cda" class="link-item" target="_blank">
+                <div class="link-content">
+                    <i class="fas fa-headphones-alt"></i>
+                    <span>Tuyển Tập Lofi Sleep & Study (VIP)</span>
+                </div>
+                <i class="fas fa-chevron-right link-arrow"></i>
+            </a>
+
+            <a href="afl_b08327f13ac81560aef9d64707d0592420ac9cda" class="link-item" target="_blank">
+                <div class="link-content">
+                    <i class="fas fa-coffee"></i>
+                    <span>Góc Nhỏ Thư Giãn Cuối Tuần</span>
+                </div>
+                <i class="fas fa-chevron-right link-arrow"></i>
+            </a>
+
+            <a href="afl_b08327f13ac81560aef9d64707d0592420ac9cda" class="link-item" target="_blank">
+                <div class="link-content">
+                    <i class="fas fa-book-open"></i>
+                    <span>Âm Thanh Đọc Sách & Thiền Định</span>
+                </div>
+                <i class="fas fa-chevron-right link-arrow"></i>
+            </a>
+
+            <a href="afl_b08327f13ac81560aef9d64707d0592420ac9cda" class="link-item" target="_blank">
+                <div class="link-content">
+                    <i class="fas fa-heart"></i>
+                    <span>Ủng Hộ Quỹ Tâm Vạn Phúc</span>
+                </div>
+                <i class="fas fa-chevron-right link-arrow"></i>
             </a>
         </div>
-
-        <footer>
-            &copy; 2026 Hệ sinh thái Tâm Vạn Phúc. All rights reserved.
-        </footer>
     </div>
 
+    <footer>
+        <p>&copy; 2024 <span>Tâm Vạn Phúc</span>. All rights reserved.</p>
+    </footer>
+
     <script>
+        const audio = document.getElementById('lofiAudio');
         const playBtn = document.getElementById('playBtn');
         const playIcon = document.getElementById('playIcon');
-        const audioSource = document.getElementById('audioSource');
-        const vinylDisc = document.getElementById('vinylDisc');
-        
         let isPlaying = false;
 
-        playBtn.addEventListener('click', () => {
+        function togglePlay() {
             if (isPlaying) {
-                audioSource.pause();
+                audio.pause();
                 playIcon.classList.remove('fa-pause');
                 playIcon.classList.add('fa-play');
-                vinylDisc.classList.remove('playing');
                 isPlaying = false;
             } else {
-                audioSource.play().catch(e => {
-                    console.log("Autoplay blocked or error:", e);
+                audio.play().then(() => {
+                    playIcon.classList.remove('fa-play');
+                    playIcon.classList.add('fa-pause');
+                    isPlaying = true;
+                }).catch(error => {
+                    console.log("Autoplay prevented:", error);
                 });
-                playIcon.classList.remove('fa-play');
-                playIcon.classList.add('fa-pause');
-                vinylDisc.classList.add('playing');
-                isPlaying = true;
             }
-        });
+        }
     </script>
 </body>
 </html>
