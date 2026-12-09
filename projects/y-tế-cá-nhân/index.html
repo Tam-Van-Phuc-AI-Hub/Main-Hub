@@ -8,11 +8,12 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         :root {
-            --primary: #0A5C36;
-            --secondary: #20C997;
-            --accent: #FFC107;
-            --dark: #2C3E50;
-            --light: #F8F9FA;
+            --primary: #0077b6;
+            --secondary: #00b4d8;
+            --accent: #90e0ef;
+            --dark: #03045e;
+            --light: #f8f9fa;
+            --success: #2a9d8f;
         }
 
         * {
@@ -23,215 +24,251 @@
         }
 
         body {
-            color: var(--dark);
             background-color: var(--light);
+            color: #333;
             line-height: 1.6;
         }
 
+        /* Header */
         header {
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            color: white;
-            padding: 1.5rem 0;
-            position: sticky;
+            background: #fff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: fixed;
+            width: 100%;
             top: 0;
             z-index: 1000;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
         }
 
-        .container {
-            width: 90%;
+        .navbar {
             max-width: 1200px;
             margin: 0 auto;
-        }
-
-        .nav {
+            padding: 15px 20px;
             display: flex;
             justify-content: space-between;
             align-items: center;
         }
 
         .logo {
-            font-size: 1.5rem;
             font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--primary);
+            text-decoration: none;
             display: flex;
             align-items: center;
             gap: 10px;
         }
 
-        .hero {
-            background: linear-gradient(rgba(10, 92, 54, 0.9), rgba(32, 201, 151, 0.9)), url('https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+        .logo span {
+            color: var(--secondary);
+        }
+
+        .cta-btn {
+            background: var(--primary);
             color: white;
-            padding: 100px 0;
+            padding: 10px 25px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 119, 182, 0.3);
+        }
+
+        .cta-btn:hover {
+            background: var(--dark);
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, rgba(0, 119, 182, 0.05) 0%, rgba(144, 224, 239, 0.2) 100%);
+            padding: 160px 20px 100px;
             text-align: center;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
         }
 
         .hero h1 {
             font-size: 2.8rem;
+            color: var(--dark);
             margin-bottom: 20px;
-            font-weight: 700;
+            line-height: 1.2;
         }
 
         .hero p {
-            font-size: 1.2rem;
-            max-width: 700px;
-            margin: 0 auto 30px;
-        }
-
-        .btn {
-            display: inline-block;
-            background-color: var(--accent);
-            color: var(--dark);
-            padding: 15px 40px;
             font-size: 1.1rem;
-            font-weight: 700;
-            text-decoration: none;
-            border-radius: 50px;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            color: #555;
+            margin-bottom: 30px;
         }
 
-        .btn:hover {
-            transform: translateY(-3px);
-            background-color: #ffca28;
-            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        .hero-badges {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
         }
 
-        .features {
-            padding: 80px 0;
+        .badge {
             background: white;
+            padding: 10px 20px;
+            border-radius: 30px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            font-weight: 500;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Features */
+        .features {
+            max-width: 1200px;
+            margin: 80px auto;
+            padding: 0 20px;
         }
 
         .section-title {
             text-align: center;
             font-size: 2.2rem;
-            color: var(--primary);
+            color: var(--dark);
             margin-bottom: 50px;
-            font-weight: 700;
         }
 
-        .grid {
+        .feature-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
             gap: 30px;
         }
 
-        .card {
-            background: var(--light);
+        .feature-card {
+            background: white;
             padding: 40px 30px;
             border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
             text-align: center;
-            transition: 0.3s;
-            border: 1px solid #e0e0e0;
+            transition: all 0.3s ease;
         }
 
-        .card:hover {
+        .feature-card:hover {
             transform: translateY(-10px);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-            border-color: var(--secondary);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.08);
         }
 
-        .card i {
-            font-size: 3rem;
+        .feature-icon {
+            font-size: 2.5rem;
             color: var(--primary);
             margin-bottom: 20px;
         }
 
-        .card h3 {
+        .feature-card h3 {
             font-size: 1.3rem;
             margin-bottom: 15px;
             color: var(--dark);
         }
 
-        .cta-section {
-            background-color: var(--primary);
+        /* Ecosystem Banner */
+        .ecosystem {
+            background: var(--dark);
             color: white;
+            padding: 80px 20px;
             text-align: center;
-            padding: 80px 0;
         }
 
-        .cta-section h2 {
+        .ecosystem-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .ecosystem h2 {
             font-size: 2.5rem;
             margin-bottom: 20px;
+            color: white;
         }
 
-        .cta-section p {
-            font-size: 1.1rem;
-            margin-bottom: 30px;
-            max-width: 600px;
-            margin-left: auto;
-            margin-right: auto;
+        .ecosystem p {
+            margin-bottom: 40px;
+            color: #adb5bd;
         }
 
+        /* Footer */
         footer {
-            background: #1a252f;
+            background: #02033a;
             color: white;
             text-align: center;
-            padding: 30px 0;
+            padding: 30px 20px;
             font-size: 0.9rem;
         }
 
         @media (max-width: 768px) {
-            .hero h1 { font-size: 2rem; }
-            .hero p { font-size: 1rem; }
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .navbar {
+                padding: 10px 15px;
+            }
         }
     </style>
 </head>
 <body>
 
     <header>
-        <div class="container nav">
-            <div class="logo">
+        <nav class="navbar">
+            <a href="#" class="logo">
                 <i class="fa-solid fa-heart-pulse"></i> Tâm Vạn Phúc
-            </div>
-            <div>
-                <a href="afl_b08327f13ac81560aef9d64707d0592420ac9cda" class="btn" style="padding: 10px 20px; font-size: 0.9rem;">Đăng Ký Ngay</a>
-            </div>
-        </div>
+            </a>
+            <a href="https://s.shopee.vn/afl_b08327f13ac81560aef9d64707d0592420ac9cda" class="cta-btn" target="_blank" rel="nofollow">Nhận Tư Vấn Ngay</a>
+        </nav>
     </header>
 
     <section class="hero">
-        <div class="container">
-            <h1>Giải Pháp Y Tế Cá Nhân Toàn Diện</h1>
-            <p>Hệ sinh thái Tâm Vạn Phúc đồng hành cùng sức khỏe gia đình bạn với các thiết bị y tế thông minh và dịch vụ chăm sóc sức khỏe cá nhân hóa đỉnh cao.</p>
-            <a href="afl_b08327f13ac81560aef9d64707d0592420ac9cda" class="btn">Nhận Tư Vấn Miễn Phí</a>
+        <div class="hero-content">
+            <h1>Giải Pháp Y Tế Cá Nhân Toàn Diện Từ Tâm Vạn Phúc</h1>
+            <p>Chăm sóc sức khỏe chủ động cho bạn và gia đình mọi lúc, mọi nơi với thiết bị y tế thông minh và dịch vụ tận tâm chuẩn y khoa.</p>
+            
+            <div class="hero-badges">
+                <div class="badge"><i class="fa-solid fa-shield-halved"></i> Chuẩn Y Khoa</div>
+                <div class="badge"><i class="fa-solid fa-clock"></i> Hỗ trợ 24/7</div>
+                <div class="badge"><i class="fa-solid fa-medal"></i> Chính hãng 100%</div>
+            </div>
+
+            <a href="https://s.shopee.vn/afl_b08327f13ac81560aef9d64707d0592420ac9cda" class="cta-btn" style="font-size: 1.1rem; padding: 15px 35px;" target="_blank" rel="nofollow">Khám Phá Thiết Bị Y Tế</a>
         </div>
     </section>
 
     <section class="features">
-        <div class="container">
-            <h2 class="section-title">Tại Sao Chọn Y Tế Cá Nhân Tâm Vạn Phúc?</h2>
-            <div class="grid">
-                <div class="card">
-                    <i class="fa-solid fa-house-chimney-medical"></i>
-                    <h3>Chăm Sóc Tại Nhà</h3>
-                    <p>Theo dõi các chỉ số sức khỏe liên tục mà không cần đến bệnh viện thường xuyên.</p>
-                </div>
-                <div class="card">
-                    <i class="fa-solid fa-laptop-medical"></i>
-                    <h3>Công Nghệ Hiện Đại</h3>
-                    <p>Thiết bị y tế cá nhân độ chính xác cao, tích hợp thông minh với smartphone.</p>
-                </div>
-                <div class="card">
-                    <i class="fa-solid fa-user-doctor"></i>
-                    <h3>Đồng Hành Cùng Chuyên Gia</h3>
-                    <p>Đội ngũ y bác sĩ đầu ngành hỗ trợ tư vấn sức khỏe trực tuyến 24/7.</p>
-                </div>
+        <h2 class="section-title">Hệ Sinh Thái Y Tế Cá Nhân</h2>
+        <div class="feature-grid">
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fa-solid fa-stethoscope"></i></div>
+                <h3>Thiết Bị Theo Dõi Sức Khỏe</h3>
+                <p>Đo huyết áp, nhịp tim, đường huyết chính xác ngay tại nhà với các thiết bị công nghệ mới nhất.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fa-solid fa-pills"></i></div>
+                <h3>Hỗ Trợ Điều Trị & Phục Hồi</h3>
+                <p>Danh mục sản phẩm bổ trợ, dụng cụ vật lý trị liệu giúp nâng cao thể trạng và phục hồi nhanh chóng.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fa-solid fa-user-doctor"></i></div>
+                <h3>Đồng Hành Cùng Gia Đình</h3>
+                <p>Giải pháp chăm sóc sức khỏe toàn diện, lưu trữ hồ sơ y tế cá nhân thông minh và tiện lợi.</p>
             </div>
         </div>
     </section>
 
-    <section class="cta-section">
-        <div class="container">
-            <h2>Bảo Vệ Sức Khỏe Ngay Hôm Nay</h2>
-            <p>Đầu tư cho sức khỏe là khoản đầu tư sinh lời lớn nhất. Nhận ưu đãi độc quyền khi đăng ký qua hệ thống Tâm Vạn Phúc.</p>
-            <a href="afl_b08327f13ac81560aef9d64707d0592420ac9cda" class="btn">Khám Phá Giải Pháp Ngay</a>
+    <section class="ecosystem">
+        <div class="ecosystem-content">
+            <h2>Sức Khỏe Của Bạn - Sứ Mệnh Của Chúng Tôi</h2>
+            <p>Tâm Vạn Phúc cam kết mang lại các giải pháp y tế cá nhân an toàn, hiệu quả và dễ sử dụng cho mọi nhà. Đầu tư cho sức khỏe là khoản đầu tư thông minh nhất cho tương lai.</p>
+            <a href="https://s.shopee.vn/afl_b08327f13ac81560aef9d64707d0592420ac9cda" class="cta-btn" style="background: white; color: var(--dark);" target="_blank" rel="nofollow">Xem Sản Phẩm Đề Xuất</a>
         </div>
     </section>
 
     <footer>
-        <div class="container">
-            <p>&copy; 2024 Tâm Vạn Phúc - Hệ Sinh Thái Y Tế Cá Nhân Toàn Diện. Bảo lưu mọi quyền.</p>
-        </div>
+        <p>&copy; 2024 Tâm Vạn Phúc - Hệ thống Y Tế Cá Nhân Toàn Diện. All rights reserved.</p>
     </footer>
 
 </body>
