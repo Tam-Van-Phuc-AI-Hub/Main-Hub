@@ -3,31 +3,31 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Làm Chủ Giáo Dục AI - Tâm Vạn Phúc</title>
+    <title>Làm Chủ Trí Tuệ Nhân Tạo Trong Giáo Dục - Tâm Vạn Phúc</title>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         :root {
-            --primary: #4f46e5;
-            --secondary: #06b6d4;
+            --primary: #6366f1;
+            --secondary: #4f46e5;
             --accent: #f59e0b;
             --dark: #0f172a;
             --light: #f8fafc;
-            --gradient: linear-gradient(135deg, #4f46e5 0%, #06b6d4 100%);
+            --gradient: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
         }
 
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
         }
 
         body {
-            font-family: 'Montserrat', sans-serif;
             background-color: var(--dark);
             color: var(--light);
-            line-height: 1.6;
             overflow-x: hidden;
+            line-height: 1.6;
         }
 
         .container {
@@ -40,12 +40,12 @@
         header {
             padding: 20px 0;
             background: rgba(15, 23, 42, 0.9);
+            backdrop-filter: blur(10px);
             position: fixed;
             width: 100%;
             top: 0;
             z-index: 1000;
-            backdrop-filter: blur(10px);
-            border-bottom: 1px solid rgba(255,255,255,0.1);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
         }
 
         .nav {
@@ -62,27 +62,45 @@
             -webkit-text-fill-color: transparent;
         }
 
-        .ecosystem-tag {
-            font-size: 12px;
-            background: rgba(79, 70, 229, 0.2);
-            color: var(--secondary);
-            padding: 4px 12px;
-            border-radius: 20px;
-            border: 1px solid var(--secondary);
+        .cta-btn-sm {
+            background: var(--gradient);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+        }
+
+        .cta-btn-sm:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(99, 102, 241, 0.6);
         }
 
         /* Hero Section */
         .hero {
-            padding: 160px 0 80px;
-            background: radial-gradient(circle at 50% 20%, #1e1b4b 0%, var(--dark) 70%);
+            padding: 160px 0 100px;
             text-align: center;
-            position: relative;
+            background: radial-gradient(circle at center, #1e1b4b 0%, var(--dark) 70%);
+        }
+
+        .badge {
+            background: rgba(99, 102, 241, 0.2);
+            color: #818cf8;
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 20px;
+            border: 1px solid rgba(99, 102, 241, 0.3);
         }
 
         .hero h1 {
             font-size: clamp(32px, 5vw, 56px);
             font-weight: 800;
-            margin-bottom: 24px;
+            margin-bottom: 20px;
             line-height: 1.2;
         }
 
@@ -99,36 +117,29 @@
             margin: 0 auto 40px;
         }
 
-        .cta-button {
-            display: inline-flex;
-            align-items: center;
-            gap: 12px;
+        .cta-btn-lg {
             background: var(--gradient);
             color: white;
             padding: 18px 40px;
-            font-size: 18px;
-            font-weight: 700;
             border-radius: 50px;
             text-decoration: none;
-            box-shadow: 0 10px 25px -5px rgba(79, 70, 229, 0.5);
-            transition: all 0.3s ease;
-            animation: pulse 2s infinite;
+            font-size: 18px;
+            font-weight: 700;
+            display: inline-block;
+            transition: 0.3s;
+            box-shadow: 0 10px 30px rgba(99, 102, 241, 0.5);
+            text-transform: uppercase;
+            letter-spacing: 1px;
         }
 
-        .cta-button:hover {
+        .cta-btn-lg:hover {
             transform: translateY(-3px);
-            box-shadow: 0 15px 30px -5px rgba(79, 70, 229, 0.8);
-        }
-
-        @keyframes pulse {
-            0% { transform: scale(1); }
-            50% { transform: scale(1.05); }
-            100% { transform: scale(1); }
+            box-shadow: 0 15px 40px rgba(99, 102, 241, 0.7);
         }
 
         /* Features Section */
         .features {
-            padding: 100px 0;
+            padding: 80px 0;
             background: #090d16;
         }
 
@@ -139,103 +150,81 @@
             margin-bottom: 60px;
         }
 
-        .features-grid {
+        .grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
             gap: 30px;
         }
 
-        .feature-card {
+        .card {
             background: rgba(30, 41, 59, 0.5);
             border: 1px solid rgba(255, 255, 255, 0.1);
             padding: 40px 30px;
             border-radius: 20px;
-            transition: transform 0.3s ease, border-color 0.3s ease;
+            transition: 0.3s;
         }
 
-        .feature-card:hover {
+        .card:hover {
             transform: translateY(-10px);
-            border-color: var(--secondary);
+            border-color: var(--primary);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
         }
 
-        .feature-card i {
+        .card i {
             font-size: 40px;
-            color: var(--secondary);
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
             margin-bottom: 20px;
         }
 
-        .feature-card h3 {
+        .card h3 {
             font-size: 20px;
             margin-bottom: 15px;
         }
 
-        .feature-card p {
+        .card p {
             color: #94a3b8;
             font-size: 15px;
         }
 
-        /* Benefits Section */
-        .benefits {
-            padding: 100px 0;
-        }
-
-        .benefits-content {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 50px;
-            align-items: center;
-        }
-
-        @media (max-width: 968px) {
-            .benefits-content {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        .benefit-list {
-            list-style: none;
-        }
-
-        .benefit-list li {
-            display: flex;
-            align-items: flex-start;
-            gap: 15px;
-            margin-bottom: 25px;
-            font-size: 18px;
-        }
-
-        .benefit-list i {
-            color: var(--accent);
-            font-size: 24px;
-            margin-top: 2px;
-        }
-
-        .stats-box {
-            background: var(--gradient);
-            padding: 40px;
-            border-radius: 20px;
+        /* Ecosystem Banner */
+        .ecosystem {
+            padding: 60px 0;
             text-align: center;
+            background: linear-gradient(135deg, #1e1b4b 0%, #0f172a 100%);
+            border-top: 1px solid rgba(255,255,255,0.05);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
         }
 
-        .stats-number {
-            font-size: 48px;
-            font-weight: 800;
-            margin-bottom: 10px;
+        .ecosystem h2 {
+            font-size: 24px;
+            color: #818cf8;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .ecosystem p {
+            font-size: 32px;
+            font-weight: 700;
+            max-width: 700px;
+            margin: 0 auto;
         }
 
         /* Footer */
         footer {
-            background: #070a12;
             padding: 40px 0;
             text-align: center;
-            border-top: 1px solid rgba(255,255,255,0.1);
+            background: #070a12;
             color: #64748b;
+            font-size: 14px;
         }
 
-        .footer-brand {
-            font-weight: 700;
-            color: var(--light);
-            margin-bottom: 10px;
+        @media (max-width: 768px) {
+            .hero {
+                padding: 120px 0 60px;
+            }
         }
     </style>
 </head>
@@ -245,19 +234,25 @@
     <header>
         <div class="container nav">
             <div class="logo">Tâm Vạn Phúc</div>
-            <div class="ecosystem-tag"><i class="fa-solid fa-graduation-cap"></i> Giáo Dục AI</div>
+            <a href="afl_b08327f13ac81560aef9d64707d0592420ac9cda" class="cta-btn-sm">Đăng Ký Ngay</a>
         </div>
     </header>
 
     <!-- Hero Section -->
     <section class="hero">
         <div class="container">
-            <h1>Làm Chủ Trí Tuệ Nhân Tạo<br><span>Trong Giáo Dục Thời Đại Số</span></h1>
-            <p>Khám phá phương pháp tích hợp AI vào giảng dạy và học tập giúp tối ưu 200% hiệu suất, thiết kế giáo án tự động và bứt phá sự nghiệp giáo dục cùng hệ sinh thái Tâm Vạn Phúc.</p>
-            <a href="afl_b08327f13ac81560aef9d64707d0592420ac9cda" class="cta-button">
-                <span>Đăng Ký Nhận Tư Vấn Ngay</span>
-                <i class="fa-solid fa-arrow-right"></i>
-            </a>
+            <span class="badge"><i class="fa-solid fa-graduation-cap"></i> Giáo Dục AI Thế Hệ Mới</span>
+            <h1>Làm Chủ <span>Trí Tuệ Nhân Tạo</span><br>Đột Phá Tư Duy Giảng Dạy</h1>
+            <p>Khám phá hệ thống giải pháp ứng dụng AI toàn diện giúp giáo viên tiết kiệm 80% thời gian soạn án, cá nhân hóa lộ trình học tập và nâng tầm giá trị bản thân trong kỷ nguyên số.</p>
+            <a href="afl_b08327f13ac81560aef9d64707d0592420ac9cda" class="cta-btn-lg">Nhận Giải Pháp AI Ngay</a>
+        </div>
+    </section>
+
+    <!-- Ecosystem Banner -->
+    <section class="ecosystem">
+        <div class="container">
+            <h2>Hệ sinh thái Tâm Vạn Phúc</h2>
+            <p>Đồng hành cùng giáo viên Việt Nam kiến tạo nền giáo dục tương lai</p>
         </div>
     </section>
 
@@ -265,55 +260,25 @@
     <section class="features">
         <div class="container">
             <h2 class="section-title">Bạn Sẽ Nhận Được Gì?</h2>
-            <div class="features-grid">
-                <div class="feature-card">
-                    <i class="fa-solid fa-robot"></i>
-                    <h3>Trợ Lý AI Giảng Dạy</h3>
-                    <p>Biết cách huấn luyện các công cụ AI để soạn giáo án, tạo bài tập và chấm điểm tự động trong tích tắc.</p>
+            <div class="grid">
+                <div class="card">
+                    <i class="fa-solid fa-bolt"></i>
+                    <h3>Tối Ưu 80% Thời Gian</h3>
+                    <p>Ứng dụng AI tự động hóa việc soạn giáo án, tạo đề thi và chấm bài một cách thông minh, chính xác.</p>
                 </div>
-                <div class="feature-card">
+                <div class="card">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    <h3>Sáng Tạo Bài Giảng</h3>
+                    <p>Biến các bài học khô khan thành các hoạt động tương tác sinh động, thu hút học sinh tuyệt đối.</p>
+                </div>
+                <div class="card">
                     <i class="fa-solid fa-chart-line"></i>
-                    <h3>Tối Ưu Hóa Hiệu Suất</h3>
-                    <p>Tiết kiệm đến 80% thời gian hành chính, tập trung hoàn toàn vào việc truyền cảm hứng và tương tác với học viên.</p>
-                </div>
-                <div class="feature-card">
-                    <i class="fa-solid fa-lightbulb"></i>
-                    <h3>Phương Pháp Đổi Mới</h3>
-                    <p>Cập nhật xu hướng giáo dục toàn cầu EdTech, đưa công nghệ vào lớp học một cách sinh động và hiệu quả nhất.</p>
+                    <h3>Nâng Tầm Vị Thế</h3>
+                    <p>Tiên phong nắm bắt công nghệ giáo dục hiện đại, mở rộng cơ hội phát triển sự nghiệp bền vững.</p>
                 </div>
             </div>
-        </div>
-    </section>
-
-    <!-- Benefits Section -->
-    <section class="benefits">
-        <div class="container">
-            <div class="benefits-content">
-                <div>
-                    <h2 class="section-title" style="text-align: left; margin-bottom: 30px;">Tại Sao Nên Chọn Chương Trình Này?</h2>
-                    <ul class="benefit-list">
-                        <li>
-                            <i class="fa-solid fa-circle-check"></i>
-                            <div><strong>Thực chiến 100%:</strong> Cầm tay chỉ việc, áp dụng được ngay sau buổi học đầu tiên.</div>
-                        </li>
-                        <li>
-                            <i class="fa-solid fa-circle-check"></i>
-                            <div><strong>Độc quyền từ Tâm Vạn Phúc:</strong> Giáo trình chuẩn hóa phù hợp với môi trường giáo dục tại Việt Nam.</div>
-                        </li>
-                        <li>
-                            <i class="fa-solid fa-circle-check"></i>
-                            <div><strong>Hỗ trợ trọn đời:</strong> Tham gia cộng đồng giáo viên đổi mới sáng tạo, cập nhật kiến thức AI liên tục.</div>
-                        </li>
-                    </ul>
-                </div>
-                <div class="stats-box">
-                    <div class="stats-number">5,000+</div>
-                    <p style="font-size: 18px; font-weight: 600;">Giáo viên & Nhà đào tạo đã tham gia</p>
-                    <hr style="border: 0; border-top: 1px solid rgba(255,255,255,0.2); margin: 20px 0;">
-                    <a href="afl_b08327f13ac81560aef9d64707d0592420ac9cda" class="cta-button" style="background: white; color: var(--primary); font-size: 16px; padding: 12px 30px; margin-top: 10px;">
-                        Tham Gia Ngay
-                    </a>
-                </div>
+            <div style="text-align: center; margin-top: 60px;">
+                <a href="afl_b08327f13ac81560aef9d64707d0592420ac9cda" class="cta-btn-lg">Khám Phá Chương Trình Ngay</a>
             </div>
         </div>
     </section>
@@ -321,8 +286,7 @@
     <!-- Footer -->
     <footer>
         <div class="container">
-            <div class="footer-brand">Hệ Sinh Thái Tâm Vạn Phúc - Lĩnh Vực Giáo Dục AI</div>
-            <p>&copy; 2024 All Rights Reserved.</p>
+            <p>&copy; 2024 Tâm Vạn Phúc - Giáo Dục AI. Bảo lưu mọi quyền.</p>
         </div>
     </footer>
 

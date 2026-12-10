@@ -8,13 +8,13 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         :root {
-            --primary: #0F172A;
-            --accent: #10B981;
-            --accent-glow: rgba(16, 185, 129, 0.4);
-            --gold: #F59E0B;
-            --text-light: #F8FAFC;
-            --text-gray: #94A3B8;
-            --bg-card: rgba(30, 41, 59, 0.7);
+            --primary: #0f172a;
+            --secondary: #1e293b;
+            --accent: #10b981;
+            --accent-hover: #059669;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --gold: #fbbf24;
         }
 
         * {
@@ -26,329 +26,292 @@
 
         body {
             background-color: var(--primary);
-            color: var(--text-light);
+            color: var(--text-main);
             overflow-x: hidden;
             line-height: 1.6;
         }
 
-        /* Background Glows */
-        .bg-glow {
-            position: absolute;
-            width: 400px;
-            height: 400px;
-            background: var(--accent-glow);
-            filter: blur(120px);
-            border-radius: 50z%;
-            z-index: -1;
-        }
-
+        /* Header */
         header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 20px 8%;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 20px 5%;
             background: rgba(15, 23, 42, 0.9);
             position: fixed;
             width: 100%;
             top: 0;
             z-index: 1000;
             backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
         }
 
         .logo {
+            font-size: 24px;
             font-weight: 800;
-            font-size: 1.5rem;
-            color: var(--text-light);
-            display: flex;
-            align-items: center;
-            gap: 10px;
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 1px;
         }
 
-        .logo span {
-            color: var(--accent);
-        }
-
-        .cta-btn {
-            background: linear-gradient(135deg, var(--accent), #059669);
+        .cta-btn-header {
+            background: var(--accent);
             color: white;
-            padding: 12px 28px;
+            padding: 10px 20px;
             border-radius: 50px;
-            font-weight: 700;
             text-decoration: none;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 15px var(--accent-glow);
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
+            font-weight: 600;
+            transition: 0.3s;
         }
 
-        .cta-btn:hover {
+        .cta-btn-header:hover {
+            background: var(--accent-hover);
             transform: translateY(-2px);
-            box-shadow: 0 6px 20px var(--accent-glow);
         }
 
         /* Hero Section */
         .hero {
-            padding: 160px 8% 100px;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 50px;
+            padding: 160px 5% 100px;
+            display: flex;
             align-items: center;
+            justify-content: space-between;
             min-height: 100vh;
-            position: relative;
+            background: radial-gradient(circle at 70% 30%, #1e3a8a 0%, var(--primary) 70%);
         }
 
-        .hero-content h1 {
-            font-size: 3.5rem;
+        .hero-content {
+            max-width: 600px;
+        }
+
+        .badge {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--accent);
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 20px;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+
+        .hero h1 {
+            font-size: 48px;
             font-weight: 800;
             line-height: 1.2;
             margin-bottom: 20px;
-            background: linear-gradient(to right, #ffffff, var(--text-gray));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
         }
 
-        .hero-content h1 span {
-            background: linear-gradient(to right, var(--accent), var(--gold));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+        .hero h1 span {
+            color: var(--gold);
         }
 
-        .hero-content p {
-            font-size: 1.1rem;
-            color: var(--text-gray);
+        .hero p {
+            color: var(--text-muted);
+            font-size: 18px;
             margin-bottom: 30px;
         }
 
-        .hero-card {
-            background: var(--bg-card);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            padding: 40px;
-            border-radius: 24px;
-            backdrop-filter: blur(20px);
-            position: relative;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        .main-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            padding: 18px 36px;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: 700;
+            text-decoration: none;
+            box-shadow: 0 10px 25px rgba(16, 185, 129, 0.4);
+            transition: 0.3s;
         }
 
-        .hero-card::before {
-            content: '';
-            position: absolute;
-            top: 0; left: 0; width: 100%; height: 100%;
-            border-radius: 24px;
-            border: 2px solid transparent;
-            background: linear-gradient(135deg, var(--accent), transparent) border-box;
-            -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
-            -webkit-mask-composite: destination-out;
-            mask-composite: exclude;
-            pointer-events: none;
+        .main-cta:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 30px rgba(16, 185, 129, 0.6);
         }
 
-        .stat-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 20px;
-            margin-bottom: 30px;
+        .hero-image {
+            max-width: 500px;
+            width: 100%;
         }
 
-        .stat-item h3 {
-            font-size: 2rem;
-            color: var(--accent);
-            font-weight: 800;
-        }
-
-        .stat-item p {
-            font-size: 0.9rem;
-            color: var(--text-gray);
-            margin: 0;
+        .hero-image img {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+            border: 1px solid rgba(255,255,255,0.1);
         }
 
         /* Features Section */
         .features {
-            padding: 100px 8%;
-            background: rgba(15, 23, 42, 0.5);
+            padding: 100px 5%;
+            background: var(--secondary);
         }
 
         .section-title {
             text-align: center;
-            max-width: 700px;
-            margin: 0 auto 60px;
+            margin-bottom: 60px;
         }
 
         .section-title h2 {
-            font-size: 2.5rem;
-            font-weight: 800;
+            font-size: 36px;
+            font-weight: 700;
             margin-bottom: 15px;
         }
 
         .section-title p {
-            color: var(--text-gray);
+            color: var(--text-muted);
+            font-size: 16px;
         }
 
-        .features-grid {
+        .grid-features {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
             gap: 30px;
         }
 
-        .feature-box {
-            background: var(--bg-card);
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            padding: 35px;
+        .feature-card {
+            background: rgba(15, 23, 42, 0.6);
+            padding: 40px 30px;
             border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
             transition: 0.3s;
         }
 
-        .feature-box:hover {
-            transform: translateY(-5px);
+        .feature-card:hover {
+            transform: translateY(-10px);
             border-color: var(--accent);
         }
 
-        .feature-box i {
-            font-size: 2.5rem;
+        .feature-card i {
+            font-size: 40px;
             color: var(--accent);
             margin-bottom: 20px;
         }
 
-        .feature-box h3 {
-            font-size: 1.3rem;
+        .feature-card h3 {
+            font-size: 20px;
             margin-bottom: 15px;
         }
 
-        .feature-box p {
-            color: var(--text-gray);
-            font-size: 0.95rem;
+        .feature-card p {
+            color: var(--text-muted);
+            font-size: 14px;
         }
 
-        /* Ecosystem Section */
+        /* Ecosystem / About */
         .ecosystem {
-            padding: 100px 8%;
+            padding: 100px 5%;
             text-align: center;
+            background: radial-gradient(circle at 30% 70%, #064e3b 0%, var(--primary) 70%);
         }
 
-        .ecosystem-banner {
-            background: linear-gradient(135deg, #1e293b, #0f172a);
-            border: 1px solid var(--accent);
-            padding: 60px;
+        .ecosystem-box {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(30, 41, 59, 0.7);
+            padding: 50px;
             border-radius: 30px;
-            position: relative;
-            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.1);
         }
 
-        .ecosystem-banner h2 {
-            font-size: 2.5rem;
+        .ecosystem-box h2 {
+            font-size: 32px;
             margin-bottom: 20px;
         }
 
-        .ecosystem-banner p {
-            color: var(--text-gray);
-            max-width: 600px;
-            margin: 0 auto 30px;
+        .ecosystem-box p {
+            color: var(--text-muted);
+            margin-bottom: 30px;
+            font-size: 16px;
         }
 
         /* Footer */
         footer {
-            padding: 40px 8%;
+            padding: 40px 5%;
+            background: #090d16;
             text-align: center;
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
-            color: var(--text-gray);
-            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-size: 14px;
+            border-top: 1px solid rgba(255,255,255,0.05);
         }
 
         /* Responsive */
         @media (max-width: 968px) {
             .hero {
-                grid-template-columns: 1fr;
+                flex-direction: column;
                 text-align: center;
                 padding-top: 140px;
             }
-            .hero-content h1 {
-                font-size: 2.5rem;
+
+            .hero-content {
+                margin-bottom: 50px;
             }
-            .features-grid {
-                grid-template-columns: 1fr;
-            }
-            .hero-content .cta-btn {
-                margin: 0 auto;
+
+            .hero h1 {
+                font-size: 36px;
             }
         }
     </style>
 </head>
 <body>
 
-    <div class="bg-glow" style="top: 10%; left: 10%;"></div>
-    <div class="bg-glow" style="bottom: 10%; right: 10%;"></div>
-
     <header>
-        <div class="logo">
-            <i class="fa-solid fa-brain" style="color: var(--accent);"></i> Tâm Vạn Phúc <span>AI</span>
-        </div>
-        <a href="afl_b08327f13ac81560aef9d64707d0592420ac9cda" class="cta-btn">Trải Nghiệm Ngay <i class="fa-solid fa-arrow-right"></i></a>
+        <div class="logo">Tâm Vạn Phúc</div>
+        <a href="afl_b08327f13ac81560aef9d64707d0592420ac9cda" class="cta-btn-header">Trải Nghiệm Ngay</a>
     </header>
 
     <section class="hero">
         <div class="hero-content">
-            <h1>Làm Chủ Tài Chính Nhờ Sức Mạnh <span>Trí Tuệ Nhân Tạo</span></h1>
-            <p>Hệ sinh thái Finance-AI thuộc Tâm Vạn Phúc cung cấp giải pháp phân tích thị trường, quản lý tài sản và tối ưu hóa danh mục đầu tư hoàn toàn tự động bằng thuật toán lượng tử tối tân.</p>
-            <a href="afl_b08327f13ac81560aef9d64707d0592420ac9cda" class="cta-btn">Nhận Tư Vấn AI Miễn Phí <i class="fa-solid fa-arrow-right"></i></a>
+            <span class="badge">Hệ Sinh Thái Tâm Vạn Phúc</span>
+            <h1>Đột Phá Tài Chính Cùng <span>Trợ Lý AI</span> Thế Hệ Mới</h1>
+            <p>Tối ưu hóa danh mục đầu tư, dự báo dòng tiền và tự động hóa quyết định tài chính với độ chính xác cao nhờ công nghệ Trí Tuệ Nhân Tạo độc quyền.</p>
+            <a href="afl_b08327f13ac81560aef9d64707d0592420ac9cda" class="main-cta">
+                Kích Hoạt Tài Khoản AI <i class="fa-solid fa-arrow-right"></i>
+            </a>
         </div>
-        <div class="hero-card">
-            <div class="stat-grid">
-                <div class="stat-item">
-                    <h3>99.4%</h3>
-                    <p>Độ chính xác dự báo</p>
-                </div>
-                <div class="stat-item">
-                    <h3>24/7</h3>
-                    <p>Giám sát thời gian thực</p>
-                </div>
-                <div class="stat-item">
-                    <h3>3.5X</h3>
-                    <p>Tối ưu hóa lợi nhuận</p>
-                </div>
-                <div class="stat-item">
-                    <h3>100K+</h3>
-                    <p>Nhà đầu tư tin dùng</p>
-                </div>
-            </div>
-            <a href="afl_b08327f13ac81560aef9d64707d0592420ac9cda" class="cta-btn" style="width: 100%; justify-content: center;">Kích Hoạt Tài Khoản AI</a>
+        <div class="hero-image">
+            <img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=800&q=80" alt="Finance AI Dashboard">
         </div>
     </section>
 
     <section class="features">
         <div class="section-title">
-            <h2>Công Nghệ Đột Phá Từ Tâm Vạn Phúc</h2>
-            <p>Khám phá các tính năng vượt trội giúp bạn đi trước thị trường một bước.</p>
+            <h2>Tính Năng Vượt Trội</h2>
+            <p>Được thiết kế riêng để mang lại sự thịnh vượng bền vững cho bạn</p>
         </div>
-        <div class="features-grid">
-            <div class="feature-box">
+        <div class="grid-features">
+            <div class="feature-card">
+                <i class="fa-solid fa-brain"></i>
+                <h3>Phân Tích Thông Minh</h3>
+                <p>AI liên tục quét thị trường, nhận diện cơ hội đầu tư tiềm năng và cảnh báo rủi ro tức thì.</p>
+            </div>
+            <div class="feature-card">
                 <i class="fa-solid fa-chart-line"></i>
-                <h3>Phân Tích Dự Báo</h3>
-                <p>Hệ thống AI tự động quét dữ liệu thị trường toàn cầu, đưa ra dự báo xu hướng dòng tiền với độ chính xác cực cao.</p>
+                <h3>Tối Ưu Dòng Tiền</h3>
+                <p>Lập kế hoạch tài chính cá nhân hóa, quản lý chi tiêu và gia tăng tài sản tự động.</p>
             </div>
-            <div class="feature-box">
+            <div class="feature-card">
                 <i class="fa-solid fa-shield-halved"></i>
-                <h3>Quản Trị Rủi Ro</h3>
-                <p>Tự động thiết lập ngưỡng cắt lỗ và bảo vệ tài sản của bạn trước những biến động bất ngờ của thị trường tài chính.</p>
-            </div>
-            <div class="feature-box">
-                <i class="fa-solid fa-robot"></i>
-                <h3>Cố Vấn Thông Minh</h3>
-                <p>Trợ lý ảo AI cá nhân hóa chiến lược đầu tư dựa trên khẩu vị rủi ro và nguồn vốn riêng biệt của từng khách hàng.</p>
+                <h3>Bảo Mật Tuyệt Đối</h3>
+                <p>Ứng dụng công nghệ mã hóa tiên tiến nhất, bảo vệ toàn diện dữ liệu và tài sản của bạn.</p>
             </div>
         </div>
     </section>
 
     <section class="ecosystem">
-        <div class="ecosystem-banner">
-            <h2>Tham Gia Hệ Sinh Thái Tài Chính Thế Hệ Mới</h2>
-            <p>Đừng để cảm xúc chi phối dòng tiền của bạn. Hãy để thuật toán AI của Tâm Vạn Phúc làm việc đó thay bạn.</p>
-            <a href="afl_b08327f13ac81560aef9d64707d0592420ac9cda" class="cta-btn">Khám Phá Ngay Hôm Nay <i class="fa-solid fa-arrow-right"></i></a>
+        <div class="ecosystem-box">
+            <h2>Sẵn Sàng Thay Đổi Tương Lai Tài Chính?</h2>
+            <p>Gia nhập cùng hàng ngàn nhà đầu tư thông thái đã tin tưởng và thành công cùng hệ sinh thái Tâm Vạn Phúc.</p>
+            <a href="afl_b08327f13ac81560aef9d64707d0592420ac9cda" class="main-cta">
+                Nhận Tư Vấn Trợ Lý AI Miễn Phí <i class="fa-solid fa-arrow-right"></i>
+            </a>
         </div>
     </section>
 
     <footer>
-        <p>&copy; 2026 Tâm Vạn Phúc Finance-AI Ecosystem. Bản quyền thuộc về nhà phát triển.</p>
+        <p>&copy; 2024 Tâm Vạn Phúc Finance-AI Ecosystem. All rights reserved.</p>
     </footer>
 
 </body>
