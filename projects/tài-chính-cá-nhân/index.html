@@ -3,17 +3,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tâm Vạn Phúc - Hoạch Định Tài Chính Cá Nhân Thịnh Vượng</title>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <title>Tâm Vạn Phúc - Hoạch Định Tài Chính Cá Nhân & Thịnh Vượng Bền Vững</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         :root {
-            --primary: #1A365D;
-            --secondary: #D4AF37;
-            --accent: #E2E8F0;
-            --text-dark: #2D3748;
-            --text-light: #F7FAFC;
-            --success: #38A169;
+            --primary-color: #0f2c59;
+            --accent-color: #c5a059;
+            --accent-hover: #d4b26f;
+            --text-dark: #333333;
+            --text-light: #666666;
+            --bg-light: #f9fbfd;
+            --white: #ffffff;
+            --transition: all 0.3s ease;
         }
 
         * {
@@ -25,237 +27,366 @@
         body {
             font-family: 'Montserrat', sans-serif;
             color: var(--text-dark);
-            background-color: #F8FAFC;
+            background-color: var(--white);
             line-height: 1.6;
+            overflow-x: hidden;
         }
 
-        h1, h2, h3, .brand-font {
-            font-family: 'Playfair Display', serif;
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
         }
 
         /* Header */
         header {
-            background-color: var(--primary);
-            color: var(--text-light);
-            padding: 1rem 5%;
+            background: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+        }
+
+        .header-container {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            position: fixed;
-            width: 100%;
-            top: 0;
-            z-index: 1000;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            height: 80px;
         }
 
         .logo {
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: var(--secondary);
-            letter-spacing: 1px;
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
         }
 
-        .cta-header {
-            background-color: var(--secondary);
-            color: var(--primary);
-            padding: 0.5rem 1.2rem;
-            border-radius: 4px;
+        .logo span {
+            color: var(--accent-color);
+        }
+
+        .cta-btn {
+            background-color: var(--accent-color);
+            color: var(--white);
+            padding: 12px 28px;
+            border-radius: 30px;
             font-weight: 600;
-            text-decoration: none;
-            transition: all 0.3s ease;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(197, 160, 89, 0.3);
+            display: inline-block;
         }
 
-        .cta-header:hover {
-            background-color: #C5A028;
+        .cta-btn:hover {
+            background-color: var(--accent-hover);
             transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(197, 160, 89, 0.4);
         }
 
         /* Hero Section */
         .hero {
-            background: linear-gradient(135deg, rgba(26,54,93,0.9), rgba(15,23,42,0.95)), url('https://images.unsplash.com/photo-1559526324-4b87b5e36e44?auto=format&fit=crop&w=1920&q=80');
-            background-size: cover;
-            background-position: center;
+            padding: 160px 0 100px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            position: relative;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .hero-content h1 {
+            font-size: 42px;
+            font-weight: 800;
+            color: var(--primary-color);
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .hero-content h1 span {
+            color: var(--accent-color);
+        }
+
+        .hero-content p {
+            font-size: 18px;
             color: var(--text-light);
-            padding: 12rem 5% 8rem 5%;
-            text-align: center;
+            margin-bottom: 30px;
         }
 
-        .hero h1 {
-            font-size: 3rem;
-            margin-bottom: 1.5rem;
-            color: var(--text-light);
+        .hero-features {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 30px;
         }
 
-        .hero h1 span {
-            color: var(--secondary);
+        .hero-feature-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+            font-size: 14px;
+            color: var(--primary-color);
         }
 
-        .hero p {
-            font-size: 1.2rem;
-            max-width: 800px;
-            margin: 0 auto 2.5rem auto;
-            color: var(--accent);
+        .hero-feature-item i {
+            color: var(--accent-color);
         }
 
-        .btn-main {
-            display: inline-block;
-            background-color: var(--secondary);
-            color: var(--primary);
-            padding: 1rem 2.5rem;
-            font-size: 1.1rem;
-            font-weight: 700;
-            text-decoration: none;
-            border-radius: 5px;
-            box-shadow: 0 10px 20px rgba(212, 175, 55, 0.3);
-            transition: all 0.3s ease;
-            text-transform: uppercase;
-            letter-spacing: 1px;
+        .hero-image {
+            position: relative;
         }
 
-        .btn-main:hover {
-            background-color: #C5A028;
-            transform: translateY(-3px);
-            box-shadow: 0 15px 25px rgba(212, 175, 55, 0.4);
+        .hero-image img {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
         }
 
-        /* Features Section */
-        .features {
-            padding: 6rem 5%;
-            background-color: #ffffff;
+        /* Pain Points Section */
+        .pain-points {
+            padding: 100px 0;
+            background-color: var(--white);
         }
 
         .section-title {
             text-align: center;
-            margin-bottom: 4rem;
+            max-width: 700px;
+            margin: 0 auto 60px;
         }
 
         .section-title h2 {
-            font-size: 2.5rem;
-            color: var(--primary);
-            margin-bottom: 1rem;
+            font-size: 36px;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 15px;
         }
 
         .section-title p {
-            color: #718096;
-            font-size: 1.1rem;
+            color: var(--text-light);
+            font-size: 16px;
         }
 
-        .grid-3 {
+        .pain-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2.5rem;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
         }
 
-        .card {
-            background: #F8FAFC;
-            padding: 2.5rem;
-            border-radius: 8px;
-            text-align: center;
-            border-top: 4px solid var(--secondary);
-            box-shadow: 0 10px 15px rgba(0,0,0,0.05);
-            transition: transform 0.3s ease;
+        .pain-card {
+            background: var(--bg-light);
+            padding: 40px 30px;
+            border-radius: 15px;
+            border-left: 4px solid #e74c3c;
+            transition: var(--transition);
         }
 
-        .card:hover {
+        .pain-card:hover {
             transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
         }
 
-        .card i {
-            font-size: 2.5rem;
-            color: var(--primary);
-            margin-bottom: 1.5rem;
+        .pain-card i {
+            font-size: 36px;
+            color: #e74c3c;
+            margin-bottom: 20px;
         }
 
-        .card h3 {
-            font-size: 1.3rem;
-            margin-bottom: 1rem;
-            color: var(--primary);
+        .pain-card h3 {
+            font-size: 20px;
+            margin-bottom: 15px;
+            color: var(--primary-color);
         }
 
-        .card p {
-            color: #4A5568;
-            font-size: 0.95rem;
+        .pain-card p {
+            color: var(--text-light);
+            font-size: 15px;
         }
 
-        /* Problem/Solution Section */
+        /* Solution Section */
         .solution {
-            padding: 6rem 5%;
-            background-color: var(--accent);
+            padding: 100px 0;
+            background-color: var(--bg-light);
         }
 
-        .solution-content {
-            max-width: 900px;
-            margin: 0 auto;
-            background: #ffffff;
-            padding: 4rem;
-            border-radius: 12px;
-            box-shadow: 0 20px 25px rgba(0,0,0,0.05);
+        .solution-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
         }
 
         .solution-content h2 {
-            color: var(--primary);
-            margin-bottom: 2rem;
-            text-align: center;
-            font-size: 2.2rem;
+            font-size: 36px;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 20px;
         }
 
-        .checklist {
-            list-style: none;
-        }
-
-        .checklist li {
-            margin-bottom: 1.2rem;
-            display: flex;
-            align-items: flex-start;
-            font-size: 1.1rem;
-        }
-
-        .checklist i {
-            color: var(--success);
-            margin-right: 1rem;
-            margin-top: 0.3rem;
-            font-size: 1.2rem;
-        }
-
-        /* Ecosystem Trust */
-        .ecosystem {
-            padding: 5rem 5%;
-            background-color: var(--primary);
+        .solution-content p {
             color: var(--text-light);
+            margin-bottom: 30px;
+            font-size: 16px;
+        }
+
+        .solution-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .solution-item {
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+        }
+
+        .solution-icon {
+            background: var(--accent-color);
+            color: var(--white);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 20px;
+        }
+
+        .solution-text h4 {
+            font-size: 18px;
+            color: var(--primary-color);
+            margin-bottom: 5px;
+        }
+
+        .solution-text p {
+            font-size: 14px;
+            margin-bottom: 0;
+        }
+
+        .solution-image img {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        /* Ecosystem / Benefits */
+        .ecosystem {
+            padding: 100px 0;
+            background: var(--primary-color);
+            color: var(--white);
+        }
+
+        .ecosystem .section-title h2 {
+            color: var(--white);
+        }
+
+        .ecosystem .section-title p {
+            color: #a0aec0;
+        }
+
+        .eco-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .eco-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 40px 30px;
+            border-radius: 15px;
+            transition: var(--transition);
+        }
+
+        .eco-card:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-5px);
+        }
+
+        .eco-card i {
+            font-size: 40px;
+            color: var(--accent-color);
+            margin-bottom: 20px;
+        }
+
+        .eco-card h3 {
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+
+        .eco-card p {
+            color: #a0aec0;
+            font-size: 15px;
+        }
+
+        /* CTA Bottom */
+        .cta-section {
+            padding: 100px 0;
+            background: linear-gradient(rgba(15, 44, 89, 0.9), rgba(15, 44, 89, 0.9)), url('https://images.unsplash.com/photo-1559526324-4b87b5e36e44?auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
             text-align: center;
+            color: var(--white);
         }
 
-        .ecosystem h2 {
-            color: var(--secondary);
-            margin-bottom: 1rem;
-        }
-
-        .ecosystem p {
+        .cta-content {
             max-width: 700px;
-            margin: 0 auto 3rem auto;
-            color: var(--accent);
+            margin: 0 auto;
+        }
+
+        .cta-content h2 {
+            font-size: 40px;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+
+        .cta-content p {
+            font-size: 18px;
+            margin-bottom: 40px;
+            color: #e2e8f0;
+        }
+
+        .cta-content .cta-btn {
+            font-size: 18px;
+            padding: 16px 40px;
         }
 
         /* Footer */
         footer {
-            background-color: #0F172A;
-            color: #A0AEC0;
-            padding: 3rem 5%;
+            background: #0a1f3f;
+            color: #a0aec0;
+            padding: 40px 0;
             text-align: center;
-            font-size: 0.9rem;
+            font-size: 14px;
         }
 
         footer p {
-            margin-bottom: 0.5rem;
+            margin-bottom: 10px;
         }
 
         /* Responsive */
-        @media (max-width: 768px) {
-            .hero h1 {
-                font-size: 2.2rem;
+        @media (max-width: 992px) {
+            .hero-grid, .solution-grid, .pain-grid, .eco-grid {
+                grid-template-columns: 1fr;
             }
-            .solution-content {
-                padding: 2rem;
+            .hero-content h1 {
+                font-size: 32px;
+            }
+            .hero-image {
+                margin-top: 40px;
             }
         }
     </style>
@@ -264,69 +395,150 @@
 
     <!-- Header -->
     <header>
-        <div class="logo">TÂM VẠN PHÚC</div>
-        <a href="afl_b08327f13ac81560aef9d64707d0592420ac9cda" class="cta-header">Nhận Tư Vấn Ngay</a>
+        <div class="container header-container">
+            <div class="logo">
+                <i class="fa-solid fa-vault"></i> Tâm Vạn <span>Phúc</span>
+            </div>
+            <a href="https://short.com.vn/afl_b08327f13ac81560aef9d64707d0592420ac9cda" class="cta-btn" target="_blank" rel="nofollow">Nhận Tư Vấn Ngay</a>
+        </div>
     </header>
 
     <!-- Hero Section -->
     <section class="hero">
-        <h1>Kiến Tạo Tự Do Tài Chính Cùng <span>Tâm Vạn Phúc</span></h1>
-        <p>Làm chủ dòng tiền, tối ưu hóa đầu tư và xây dựng nền tảng thịnh vượng bền vững cho tương lai của bạn và gia đình chỉ với lộ trình chuẩn mực.</p>
-        <a href="afl_b08327f13ac81560aef9d64707d0592420ac9cda" class="btn-main">Khám Phá Lộ Trình Ngay</a>
+        <div class="container hero-grid">
+            <div class="hero-content">
+                <h1>Kiểm Soát Tiền Bạc, Làm Chủ Tương Lai Cùng <span>Tâm Vạn Phúc</span></h1>
+                <p>Hệ thống hoạch định tài chính cá nhân toàn diện giúp bạn thoát khỏi áp lực tiền bạc, xây dựng quỹ dự phòng vững chắc và đạt được sự tự do tài chính bền vững.</p>
+                <div class="hero-features">
+                    <div class="hero-feature-item">
+                        <i class="fa-solid fa-circle-check"></i> An tâm tài chính
+                    </div>
+                    <div class="hero-feature-item">
+                        <i class="fa-solid fa-circle-check"></i> Đầu tư thông minh
+                    </div>
+                    <div class="hero-feature-item">
+                        <i class="fa-solid fa-circle-check"></i> Thịnh vượng dài lâu
+                    </div>
+                </div>
+                <a href="https://short.com.vn/afl_b08327f13ac81560aef9d64707d0592420ac9cda" class="cta-btn" target="_blank" rel="nofollow">Bắt Đầu Hành Trình Thịnh Vượng</a>
+            </div>
+            <div class="hero-image">
+                <img src="https://images.unsplash.com/photo-1553729459-efe14ef6055d?auto=format&fit=crop&w=800&q=80" alt="Tài chính cá nhân Tâm Vạn Phúc">
+            </div>
+        </div>
     </section>
 
-    <!-- Features Section -->
-    <section class="features">
-        <div class="section-title">
-            <h2>Giải Pháp Tài Chính Toàn Diện</h2>
-            <p>Chúng tôi đồng hành cùng bạn trên mọi chặng đường quản <span>lý tài sản</span></p>
-        </div>
-        <div class="grid-3">
-            <div class="card">
-                <i class="fas fa-wallet"></i>
-                <h3>Quản Trị Dòng Tiền</h3>
-                <p>Thiết lập hệ thống phân bổ thu nhập thông minh, cắt giảm chi phí vô ích và tối ưu hóa khả năng tích lũy hàng tháng.</p>
+    <!-- Pain Points Section -->
+    <section class="pain-points">
+        <div class="container">
+            <div class="section-title">
+                <h2>Bạn Có Đang Gặp Phải Những Vấn Đề Này?</h2>
+                <p>Đa số chúng ta gặp khó khăn tài chính không phải vì kiếm được ít tiền, mà vì thiếu một hệ thống quản lý chuẩn mực.</p>
             </div>
-            <div class="card">
-                <i class="fas fa-shield-alt"></i>
-                <h3>Bảo Vệ Tài Chính</h3>
-                <p>Xây dựng quỹ dự phòng và phương án quản trị rủi ro vững chắc trước những biến động khôn lường của cuộc sống.</p>
-            </div>
-            <div class="card">
-                <i class="fas fa-chart-line"></i>
-                <h3>Đầu Tư Sinh Lời</h3>
-                <p>Tiếp cận danh mục đầu tư an toàn, đa dạng hóa tài sản giúp dòng tiền của bạn tăng trưởng vượt trội theo thời gian.</p>
+            <div class="pain-grid">
+                <div class="pain-card">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                    <h3>Làm Cả Năm Vẫn Trắng Tay</h3>
+                    <p>Thu nhập ổn định nhưng cuối tháng luôn rơi vào tình trạng "cháy túi", không có khoản tích lũy cho tương lai.</p>
+                </div>
+                <div class="pain-card">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                    <h3>Áp Lực Chi Phí & Nợ Nần</h3>
+                    <p>Lo toan hóa đơn, chi phí sinh hoạt tăng cao và gánh nặng nợ tiêu dùng khiến bạn mất ngủ mỗi đêm.</p>
+                </div>
+                <div class="pain-card">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                    <h3>Mơ Hồ Về Đầu Tư</h3>
+                    <p>Muốn gia tăng tài sản nhưng thiếu kiến thức, dễ rủi ro khi nghe theo lời khuyên trôi nổi trên thị trường.</p>
+                </div>
             </div>
         </div>
     </section>
 
     <!-- Solution Section -->
     <section class="solution">
-        <div class="solution-content">
-            <h2>Tại Sao Bạn Cần Tâm Vạn Phúc?</h2>
-            <ul class="checklist">
-                <li><i class="fas fa-check-circle"></i> <span><strong>Thoát khỏi áp lực "làm tháng nào xào tháng nấy"</strong> nhờ phương pháp quản trị tài chính cá nhân khoa học đã được chứng thực.</span></li>
-                <li><i class="fas fa-check-circle"></i> <span><strong>Xóa bỏ nỗi sợ đầu tư mù quáng</strong> thông qua tư duy phân tích tài sản chuyên sâu và thực chiến.</span></li>
-                <li><i class="fas fa-check-circle"></i> <span><strong>Sở hữu bản đồ tài chính cá nhân hóa</strong> được thiết kế riêng biệt dựa trên tình trạng tài chính hiện tại của bạn.</span></li>
-                <li><i class="fas fa-check-circle"></i> <span><strong>Đồng hành cùng chuyên gia</strong> giàu kinh nghiệm thuộc hệ sinh thái Tâm Vạn Phúc trong suốt quá trình thực thi.</span></li>
-            </ul>
-            <div style="text-align: center; margin-top: 3rem;">
-                <a href="afl_b08327f13ac81560aef9d64707d0592420ac9cda" class="btn-main">Bắt Đầu Hành Trình Thịnh Vượng</a>
+        <div class="container solution-grid">
+            <div class="solution-image">
+                <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80" alt="Giải pháp tài chính Tâm Vạn Phúc">
+            </div>
+            <div class="solution-content">
+                <h2>Giải Pháp Toàn Diện Từ Hệ Sinh Thái Tâm Vạn Phúc</h2>
+                <p>Chúng tôi cung cấp lộ trình thực chiến được thiết kế riêng cho người Việt, giúp tối ưu hóa dòng tiền và gia tăng tài sản an toàn.</p>
+                <div class="solution-list">
+                    <div class="solution-item">
+                        <div class="solution-icon">
+                            <i class="fa-solid fa-wallet"></i>
+                        </div>
+                        <div class="solution-text">
+                            <h4>Quản Trị Dòng Tiền Thông Minh</h4>
+                            <p>Ứng dụng các quy tắc phân bổ thu nhập khoa học, kiểm soát chi tiêu mà không bóp nghẹt chất lượng cuộc sống.</p>
+                        </div>
+                    </div>
+                    <div class="solution-item">
+                        <div class="solution-icon">
+                            <i class="fa-solid fa-shield-halved"></i>
+                        </div>
+                        <div class="solution-text">
+                            <h4>Xây Dựng "Lá Chắn" Dự Phòng</h4>
+                            <p>Bảo vệ bản thân và gia đình trước những biến cố bất ngờ với quỹ khẩn cấp và giải pháp bảo vệ tài chính.</p>
+                        </div>
+                    </div>
+                    <div class="solution-item">
+                        <div class="solution-icon">
+                            <i class="fa-solid fa-chart-line"></i>
+                        </div>
+                        <div class="solution-text">
+                            <h4>Đầu Tư Tăng Trưởng Bền Vững</h4>
+                            <p>Tiếp cận danh mục đầu tư đa dạng, an toàn, tối ưu hóa lợi nhuận kép theo thời gian.</p>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
 
-    <!-- Ecosystem Section -->
+    <!-- Ecosystem / Benefits Section -->
     <section class="ecosystem">
-        <h2>Hệ Sinh Thái Tâm Vạn Phúc</h2>
-        <p>Nơi hội tụ các giải pháp nâng tầm chất lượng cuộc sống, sự nghiệp và tài chính cho cộng đồng người Việt.</p>
-        <a href="afl_b08327f13ac81560aef9d64707d0592420ac9cda" class="btn-main" style="background-color: transparent; color: var(--secondary); border: 2px solid var(--secondary);">Đăng Ký Tư Vấn Miễn Phí</a>
+        <div class="container">
+            <div class="section-title">
+                <h2>Giá Trị Nhận Được Khi Đồng Hành</h2>
+                <p>Tâm Vạn Phúc không chỉ là lời khuyên, mà là người bạn đồng hành tin cậy trên hành trình thịnh vượng.</p>
+            </div>
+            <div class="eco-grid">
+                <div class="eco-card">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                    <h3>Tư Duy Tài Chính Chuẩn</h3>
+                    <p>Thay đổi hoàn toàn góc nhìn về tiền bạc, biến tiền từ áp lực thành công cụ phục vụ cuộc sống.</p>
+                </div>
+                <div class="eco-card">
+                    <i class="fa-solid fa-toolbox"></i>
+                    <h3>Bộ Công Cụ Thực Chiến</h3>
+                    <p>Sử dụng các biểu mẫu, file quản lý chi tiêu và hoạch định ngân sách tối ưu, dễ áp dụng ngay.</p>
+                </div>
+                <div class="eco-card">
+                    <i class="fa-solid fa-handshake-angle"></i>
+                    <h3>Đồng Hành 1-1 Chuyên Sâu</h3>
+                    <p>Được định hướng và giải đáp trực tiếp các bài toán tài chính cá nhân cụ thể của riêng bạn.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Bottom Section -->
+    <section class="cta-section">
+        <div class="container cta-content">
+            <h2>Sẵn Sàng Kiến Tạo Tự Do Tài Chính Cùng Tâm Vạn Phúc?</h2>
+            <p>Hành trình vạn dặm bắt đầu từ một bước chân. Hãy chủ động tài chính ngay hôm nay để nắm bắt tương lai trong tầm tay.</p>
+            <a href="https://short.com.vn/afl_b08327f13ac81560aef9d64707d0592420ac9cda" class="cta-btn" target="_blank" rel="nofollow">Đăng Ký Tư Vấn Miễn Phí</a>
+        </div>
     </section>
 
     <!-- Footer -->
     <footer>
-        <p>&copy; 2024 Tâm Vạn Phúc. Bản quyền thuộc về hệ sinh thái Tâm Vạn Phúc.</p>
-        <p>Đồng hành cùng sự thịnh vượng tài chính của bạn.</p>
+        <div class="container">
+            <p>&copy; 2024 Tâm Vạn Phúc. Bản quyền thuộc về hệ sinh thái tài chính và phát triển cá nhân.</p>
+            <p>Thông tin được cung cấp nhằm mục đích hoạch định tài chính và nâng cao kiến thức.</p>
+        </div>
     </footer>
 
 </body>
