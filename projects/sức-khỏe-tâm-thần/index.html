@@ -4,29 +4,36 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Chữa Lành Tâm Trí & Khám Phá Bình An | Tâm Vạn Phúc</title>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         :root {
-            --primary: #2A6F97;
-            --secondary: #E0Fbfc;
-            --accent: #E29578;
-            --dark: #2A324B;
-            --light: #F8F9FA;
-            --success: #83C5BE;
+            --primary: #2C5E4B;
+            --primary-light: #418A70;
+            --accent: #D4AF37;
+            --bg-color: #F9FBF9;
+            --text-dark: #2C3E35;
+            --text-light: #66706B;
+            --white: #FFFFFF;
+            --shadow: 0 10px 30px rgba(44, 94, 75, 0.08);
         }
-        
+
         * {
-            box-sizing: border-box;
             margin: 0;
             padding: 0;
+            box-sizing: border-box;
         }
-        
+
         body {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            color: var(--dark);
-            background-color: var(--light);
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-dark);
             line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .serif-font {
+            font-family: 'Playfair Display', serif;
         }
 
         .container {
@@ -37,7 +44,8 @@
 
         /* Header */
         header {
-            background: #ffffff;
+            background: var(--white);
+            padding: 20px 0;
             box-shadow: 0 2px 10px rgba(0,0,0,0.05);
             position: fixed;
             width: 100%;
@@ -45,14 +53,7 @@
             z-index: 1000;
         }
 
-        .nav {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            height: 70px;
-        }
-
-        .logo {
+        .nav-brand {
             font-size: 24px;
             font-weight: 700;
             color: var(--primary);
@@ -62,212 +63,314 @@
             gap: 10px;
         }
 
-        .btn {
-            background-color: var(--accent);
-            color: white;
-            padding: 10px 24px;
-            border-radius: 50px;
-            text-decoration: none;
-            font-weight: 600;
-            transition: all 0.3s ease;
-            display: inline-block;
-            border: none;
-            cursor: pointer;
-        }
-
-        .btn:hover {
-            opacity: 0.9;
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(226, 149, 120, 0.3);
-        }
-
         /* Hero Section */
         .hero {
-            padding: 140px 0 80px;
-            background: linear-gradient(135deg, var(--secondary) 0%, #ffffff 100%);
+            padding: 160px 0 100px;
+            background: linear-gradient(135deg, rgba(44, 94, 75, 0.05) 0%, rgba(212, 175, 55, 0.05) 100%);
             text-align: center;
         }
 
         .hero h1 {
-            font-size: clamp(32px, 5vw, 48px);
+            font-size: 48px;
             color: var(--primary);
             margin-bottom: 20px;
-            font-weight: 700;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
         }
 
         .hero p {
-            font-size: clamp(16px, 2vw, 20px);
-            max-width: 700px;
-            margin: 0 auto 30px;
-            color: #555;
+            font-size: 18px;
+            color: var(--text-light);
+            max-width: 650px;
+            margin: 0 auto 40px;
         }
 
-        .hero-badge {
+        .cta-button {
             display: inline-block;
-            background: rgba(42, 111, 151, 0.1);
-            color: var(--primary);
-            padding: 6px 16px;
-            border-radius: 20px;
-            font-size: 14px;
+            background: var(--accent);
+            color: var(--white);
+            padding: 16px 40px;
+            font-size: 16px;
             font-weight: 600;
-            margin-bottom: 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.3);
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
         }
 
-        /* Features Section */
-        .features {
+        .cta-button:hover {
+            transform: translateY(-3px);
+            background: #c19d2e;
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.4);
+        }
+
+        /* Symptoms Section */
+        .symptoms {
             padding: 80px 0;
-            background: white;
+            background: var(--white);
         }
 
         .section-title {
             text-align: center;
+            font-size: 36px;
+            color: var(--primary);
             margin-bottom: 50px;
         }
 
-        .section-title h2 {
-            font-size: 32px;
-            color: var(--primary);
-            margin-bottom: 15px;
+        .symptoms-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
         }
 
-        .grid-3 {
+        .symptom-card {
+            background: var(--bg-color);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease;
+        }
+
+        .symptom-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .symptom-card i {
+            font-size: 40px;
+            color: var(--primary-light);
+            margin-bottom: 20px;
+        }
+
+        .symptom-card h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+
+        /* Solution Section */
+        .solution {
+            padding: 90px 0;
+        }
+
+        .solution-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .solution-text h2 {
+            font-size: 36px;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .solution-text p {
+            color: var(--text-light);
+            margin-bottom: 20px;
+        }
+
+        .feature-list {
+            list-style: none;
+        }
+
+        .feature-list li {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 500;
+        }
+
+        .feature-list i {
+            color: var(--accent);
+            font-size: 18px;
+        }
+
+        .solution-image {
+            background: var(--primary);
+            height: 400px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 28px;
+            text-align: center;
+            padding: 40px;
+            box-shadow: var(--shadow);
+        }
+
+        /* Testimonials */
+        .testimonials {
+            padding: 80px 0;
+            background: var(--white);
+        }
+
+        .testimonial-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
             gap: 30px;
         }
 
-        .card {
-            background: var(--light);
-            padding: 40px 30px;
-            border-radius: 16px;
-            text-align: center;
-            transition: transform 0.3s ease;
-            border: 1px solid rgba(0,0,0,0.05);
+        .testimonial-card {
+            background: var(--bg-color);
+            padding: 35px;
+            border-radius: 15px;
+            position: relative;
+            box-shadow: var(--shadow);
         }
 
-        .card:hover {
-            transform: translateY(-5px);
+        .testimonial-card p {
+            font-style: italic;
+            color: var(--text-light);
+            margin-bottom: 20px;
         }
 
-        .card i {
-            font-size: 40px;
+        .client-info h4 {
             color: var(--primary);
-            margin-bottom: 20px;
+            font-size: 18px;
         }
 
-        .card h3 {
-            font-size: 20px;
-            margin-bottom: 15px;
-            color: var(--dark);
+        .client-info span {
+            font-size: 14px;
+            color: var(--text-light);
         }
 
-        /* CTA Section */
-        .cta-section {
-            padding: 80px 0;
-            background: linear-gradient(135deg, var(--primary) 0%, #1d4e68 100%);
-            color: white;
+        /* Footer CTA */
+        .footer-cta {
+            padding: 100px 0;
+            background: linear-gradient(rgba(44, 94, 75, 0.9), rgba(44, 94, 75, 0.9)), url('https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            color: var(--white);
             text-align: center;
         }
 
-        .cta-section h2 {
-            font-size: 36px;
+        .footer-cta h2 {
+            font-size: 42px;
             margin-bottom: 20px;
         }
 
-        .cta-section p {
+        .footer-cta p {
             font-size: 18px;
             max-width: 600px;
-            margin: 0 auto 30px;
+            margin: 0 auto 40px;
             opacity: 0.9;
         }
 
-        .btn-large {
-            font-size: 18px;
-            padding: 16px 40px;
-            background-color: var(--accent);
-        }
-
-        /* Footer */
         footer {
-            background: var(--dark);
-            color: white;
-            padding: 40px 0;
+            background: #1a382d;
+            color: var(--white);
             text-align: center;
+            padding: 30px 0;
             font-size: 14px;
         }
 
-        footer p {
-            opacity: 0.8;
-        }
-
-        .brand-footer {
-            font-weight: bold;
-            color: var(--success);
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 32px; }
+            .solution-content { grid-template-columns: 1fr; }
+            .solution-image { height: 250px; }
         }
     </style>
 </head>
 <body>
 
-    <!-- Header -->
     <header>
-        <div class="container nav">
-            <a href="#" class="logo">
-                <i class="fa-solid fa-spa"></i> Tâm Vạn Phúc
+        <div class="container">
+            <a href="#" class="nav-brand">
+                <i class="fa-solid.fa-spa"></i> Tâm Vạn Phúc
             </a>
-            <a href="afl_b08327f13ac81560aef9d64707d0592420ac9cda" class="btn">Nhận Tư Vấn Ngay</a>
         </div>
     </header>
 
-    <!-- Hero Section -->
     <section class="hero">
         <div class="container">
-            <span class="hero-badge">Hệ sinh thái Tâm Vạn Phúc</span>
-            <h1>Tìm Lại Sự Bình An Trong Tâm Hồn</h1>
-            <p>Sức khỏe tinh thần là nền tảng của một cuộc sống hạnh phúc. Hãy để chúng tôi đồng hành cùng bạn trên hành trình chữa lành và thấu hiểu chính mình.</p>
-            <a href="afl_b08327f13ac81560aef9d64707d0592420ac9cda" class="btn btn-large">Bắt Đầu Hành Trình Chữa Lành</a>
+            <h1>Tìm Lại Sự Bình An Trong Tâm Hồn & Vượt Qua Trầm Cảm</h1>
+            <p>Hệ sinh thái Tâm Vạn Phúc đồng hành cùng bạn trên hành trình chữa lành tổn thương tâm lý, tái tạo năng lượng sống và tìm lại chính mình.</p>
+            <a href="afl_b08327f13ac81560aef9d64707d0592420ac9cda" class="cta-button" target="_blank">Bắt Đầu Chữa Lành Ngay</a>
         </div>
     </section>
 
-    <!-- Features Section -->
-    <section class="features">
+    <section class="symptoms">
         <div class="container">
-            <div class="section-title">
-                <h2>Giải Pháp Chăm Sóc Sức Khỏe Tinh Thần Toàn Diện</h2>
-                <p>Những phương pháp khoa học kết hợp thực hành tỉnh thức giúp bạn vượt qua căng thẳng.</p>
-            </div>
-            <div class="grid-3">
-                <div class="card">
+            <h2 class="section-title">Bạn Có Đang Trải Qua Những Điều Này?</h2>
+            <div class="symptoms-grid">
+                <div class="symptom-card">
+                    <i class="fa-solid fa-cloud-rain"></i>
+                    <h3>Cảm Xúc Trống Rỗng</h3>
+                    <p>Luôn cảm thấy mệt mỏi, mất động lực và không còn hứng thú với những điều từng yêu thích.</p>
+                </div>
+                <div class="symptom-card">
                     <i class="fa-solid fa-brain"></i>
-                    <h3>Thấu Hiểu Cảm Xúc</h3>
-                    <p>Nhận diện gốc rễ của lo âu, trầm cảm và áp lực tâm lý từ đó chuyển hóa năng lượng tiêu cực.</p>
+                    <h3>Áp Lực & Lo Âm</h3>
+                    <p>Suy nghĩ tiêu cực liên tục, lo âu về tương lai và khó khăn trong việc tập trung.</p>
                 </div>
-                <div class="card">
-                    <i class="fa-solid fa-heart-pulse"></i>
-                    <h3>Liệu Pháp Tỉnh Thức</h3>
-                    <p>Thực hành thiền định và các bài tập thở giúp tâm trí tĩnh lặng, lấy lại cân bằng tức thì.</p>
-                </div>
-                <div class="card">
-                    <i class="fa-solid fa-hands-holding-child"></i>
-                    <h3>Đồng Hành Tin Cậy</h3>
-                    <p>Kết nối với cộng đồng và chuyên gia để nhận được sự lắng nghe, chia sẻ chân thành nhất.</p>
+                <div class="symptom-card">
+                    <i class="fa-solid fa-moon"></i>
+                    <h3>Mất Ngủ Kinh Niên</h3>
+                    <p>Trằn trọc mỗi đêm, chất lượng giấc ngủ kém dẫn đến kiệt quệ thể chất lẫn tinh thần.</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- CTA Section -->
-    <section class="cta-section">
+    <section class="solution">
         <div class="container">
-            <h2>Bạn Đã Sẵn Sàng Sống Một Cuộc Đời Nhẹ Nhàng Hơn?</h2>
-            <p>Đừng để những bộn bề cuộc sống che mờ hạnh phúc vốn có bên trong bạn. Hãy bước đi bước đầu tiên ngay hôm nay.</p>
-            <a href="afl_b08327f13ac81560aef9d64707d0592420ac9cda" class="btn btn-large">Khám Phá Giải Pháp Ngay</a>
+            <div class="solution-content">
+                <div class="solution-text">
+                    <h2>Giải Pháp Toàn Diện Từ Tâm Vạn Phúc</h2>
+                    <p>Chúng tôi cung cấp các liệu pháp tâm lý chuyên sâu, bài tập thiền định và phương pháp kết nối nội tâm đã được chứng minh khoa học giúp hàng ngàn người vượt qua khủng hoảng.</p>
+                    <ul class="feature-list">
+                        <li><i class="fa-solid fa-check-circle"></i> Đồng hành trực tiếp cùng chuyên gia tâm lý</li>
+                        <li><i class="fa-solid fa-check-circle"></i> Lộ trình cá nhân hóa cho từng mức độ</li>
+                        <li><i class="fa-solid fa-check-circle"></i> Không gian bảo mật, an toàn tuyệt đối</li>
+                    </ul>
+                </div>
+                <div class="solution-image">
+                    "Sự bình yên thực sự bắt đầu từ bên trong tâm hồn bạn."
+                </div>
+            </div>
         </div>
     </section>
 
-    <!-- Footer -->
+    <section class="testimonials">
+        <div class="container">
+            <h2 class="section-title">Câu Chuyện Chữa Lành Thành Công</h2>
+            <div class="testimonial-grid">
+                <div class="testimonial-card">
+                    <p>"Tâm Vạn Phúc đã cứu cuộc đời tôi khỏi giai đoạn tăm tối nhất. Những bài tập và sự thấu cảm ở đây thực sự thay đổi cách tôi nhìn nhận cuộc sống."</p>
+                    <div class="client-info">
+                        <h4>Nguyễn Thu H.</h4>
+                        <span>Nhân viên truyền thông, 28 tuổi</span>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <p>"Tôi đã tìm lại được giấc ngủ ngon và sự bình thản trong tâm trí sau nhiều năm đối mặt với lo âu. Cảm ơn Tâm Vạn Phúc rất nhiều."</p>
+                    <div class="client-info">
+                        <h4>Trần Minh K.</h4>
+                        <span>Doanh nhân, 35 tuổi</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="footer-cta">
+        <div class="container">
+            <h2>Sẵn Sàng Cho Hành Trình Tìm Lại Bản Thân?</h2>
+            <p>Đừng để những tổn thương và lo âu cản trở tương lai hạnh phúc của bạn. Hãy để Tâm Vạn Phúc nâng đỡ tâm hồn bạn ngay hôm nay.</p>
+            <a href="afl_b08327f13ac81560aef9d64707d0592420ac9cda" class="cta-button" target="_blank">Nhận Tư Vấn Chữa Lành</a>
+        </div>
+    </section>
+
     <footer>
         <div class="container">
-            <p>&copy; 2023 <span class="brand-footer">Tâm Vạn Phúc</span>. Bản quyền thuộc về hệ sinh thái chăm sóc sức khỏe thân - tâm - trí.</p>
+            <p>&copy; 2024 Tâm Vạn Phúc. Bảo lưu mọi quyền.</p>
         </div>
     </footer>
 
