@@ -3,253 +3,385 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Làm Chủ Trí Tuệ Nhân Tạo (AI) Trong Giáo Dục - Tâm Vạn Phúc</title>
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Font Awesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Google Fonts -->
+    <title>Làm Chủ Trí Tuệ Nhân Tạo Trong Giáo Dục - Tâm Vạn Phúc</title>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
+        :root {
+            --primary: #6c5ce7;
+            --secondary: #a29bfe;
+            --accent: #fd79a8;
+            --dark: #2d3436;
+            --light: #f5f6fa;
+            --success: #00b894;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
         body {
             font-family: 'Open Sans', sans-serif;
+            color: var(--dark);
+            background-color: var(--light);
+            line-height: 1.6;
         }
-        h1, h2, h3, h4, h5, h6, .font-heading {
+
+        h1, h2, h3, h4, h5, h6 {
             font-family: 'Montserrat', sans-serif;
         }
-        .hero-bg {
-            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
         }
-        .pulse-btn {
-            animation: pulse 2s infinite;
+
+        /* Header */
+        header {
+            background: #fff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
         }
-        @keyframes pulse {
-            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(234, 179, 8, 0.7); }
-            70% { transform: scale(1.05); box-shadow: 0 0 0 15px rgba(234, 179, 8, 0); }
-            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(234, 179, 8, 0); }
+
+        .nav-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .logo {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 24px;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        .cta-btn {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            padding: 12px 25px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 4px 15px rgba(108, 92, 231, 0.3);
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(108, 92, 231, 0.4);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 140px 0 80px;
+            background: linear-gradient(135deg, #f8f9fa 0%, #eef2f7 100%);
+            overflow: hidden;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .hero-content h1 {
+            font-size: 42px;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            color: var(--dark);
+        }
+
+        .hero-content h1 span {
+            color: var(--primary);
+        }
+
+        .hero-content p {
+            font-size: 18px;
+            margin-bottom: 30px;
+            color: #636e72;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(108, 92, 231, 0.1);
+            color: var(--primary);
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .hero-card {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .hero-card h3 {
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+
+        /* Features Section */
+        .features {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .section-title {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 60px;
+        }
+
+        .section-title h2 {
+            font-size: 36px;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-box {
+            padding: 30px;
+            border-radius: 15px;
+            background: var(--light);
+            transition: transform 0.3s;
+            border: 1px solid #eee;
+        }
+
+        .feature-box:hover {
+            transform: translateY(-5px);
+            background: white;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+        }
+
+        .feature-box i {
+            font-size: 40px;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .feature-box h3 {
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+
+        /* Benefits */
+        .benefits {
+            padding: 80px 0;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .benefit-list {
+            list-style: none;
+        }
+
+        .benefit-list li {
+            margin-bottom: 20px;
+            display: flex;
+            align-items: flex-start;
+            font-size: 18px;
+        }
+
+        .benefit-list i {
+            background: rgba(255,255,255,0.2);
+            padding: 10px;
+            border-radius: 50%;
+            margin-right: 15px;
+            font-size: 16px;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 100px 0;
+            text-align: center;
+            background: white;
+        }
+
+        .cta-box {
+            background: linear-gradient(135deg, #2d3436, #636e72);
+            color: white;
+            padding: 60px 40px;
+            border-radius: 30px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .cta-box h2 {
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+
+        .cta-box p {
+            font-size: 18px;
+            margin-bottom: 30px;
+            color: #dfe6e9;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .large-btn {
+            display: inline-block;
+            font-size: 18px;
+            padding: 18px 45px;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        footer p {
+            color: #b2bec3;
+            font-size: 14px;
+        }
+
+        @media (max-width: 768px) {
+            .hero-grid, .benefits-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero-content h1 {
+                font-size: 32px;
+            }
+            .hero {
+                padding: 120px 0 60px;
+            }
         }
     </style>
 </head>
-<body class="bg-slate-50 text-slate-800 antialiased">
+<body>
 
-    <!-- Top Notification Bar -->
-    <div class="bg-amber-500 text-slate-950 text-center py-2 px-4 text-sm font-semibold">
-        <i class="fa-solid fa-bolt mr-2"></i> Chương trình đặc quyền từ Tâm Vạn Phúc: Đăng ký hôm nay nhận ngay bộ Prompt AI trị giá 1.999.000đ!
-    </div>
-
-    <!-- Header / Navbar -->
-    <header class="bg-white shadow-sm sticky top-0 z-50">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-            <div class="flex items-center space-x-3">
-                <div class="bg-blue-900 text-white p-2 rounded-lg font-bold text-xl tracking-wider">
-                    TVP <span class="text-amber-400">AI</span>
-                </div>
-                <span class="text-xs font-semibold uppercase tracking-widest text-slate-500 border-l pl-3 hidden sm:inline-block">Hệ Sinh Thái Tâm Vạn Phúc<br>Giáo Dục AI Đột Phá</span>
-            </div>
-            <div>
-                <a href="afl_b08327f13ac81560aef9d64707d0592420ac9cda" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2.5 px-6 rounded-full transition duration-300 shadow-md text-sm sm:text-base">
-                    Đăng Ký Ngay
-                </a>
-            </div>
+    <!-- Header -->
+    <header>
+        <div class="container nav-bar">
+            <a href="#" class="logo">Tâm Vạn Phúc <span>AI</span></a>
+            <a href="afl_b08327f13ac81560aef9d64707d0592420ac9cda" class="cta-btn">Đăng Ký Ngay</a>
         </div>
     </header>
 
     <!-- Hero Section -->
-    <section class="hero-bg text-white py-16 lg:py-24 relative overflow-hidden">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-                <div class="lg:col-span-7 space-y-6">
-                    <span class="bg-blue-800 text-amber-300 text-xs font-bold px-3 py-1.5 rounded-full uppercase tracking-wider inline-block border border-blue-700">
-                        <i class="fa-solid fa-graduation-cap mr-1"></i> Giải Pháp Giáo Dục Thời Đại Số
-                    </span>
-                    <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight font-heading">
-                        Biến Trí Tuệ Nhân Tạo Thành <span class="text-amber-400 underline decoration-amber-400/50">Trợ Lý Đắc Lực</span> Cho Giáo Dục
-                    </h1>
-                    <p class="text-lg sm:text-xl text-slate-200 font-light leading-relaxed">
-                        Dành cho Giáo viên, Giảng viên và Nhà quản lý giáo dục. Tiết kiệm 80% thời gian soạn giáo án, tạo bài giảng sinh động và nâng tầm chất lượng giảng dạy với AI trong hệ sinh thái <strong>Tâm Vạn Phúc</strong>.
-                    </p>
-                    <div class="pt-4 flex flex-col sm:flex-row gap-4">
-                        <a href="afl_b08327f13ac81560aef9d64707d0592420ac9cda" class="pulse-btn bg-amber-400 hover:bg-amber-500 text-slate-950 font-bold text-lg px-8 py-4 rounded-full text-center transition duration-300 shadow-xl flex items-center justify-center">
-                            <span>NHẬN ƯU ĐÃI KHÓA HỌC NGAY</span>
-                            <i class="fa-solid fa-arrow-right ml-2"></i>
-                        </a>
-                    </div>
-                    <p class="text-xs text-slate-300 italic"><i class="fa-solid fa-shield-check text-amber-400 mr-1"></i> Cam kết đồng hành trọn đời, hỗ trợ thực chiến 1 kèm 1.</p>
+    <section class="hero">
+        <div class="container hero-grid">
+            <div class="hero-content">
+                <span class="hero-badge">Hệ Sinh Thái Tâm Vạn Phúc</span>
+                <h1>Cách Mạng Hóa Giảng Dạy Cùng <span>Trí Tuệ Nhân Tạo (AI)</span></h1>
+                <p>Làm chủ các công cụ AI tiên tiến nhất giúp tối ưu 80% thời gian soạn giáo án, tự động hóa chấm bài và tạo hứng thú tối đa cho học sinh.</p>
+                <a href="afl_b08327f13ac81560aef9d64707d0592420ac9cda" class="cta-btn large-btn">Khám Phá Giải Pháp AI</a>
+            </div>
+            <div class="hero-card">
+                <h3>Ưu Đãi Đặc Biệt</h3>
+                <p style="margin-bottom: 20px; color: #636e72;">Đăng ký hôm nay để nhận trọn bộ cẩm nang Prompt AI dành riêng cho Giáo viên.</p>
+                <a href="afl_b08327f13ac81560aef9d64707d0592420ac9cda" class="cta-btn" style="display: block;">Nhận Tài Liệu Miễn Phí</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="features">
+        <div class="container">
+            <div class="section-title">
+                <h2>Khóa Học Này Dành Cho Ai?</h2>
+                <p>Giải pháp toàn diện được thiết kế chuyên biệt cho ngành giáo dục trong kỷ nguyên số.</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-box">
+                    <i class="fas fa-chalkboard-teacher"></i>
+                    <h3>Giáo Viên & Giảng Viên</h3>
+                    <p>Tiết kiệm hàng giờ soạn bài mỗi ngày, sáng tạo phương pháp giảng dạy trực quan, sinh động.</p>
                 </div>
-                <div class="lg:col-span-5">
-                    <div class="bg-white/10 backdrop-blur-md p-6 rounded-2xl border border-white/20 shadow-2xl">
-                        <h3 class="text-xl font-bold mb-4 text-amber-300 font-heading">Đăng ký giữ chỗ chuyên đề AI Giáo Dục</h3>
-                        <form action="afl_b08327f13ac81560aef9d64707d0592420ac9cda" method="GET" class="space-y-4">
-                            <div>
-                                <label class="block text-sm font-medium mb-1">Họ và tên của bạn</label>
-                                <input type="text" placeholder="Nguyễn Văn A" required class="w-full px-4 py-3 rounded-lg bg-white/20 border border-white/30 text-white placeholder-slate-300 focus:outline-none focus:ring-2 focus:ring-amber-400">
-                            </div>
-                            <div>
-                                <label class="block text-sm font-medium mb-1">Số điện thoại (Zalo)</label>
-                                <input type="tel" placeholder="0912345678" required class="w-full px-4 py-3 rounded-lg bg-white/20 border border-white/30 text-white placeholder-slate-300 focus:outline-none focus:ring-2 focus:ring-amber-400">
-                            </div>
-                            <div>
-                                <label class="block text-sm font-medium mb-1">Email liên hệ</label>
-                                <input type="email" placeholder="example@gmail.com" required class="w-full px-4 py-3 rounded-lg bg-white/20 border border-white/30 text-white placeholder-slate-300 focus:outline-none focus:ring-2 focus:ring-amber-400">
-                            </div>
-                            <button type="submit" class="w-full bg-amber-400 hover:bg-amber-500 text-slate-950 font-bold py-3.5 rounded-lg transition duration-300 shadow-lg text-center block">
-                                THAM GIA NGAY HÔM NAY
-                            </button>
-                        </form>
-                    </div>
+                <div class="feature-box">
+                    <i class="fas fa-user-graduate"></i>
+                    <h3>Cán Bộ Quản Lý Giáo Dục</h3>
+                    <p>Nâng cao chất lượng trường học, ứng dụng công nghệ để quản lý và tối ưu hóa vận hành.</p>
+                </div>
+                <div class="feature-box">
+                    <i class="fas fa-laptop-code"></i>
+                    <h3>Nhà Sáng Tạo Nội Dung Số</h3>
+                    <p>Xây dựng các khóa học trực tuyến, E-learning thu hút học viên với sự hỗ trợ của AI.</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Pain Points / Vấn đề -->
-    <section class="py-16 bg-white">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-3xl mx-auto mb-16">
-                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 font-heading">
-                    Bạn Có Đang Gặp Phải Những <span class="text-red-600">Khó Khăn Này?</span>
-                </h2>
-                <p class="mt-4 text-slate-600 text-lg">Áp lực công việc trong ngành giáo dục đang khiến bạn kiệt sức mỗi ngày?</p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <!-- Card 1 -->
-                <div class="bg-red-50 border border-red-100 p-8 rounded-2xl shadow-sm hover:shadow-md transition">
-                    <div class="w-12 h-12 bg-red-600 text-white rounded-xl flex items-center justify-center text-xl mb-6">
-                        <i class="fa-solid fa-clock"></i>
-                    </div>
-                    <h3 class="text-xl font-bold text-slate-900 mb-3 font-heading">Quá Tải Thời Gian</h3>
-                    <p class="text-slate-600 leading-relaxed">Mất hàng giờ đồng hồ mỗi tối chỉ để soạn giáo án, tìm kiếm tài liệu và thiết kế câu hỏi kiểm tra.</p>
-                </div>
-                <!-- Card 2 -->
-                <div class="bg-red-50 border border-red-100 p-8 rounded-2xl shadow-sm hover:shadow-md transition">
-                    <div class="w-12 h-12 bg-red-600 text-white rounded-xl flex items-center justify-center text-xl mb-6">
-                        <i class="fa-solid fa-face-tired"></i>
-                    </div>
-                    <h3 class="text-xl font-bold text-slate-900 mb-3 font-heading">Thiếu Cảm Hứng Đổi Mới</h3>
-                    <p class="text-slate-600 leading-relaxed">Phương pháp giảng dạy cũ kỹ khiến học sinh/học viên dễ nhàm chán, thiếu sự tương tác và hào hứng trong lớp.</p>
-                </div>
-                <!-- Card 3 -->
-                <div class="bg-red-50 border border-red-100 p-8 rounded-2xl shadow-sm hover:shadow-md transition">
-                    <div class="w-12 h-12 bg-red-600 text-white rounded-xl flex items-center justify-center text-xl mb-6">
-                        <i class="fa-solid fa-robot"></i>
-                    </div>
-                    <h3 class="text-xl font-bold text-slate-900 mb-3 font-heading">Tụt Hậu Công Nghệ AI</h3>
-                    <p class="text-slate-600 leading-relaxed">Nhìn người khác ứng dụng AI bứt phá công việc nhưng bạn không biết bắt đầu từ đâu vì quá nhiều lý thuyết phức tạp.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Solutions / Giải pháp Tâm Vạn Phúc -->
-    <section class="py-16 bg-slate-100">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-3xl mx-auto mb-16">
-                <span class="text-blue-600 font-bold uppercase tracking-wider text-sm bg-blue-100 px-3 py-1 rounded-full">Giải pháp toàn diện</span>
-                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-3 font-heading">
-                    Chương Trình <span class="text-blue-600">Giáo Dục AI Tâm Vạn Phúc</span> Sẽ Giúp Gì Cho Bạn?
-                </h2>
-                <p class="mt-4 text-slate-600 text-lg">Hệ thống hóa toàn bộ kiến thức AI từ cơ bản đến nâng cao, áp dụng ngay lập tức vào thực tế giảng dạy.</p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 lg-grid-cols-4 gap-8">
-                <!-- Feature 1 -->
-                <div class="bg-white p-6 rounded-2xl shadow-md border border-slate-200">
-                    <div class="text-blue-600 text-3xl mb-4"><i class="fa-solid fa-file-lines"></i></div>
-                    <h3 class="text-lg font-bold text-slate-900 mb-2 font-heading">Soạn Giáo Án 5 Phút</h3>
-                    <p class="text-slate-600 text-sm">Làm chủ các câu lệnh (Prompt) thông minh để tạo giáo án chuẩn bộ giáo dục chỉ trong vài nốt nhạc.</p>
-                </div>
-                <!-- Feature 2 -->
-                <div class="bg-white p-6 rounded-2xl shadow-md border border-slate-200">
-                    <div class="text-blue-600 text-3xl mb-4"><i class="fa-solid fa-person-chalkboard"></i></div>
-                    <h3 class="text-lg font-bold text-slate-900 mb-2 font-heading">Thiết Kế Slide Tự Động</h3>
-                    <p class="text-slate-600 text-sm">Sử dụng AI để tạo ra các bài thuyết trình, slide bài giảng trực quan, bắt mắt mà không tốn công sức thiết kế.</p>
-                </div>
-                <!-- Feature 3 -->
-                <div class="bg-white p-6 rounded-2xl shadow-md border border-slate-200">
-                    <div class="text-blue-600 text-3xl mb-4"><i class="fa-solid fa-brain"></i></div>
-                    <h3 class="text-lg font-bold text-slate-900 mb-2 font-heading">Xây Dựng Đề Thi Thông Minh</h3>
-                    <p class="text-slate-600 text-sm">Tự động hóa việc ra đề kiểm tra đa cấp độ, tạo câu hỏi trắc nghiệm, bài tập tình huống cực kỳ nhanh chóng.</p>
-                </div>
-                <!-- Feature 4 -->
-                <div class="bg-white p-6 rounded-2xl shadow-md border border-slate-200">
-                    <div class="text-blue-600 text-3xl mb-4"><i class="fa-solid fa-chart-line"></i></div>
-                    <h3 class="text-lg font-bold text-slate-900 mb-2 font-heading">Cá Nhân Hóa Học Tập</h3>
-                    <p class="text-slate-600 text-sm">Ứng dụng AI làm trợ lý ảo giúp hỗ trợ giải đáp thắc mắc cho từng học sinh 24/7 một cách hiệu quả nhất.</p>
-                </div>
-            </div>
-
-            <div class="mt-12 text-center">
-                <a href="afl_b08327f13ac81560aef9d64707d0592420ac9cda" class="inline-block bg-blue-600 hover:bg-blue-700 text-white font-bold text-lg px-8 py-4 rounded-full shadow-lg transition duration-300">
-                    Khám Phá Chi Tiết Chương Trình <i class="fa-solid fa-arrow-right ml-2"></i>
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Social Proof / Lợi ích thực tế -->
-    <section class="py-16 bg-white">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="bg-blue-900 text-white rounded-3xl p-8 lg:p-12 shadow-2xl relative overflow-hidden">
-                <div class="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
-                    <div class="space-y-6">
-                        <span class="bg-amber-400 text-slate-950 text-xs font-bold px-3 py-1 rounded uppercase tracking-wider">Cam kết chất lượng</span>
-                        <h2 class="text-3xl lg:text-4xl font-extrabold font-heading">Tại Sao Hàng Ngàn Nhà Giáo Tin Chọn Tâm Vạn Phúc?</h2>
-                        <ul class="space-y-4 text-slate-200">
-                            <li class="flex items-start">
-                                <i class="fa-solid fa-circle-check text-amber-400 mt-1 mr-3 text-lg"></i>
-                                <span><strong>Thực chiến 100%:</strong> Không lý thuyết suông, cầm tay chỉ việc từ những bước cơ bản nhất.</span>
-                            </li>
-                            <li class="flex items-start">
-                                <i class="fa-solid fa-circle-check text-amber-400 mt-1 mr-3 text-lg"></i>
-                                <span><strong>Cập nhật liên tục:</strong> Đón đầu các xu hướng và công cụ AI mới nhất trên thế giới.</span>
-                            </li>
-                            <li class="flex items-start">
-                                <i class="fa-solid fa-circle-check text-amber-400 mt-1 mr-3 text-lg"></i>
-                                <span><strong>Cộng đồng hỗ trợ:</strong> Tham gia nhóm kín trao đổi kinh nghiệm, chia sẻ prompt độc quyền.</span>
-                            </li>
-                        </ul>
-                    </div>
-                    <div class="bg-white/10 backdrop-blur-sm p-8 rounded-2xl border border-white/20 text-center space-y-6">
-                        <div class="text-amber-400 text-5xl font-extrabold font-heading">80%</div>
-                        <p class="text-lg font-medium">Thời gian chuẩn bị bài giảng được cắt giảm,<br>giúp bạn có nhiều thời gian hơn cho bản thân và gia đình.</p>
-                        <a href="afl_b08327f13ac81560aef9d64707d0592420ac9cda" class="block w-full bg-amber-400 hover:bg-amber-500 text-slate-950 font-bold py-3.5 rounded-xl shadow-lg transition duration-300">
-                            ĐĂNG KÝ THAM GIA NGAY
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Final Call to Action -->
-    <section class="py-20 bg-slate-900 text-white text-center">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-            <h2 class="text-3xl sm:text-5xl font-extrabold font-heading">
-                Sẵn Sàng Nâng Tầm Sự Nghiệp Giáo Dục Với <span class="text-amber-400">Sức Mạnh AI?</span>
-            </h2>
-            <p class="text-slate-400 text-lg max-w-2xl mx-auto">
-                Đừng để khoảng cách công nghệ làm chậm bước tiến của bạn. Hãy hành động ngay hôm nay cùng hệ sinh thái Tâm Vạn Phúc!
-            </p>
+    <!-- Benefits -->
+    <section class="benefits">
+        <div class="container benefits-grid">
             <div>
-                <a href="afl_b08327f13ac81560aef9d64707d0592420ac9cda" class="pulse-btn inline-block bg-amber-400 hover:bg-amber-500 text-slate-950 font-extrabold text-xl px-10 py-5 rounded-full shadow-2xl transition duration-300">
-                    NHẬN TRỌN BỘ GIẢI PHÁP AI NGAY <i class="fa-solid fa-chevron-right ml-2 text-sm"></i>
-                </a>
+                <h2>Lợi Ích Tuyệt Vời Khi Ứng Dụng AI Vào Giáo Dục</h2>
+                <p style="margin-top: 15px; margin-bottom: 25px; opacity: 0.9;">Không còn nỗi lo quá tải công việc, tập trung hoàn toàn vào việc truyền cảm hứng.</p>
+                <a href="afl_b08327f13ac81560aef9d64707d0592420ac9cda" class="cta-btn" style="background: white; color: var(--primary);">Tham Gia Ngay Lập Tức</a>
             </div>
-            <p class="text-xs text-slate-500">Ưu đãi có hạn cho những giáo viên đăng ký sớm nhất.</p>
+            <div>
+                <ul class="benefit-list">
+                    <li>
+                        <i class="fas fa-check"></i>
+                        <span>Soạn giáo án chuẩn chỉnh, sáng tạo chỉ trong 5 phút với ChatGPT & Claude.</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-check"></i>
+                        <span>Tự động tạo bài tập, đề kiểm tra đa dạng theo mọi cấp độ nhận thức.</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-check"></i>
+                        <span>Thiết kế hình ảnh, video bài giảng trực quan mà không cần kỹ năng đồ họa.</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-check"></i>
+                        <span>Cá nhân hóa lộ trình học tập cho từng học sinh một cách hiệu quả.</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-box">
+                <h2>Sẵn Sàng Dẫn Đầu Xu Thế Giáo Dục AI?</h2>
+                <p>Đồng hành cùng hệ sinh thái Tâm Vạn Phúc để nâng tầm sự nghiệp giáo dục của bạn ngay hôm nay.</p>
+                <a href="afl_b08327f13ac81560aef9d64707d0592420ac9cda" class="cta-btn large-btn" style="background: linear-gradient(135deg, var(--accent), #ff7675);">Nhận Ưu Đãi 50% Học Phí</a>
+            </div>
         </div>
     </section>
 
     <!-- Footer -->
-    <footer class="bg-slate-950 text-slate-400 py-12 border-t border-slate-800">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between text-center md:text-left gap-6">
-            <div>
-                <div class="text-white font-bold text-xl mb-2 font-heading">TÂM VẠN PHÚC - GIÁO DỤC AI</div>
-                <p class="text-sm text-slate-500">Giải pháp ứng dụng trí tuệ nhân tạo hàng đầu cho ngành giáo dục.</p>
-            </div>
-            <div class="text-sm text-slate-500">
-                &copy; 2024 Tâm Vạn Phúc. All rights reserved. Designed for Educators.
-            </div>
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Tâm Vạn Phúc - Hệ Sinh Thái Giáo Dục & Công Nghệ AI. Bảo lưu mọi quyền.</p>
         </div>
     </footer>
 
