@@ -3,14 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tâm Vạn Phúc - Nâng Tầm Hiệu Suất Với AI</title>
+    <title>Tâm Vạn Phúc - Đột Phá Hiệu Suất Công Việc Cùng AI</title>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         :root {
             --primary: #6366f1;
             --primary-dark: #4f46e5;
-            --secondary: #ec4899;
+            --accent: #10b981;
             --dark: #0f172a;
             --light: #f8fafc;
             --gray: #64748b;
@@ -31,25 +31,25 @@
             line-height: 1.6;
         }
 
-        /* Background Glow Effects */
-        .glow-bg {
-            position: absolute;
-            width: 600px;
-            height: 600px;
-            background: rgba(99, 102, 241, 0.15);
-            filter: blur(120px);
-            border-radius: 50%;
-            z-index: -1;
-        }
-
         /* Header */
         header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1.2rem 2rem;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 1.5rem 5%;
-            max-width: 1400px;
-            margin: 0 auto;
         }
 
         .logo {
@@ -58,57 +58,57 @@
             background: var(--gradient);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
+            text-decoration: none;
             display: flex;
             align-items: center;
             gap: 0.5rem;
         }
 
-        .cta-header {
-            background: rgba(255, 255, 255, 0.1);
-            padding: 0.6rem 1.2rem;
-            border-radius: 50px;
+        .cta-btn-sm {
+            background: var(--gradient);
             color: white;
-            text-decoration: none;
+            padding: 0.7rem 1.5rem;
+            border-radius: 50px;
             font-weight: 600;
-            border: 1px solid rgba(255, 255, 255, 0.2);
+            text-decoration: none;
             transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
         }
 
-        .cta-header:hover {
-            background: white;
-            color: var(--dark);
+        .cta-btn-sm:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(99, 102, 241, 0.6);
         }
 
         /* Hero Section */
         .hero {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            text-align: center;
-            padding: 6rem 1rem 4rem;
-            max-width: 900px;
+            padding: 10rem 2rem 6rem;
+            max-width: 1200px;
             margin: 0 auto;
-            position: relative;
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 4rem;
+            align-items: center;
         }
 
         .badge {
-            background: rgba(99, 102, 241, 0.1);
-            color: #818cf8;
-            padding: 0.5rem 1rem;
-            border-radius: 30px;
-            font-size: 0.875rem;
-            font-weight: 600;
-            margin-bottom: 1.5rem;
-            border: 1px solid rgba(99, 102, 241, 0.3);
             display: inline-flex;
             align-items: center;
             gap: 0.5rem;
+            background: rgba(99, 102, 241, 0.1);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: #818cf8;
+            margin-bottom: 1.5rem;
         }
 
         .hero h1 {
-            font-size: clamp(2.5rem, 5vw, 4.5rem);
-            font-weight: 800;
+            font-size: 3.5rem;
             line-height: 1.2;
+            font-weight: 800;
             margin-bottom: 1.5rem;
         }
 
@@ -119,42 +119,105 @@
         }
 
         .hero p {
-            font-size: clamp(1rem, 2vw, 1.25rem);
+            font-size: 1.15rem;
             color: var(--gray);
             margin-bottom: 2.5rem;
-            max-width: 700px;
         }
 
-        .btn-primary {
+        .hero-btns {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .cta-btn-lg {
             background: var(--gradient);
             color: white;
             padding: 1rem 2.5rem;
             border-radius: 50px;
-            font-size: 1.1rem;
             font-weight: 700;
+            font-size: 1.1rem;
             text-decoration: none;
-            box-shadow: 0 10px 25px -5px rgba(99, 102, 241, 0.5);
             transition: all 0.3s ease;
+            box-shadow: 0 10px 25px rgba(99, 102, 241, 0.5);
             display: inline-flex;
             align-items: center;
             gap: 0.75rem;
         }
 
-        .btn-primary:hover {
+        .cta-btn-lg:hover {
             transform: translateY(-3px);
-            box-shadow: 0 15px 30px -5px rgba(99, 102, 241, 0.8);
+            box-shadow: 0 15px 35px rgba(99, 102, 241, 0.7);
+        }
+
+        .hero-card {
+            background: linear-gradient(145deg, rgba(30, 41, 59, 0.7), rgba(15, 23, 42, 0.9));
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 2.5rem;
+            border-radius: 24px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            position: relative;
+        }
+
+        .hero-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient);
+            filter: blur(40px);
+            opacity: 0.15;
+            z-index: -1;
+            border-radius: 24px;
+        }
+
+        .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .stat-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .stat-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(16, 185, 129, 0.1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent);
+            font-size: 1.5rem;
+        }
+
+        .stat-text h4 {
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+
+        .stat-text p {
+            font-size: 0.9rem;
+            color: var(--gray);
+            margin: 0;
         }
 
         /* Features Section */
         .features {
-            padding: 5rem 5%;
+            padding: 6rem 2rem;
             max-width: 1200px;
             margin: 0 auto;
         }
 
         .section-title {
             text-align: center;
-            margin-bottom: 4rem;
+            max-width: 700px;
+            margin: 0 auto 4rem;
         }
 
         .section-title h2 {
@@ -168,206 +231,219 @@
             font-size: 1.1rem;
         }
 
-        .grid {
+        .grid-3 {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            grid-template-columns: repeat(3, 1fr);
             gap: 2rem;
         }
 
-        .card {
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid rgba(255, 255, 255, 0.08);
+        .feature-box {
+            background: rgba(30, 41, 59, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.05);
             padding: 2.5rem;
             border-radius: 20px;
             transition: all 0.3s ease;
         }
 
-        .card:hover {
+        .feature-box:hover {
             transform: translateY(-5px);
-            border-color: rgba(99, 102, 241, 0.5);
-            background: rgba(255, 255, 255, 0.05);
+            background: rgba(30, 41, 59, 0.8);
+            border-color: rgba(99, 102, 241, 0.3);
         }
 
-        .card-icon {
-            width: 50px;
-            height: 50px;
-            background: rgba(99, 102, 241, 0.1);
-            border-radius: 12px;
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--gradient);
+            border-radius: 16px;
             display: flex;
             align-items: center;
             justify-content: center;
-            color: #818cf8;
             font-size: 1.5rem;
+            color: white;
             margin-bottom: 1.5rem;
         }
 
-        .card h3 {
+        .feature-box h3 {
             font-size: 1.25rem;
             font-weight: 700;
             margin-bottom: 1rem;
         }
 
-        .card p {
+        .feature-box p {
             color: var(--gray);
             font-size: 0.95rem;
         }
 
-        /* Stats Section */
-        .stats {
-            background: linear-gradient(180deg, rgba(15, 23, 42, 0) 0%, rgba(99, 102, 241, 0.05) 100%);
-            padding: 5rem 5%;
-            border-top: 1px solid rgba(255, 255, 255, 0.05);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-        }
-
-        .stats-grid {
-            max-width: 1200px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 3rem;
-            text-align: center;
-        }
-
-        .stat-number {
-            font-size: 3rem;
-            font-weight: 800;
-            background: var(--gradient);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            margin-bottom: 0.5rem;
-        }
-
-        .stat-label {
-            color: var(--gray);
-            font-weight: 600;
-        }
-
-        /* Ecosystem Banner */
+        /* Ecosystem Section */
         .ecosystem {
-            padding: 6rem 5%;
+            padding: 6rem 2rem;
+            background: linear-gradient(to bottom, transparent, rgba(30, 41, 59, 0.3), transparent);
+        }
+
+        .eco-container {
             max-width: 1000px;
             margin: 0 auto;
             text-align: center;
-        }
-
-        .ecosystem-box {
-            background: linear-gradient(135deg, rgba(99, 102, 241, 0.1) 0%, rgba(236, 72, 153, 0.1) 100%);
-            border: 1px solid rgba(99, 102, 241, 0.3);
-            border-radius: 30px;
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid rgba(99, 102, 241, 0.2);
             padding: 4rem 2rem;
+            border-radius: 32px;
             position: relative;
             overflow: hidden;
         }
 
-        .ecosystem-box h2 {
+        .eco-container h2 {
             font-size: 2.5rem;
             font-weight: 800;
             margin-bottom: 1.5rem;
         }
 
-        .ecosystem-box p {
+        .eco-container p {
             color: var(--gray);
             font-size: 1.1rem;
-            max-width: 600px;
+            max-width: 700px;
             margin: 0 auto 2.5rem;
         }
 
         /* Footer */
         footer {
+            padding: 3rem 2rem;
             text-align: center;
-            padding: 3rem 5%;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
             color: var(--gray);
-            font-size: 0.875rem;
-            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            font-size: 0.9rem;
+        }
+
+        footer span {
+            color: var(--light);
+            font-weight: 600;
         }
 
         /* Responsive */
-        @media (max-width: 768px) {
+        @media (max-width: 968px) {
             .hero {
-                padding-top: 4rem;
+                grid-template-columns: 1fr;
+                text-align: center;
+                padding-top: 8rem;
             }
-            .ecosystem-box {
-                padding: 3rem 1.5rem;
+
+            .hero-btns {
+                justify-content: center;
+            }
+
+            .hero h1 {
+                font-size: 2.75rem;
+            }
+
+            .grid-3 {
+                grid-template-columns: 1fr;
             }
         }
     </style>
 </head>
 <body>
 
-    <div class="glow-bg" style="top: 10%; left: 50%; transform: translateX(-50%);"></div>
-
+    <!-- Header -->
     <header>
-        <div class="logo">
-            <i class="fa-solid fa-infinity"></i> Tâm Vạn Phúc
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <i class="fa-solid fa-brain"></i> Tâm Vạn Phúc AI
+            </a>
+            <a href="https://s.shopee.vn/afl_b08327f13ac81560aef9d64707d0592420ac9cda" class="cta-btn-sm" target="_blank" rel="noopener">Nhận Ưu Đãi Ngay</a>
         </div>
-        <a href="afl_b08327f13ac81560aef9d64707d0592420ac9cda" class="cta-header">Trải Nghiệm Ngay</a>
     </header>
 
+    <!-- Hero Section -->
     <section class="hero">
-        <div class="badge">
-            <i class="fa-solid fa-wand-magic-sparkles"></i> Hệ sinh thái Productivity-AI
+        <div class="hero-content">
+            <div class="badge">
+                <i class="fa-solid fa-sparkles"></i> Hệ sinh thái Productivity-AI hàng đầu
+            </div>
+            <h1>Làm Chủ Hiệu Suất, <span>Tăng Tốc Tương Lai</span> Cùng Trí Tuệ Nhân Tạo</h1>
+            <p>Khám phá bộ công cụ và phương pháp tối ưu hóa công việc đỉnh cao từ Tâm Vạn Phúc. Tiết kiệm 80% thời gian, nhân đôi năng suất mỗi ngày.</p>
+            <div class="hero-btns">
+                <a href="https://s.shopee.vn/afl_b08327f13ac81560aef9d64707d0592420ac9cda" class="cta-btn-lg" target="_blank" rel="noopener">
+                    Trải Nghiệm Ngay <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
         </div>
-        <h1>Nhân Đôi Hiệu Suất Làm Việc Nhờ Sức Mạnh <span>Trí Tuệ Nhân Tạo</span></h1>
-        <p>Khám phá bộ công cụ AI đỉnh cao từ Tâm Vạn Phúc giúp bạn tự động hóa công việc, tiết kiệm 80% thời gian và tối ưu hóa hiệu suất cá nhân.</p>
-        <a href="afl_b08327f13ac81560aef9d64707d0592420ac9cda" class="btn-primary">
-            Khởi Động Ngay <i class="fa-solid fa-arrow-right"></i>
-        </a>
+        <div class="hero-card">
+            <div class="stat-item">
+                <div class="stat-icon">
+                    <i class="fa-solid fa-bolt"></i>
+                </div>
+                <div class="stat-text">
+                    <h4>X5 Tốc Độ Xử Lý</h4>
+                    <p>Tự động hóa tác vụ lặp đi lặp lại</p>
+                </div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-icon">
+                    <i class="fa-solid fa-chart-line"></i>
+                </div>
+                <div class="stat-text">
+                    <h4>Tối Ưu 200% Hiệu Suất</h4>
+                    <p>Ứng dụng AI thông minh vào thực tế</p>
+                </div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-icon">
+                    <i class="fa-solid fa-shield-check"></i>
+                </div>
+                <div class="stat-text">
+                    <h4>Cam Kết Chất Lượng</h4>
+                    <p>Thuộc hệ sinh thái uy tín Tâm Vạn Phúc</p>
+                </div>
+            </div>
+        </div>
     </section>
 
-    <div class="stats">
-        <div class="stats-grid">
-            <div>
-                <div class="stat-number">10x</div>
-                <div class="stat-label">Tốc độ xử lý công việc</div>
-            </div>
-            <div>
-                <div class="stat-number">80%</div>
-                <div class="stat-label">Thời gian được tiết kiệm</div>
-            </div>
-            <div>
-                <div class="stat-number">24/7</div>
-                <div class="stat-label">Trợ lý AI đồng hành</div>
-            </div>
-        </div>
-    </div>
-
+    <!-- Features Section -->
     <section class="features">
         <div class="section-title">
-            <h2>Tính Năng Vượt Trội</h2>
-            <p>Giải pháp toàn diện cho người làm việc hiện đại trong kỷ nguyên số.</p>
+            <h2>Giải Pháp Toàn Diện Cho Bạn</h2>
+            <p>Được thiết kế chuyên biệt để nâng cấp năng lực làm việc trong kỷ nguyên số.</p>
         </div>
-        <div class="grid">
-            <div class="card">
-                <div class="card-icon"><i class="fa-solid fa-bolt"></i></div>
-                <h3>Tự Động Hóa Công Việc</h3>
-                <p>Biến các quy trình phức tạp thành các thao tác tự động chỉ với một cú click chuột nhờ tích hợp AI thông minh.</p>
+        <div class="grid-3">
+            <div class="feature-box">
+                <div class="feature-icon">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                </div>
+                <h3>Tự Động Hóa Thông Minh</h3>
+                <p>Biết cách kết hợp các công cụ AI tối tân nhất để xử lý khối lượng công việc khổng lồ trong tích tắc.</p>
             </div>
-            <div class="card">
-                <div class="card-icon"><i class="fa-solid fa-brain"></i></div>
-                <h3>Bộ Nhớ Thông Minh</h3>
-                <p>Quản lý tri thức, tài liệu và ý tưởng một cách khoa học. Không bao giờ mất dữ liệu quan trọng nữa.</p>
+            <div class="feature-box">
+                <div class="feature-icon">
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+                </div>
+                <h3>Giải Phóng Thời Gian</h3>
+                <p>Tạm biệt việc làm việc quá tải. Dành nhiều thời gian hơn cho chiến lược, sáng tạo và cuộc sống cá nhân.</p>
             </div>
-            <div class="card">
-                <div class="card-icon"><i class="fa-solid fa-chart-line"></i></div>
-                <h3>Tối Ưu Hiệu Suất</h3>
-                <p>Theo dõi tiến độ, phân tích thói quen làm việc và đưa ra các đề xuất cải thiện năng suất mỗi ngày.</p>
+            <div class="feature-box">
+                <div class="feature-icon">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                </div>
+                <h3>Lộ Trình Đơn Giản</h3>
+                <p>Dễ dàng tiếp cận và ứng dụng ngay cả khi bạn không có nền tảng kỹ thuật chuyên sâu.</p>
             </div>
         </div>
     </section>
 
+    <!-- Ecosystem Section -->
     <section class="ecosystem">
-        <div class="ecosystem-box">
-            <h2>Sẵn Sàng Thay Đổi Cách Bạn Làm Việc?</h2>
-            <p>Tham gia cùng hàng ngàn người dùng đã tối ưu hóa thành công hiệu suất cá nhân cùng hệ sinh thái Tâm Vạn Phúc.</p>
-            <a href="afl_b08327f13ac81560aef9d64707d0592420ac9cda" class="btn-primary">
-                Nhận Truy Cập Ngay <i class="fa-solid fa-rocket"></i>
+        <div class="eco-container">
+            <h2>Sẵn Sàng Nâng Tầm Sự Nghiệp Của Bạn?</h2>
+            <p>Tham gia cùng hàng ngàn người đã thay đổi cách làm việc thành công nhờ hệ sinh thái Productivity-AI từ Tâm Vạn Phúc.</p>
+            <a href="https://s.shopee.vn/afl_b08327f13ac81560aef9d64707d0592420ac9cda" class="cta-btn-lg" target="_blank" rel="noopener">
+                Khám Phá Ngay Hôm Nay <i class="fa-solid fa-chevron-right"></i>
             </a>
         </div>
     </section>
 
+    <!-- Footer -->
     <footer>
-        <p>&copy; 2024 Tâm Vạn Phúc Ecosystem. All rights reserved.</p>
+        <p>&copy; 2024 <span>Tâm Vạn Phúc</span>. All rights reserved. Powered by Productivity-AI Ecosystem.</p>
     </footer>
 
 </body>
