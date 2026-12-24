@@ -8,12 +8,12 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         :root {
-            --primary: #1e3c72;
-            --secondary: #2a5298;
-            --accent: #f39c12;
-            --dark: #333333;
-            --light: #f9f9f9;
-            --white: #ffffff;
+            --primary: #0f172a;
+            --secondary: #2563eb;
+            --accent: #f59e0b;
+            --text-dark: #1e293b;
+            --text-light: #f8fafc;
+            --bg-light: #f1f5f9;
         }
 
         * {
@@ -24,199 +24,260 @@
 
         body {
             font-family: 'Montserrat', sans-serif;
-            color: var(--dark);
-            background-color: var(--light);
+            color: var(--text-dark);
+            background-color: var(--bg-light);
             line-height: 1.6;
         }
 
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
         header {
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            color: var(--white);
-            padding: 2rem 1rem;
-            text-align: center;
+            background: #fff;
+            padding: 20px 0;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
         }
 
         .logo {
-            font-size: 1.5rem;
+            font-size: 24px;
             font-weight: 800;
-            letter-spacing: 2px;
-            margin-bottom: 0.5rem;
-            color: var(--accent);
-            text-transform: uppercase;
-        }
-
-        .container {
-            max-width: 1000px;
-            margin: 0 auto;
-            padding: 2rem 1rem;
-        }
-
-        .hero {
-            text-align: center;
-            padding: 3rem 1rem;
-            background: var(--white);
-            border-radius: 12px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
-            margin-top: -2rem;
-            position: relative;
-        }
-
-        h1 {
-            font-size: 2.5rem;
             color: var(--primary);
-            margin-bottom: 1.5rem;
-            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
         }
 
-        h1 span {
+        .logo span {
+            color: var(--secondary);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, #1e3a8a 100%);
+            color: var(--text-light);
+            padding: 160px 0 100px 0;
+            text-align: center;
+            clip-path: polygon(0 0, 100% 0, 100% 90%, 0 100%);
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero h1 span {
             color: var(--accent);
         }
 
-        p.hero-desc {
-            font-size: 1.1rem;
-            color: #666;
-            margin-bottom: 2rem;
-            max-width: 800px;
-            margin-left: auto;
-            margin-right: auto;
+        .hero p {
+            font-size: 18px;
+            max-width: 700px;
+            margin: 0 auto 30px auto;
+            color: #cbd5e1;
         }
 
-        .cta-btn {
+        /* CTA Button */
+        .btn {
             display: inline-block;
             background-color: var(--accent);
-            color: var(--white);
-            padding: 1rem 2.5rem;
-            font-size: 1.2rem;
+            color: var(--primary);
             font-weight: 700;
-            text-decoration: none;
+            padding: 16px 40px;
+            font-size: 18px;
             border-radius: 50px;
-            box-shadow: 0 4px 15px rgba(243, 156, 18, 0.4);
+            text-decoration: none;
             transition: all 0.3s ease;
+            box-shadow: 0 10px 20px rgba(245, 158, 11, 0.3);
             text-transform: uppercase;
+            letter-spacing: 1px;
         }
 
-        .cta-btn:hover {
+        .btn:hover {
             transform: translateY(-3px);
-            box-shadow: 0 6px 20px rgba(243, 156, 18, 0.6);
-            background-color: #e67e22;
+            background-color: #d97706;
+            box-shadow: 0 15px 25px rgba(245, 158, 11, 0.4);
+            color: #fff;
         }
 
+        /* Features Section */
         .features {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 2rem;
-            margin: 4rem 0;
+            padding: 80px 0;
+            background: #fff;
         }
 
-        .feature-card {
-            background: var(--white);
-            padding: 2rem;
-            border-radius: 10px;
+        .section-title {
             text-align: center;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.03);
-            transition: transform 0.3s ease;
+            margin-bottom: 50px;
         }
 
-        .feature-card:hover {
+        .section-title h2 {
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .section-title p {
+            color: #64748b;
+            font-size: 16px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--bg-light);
+            padding: 40px 30px;
+            border-radius: 12px;
+            transition: transform 0.3s ease;
+            border-top: 4px solid var(--secondary);
+        }
+
+        .card:hover {
             transform: translateY(-5px);
         }
 
-        .feature-card i {
-            font-size: 2.5rem;
+        .card i {
+            font-size: 40px;
             color: var(--secondary);
-            margin-bottom: 1rem;
+            margin-bottom: 20px;
         }
 
-        .feature-card h3 {
-            font-size: 1.3rem;
-            margin-bottom: 0.8rem;
+        .card h3 {
+            font-size: 20px;
+            margin-bottom: 15px;
             color: var(--primary);
         }
 
-        .feature-card p {
-            font-size: 0.95rem;
-            color: #666;
+        .card p {
+            color: #64748b;
+            font-size: 15px;
         }
 
+        /* Ecosystem Banner */
         .ecosystem {
-            background: #eef2f7;
-            padding: 3rem 1rem;
-            border-radius: 12px;
+            background: linear-gradient(rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.9)), url('https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 0;
             text-align: center;
-            margin-bottom: 3rem;
         }
 
         .ecosystem h2 {
-            font-size: 2rem;
-            color: var(--primary);
-            margin-bottom: 1rem;
+            font-size: 36px;
+            margin-bottom: 20px;
         }
 
         .ecosystem p {
-            max-width: 700px;
-            margin: 0 auto 2rem auto;
-            color: #555;
+            max-width: 600px;
+            margin: 0 auto 40px auto;
+            color: #cbd5e1;
         }
 
+        /* Footer */
         footer {
-            background: var(--dark);
-            color: var(--white);
+            background: var(--primary);
+            color: #94a3b8;
+            padding: 40px 0;
             text-align: center;
-            padding: 2rem 1rem;
-            font-size: 0.9rem;
+            font-size: 14px;
         }
 
+        footer p {
+            margin-bottom: 10px;
+        }
+
+        /* Responsive */
         @media (max-width: 768px) {
-            h1 {
-                font-size: 1.8rem;
+            .hero h1 {
+                font-size: 32px;
             }
             .hero {
-                padding: 2rem 1rem;
+                padding: 140px 0 80px 0;
             }
         }
     </style>
 </head>
 <body>
 
+    <!-- Header -->
     <header>
-        <div class="logo">Tâm Vạn Phúc</div>
-        <p>Hệ sinh thái phát triển bản thân và tối ưu hóa hiệu suất làm việc</p>
+        <div class="container nav">
+            <div class="logo">Tâm Vạn Phúc <span>- Tối Ưu</span></div>
+            <a href="afl_b08327f13ac81560aef9d64707d0592420ac9cda" class="btn" style="padding: 10px 20px; font-size: 14px;">Nhận Giải Pháp</a>
+        </div>
     </header>
 
-    <div class="container">
-        <section class="hero">
-            <h1>Làm Việc Thông Minh Hơn, <span>Không Phải Làm Việc Chăm Chỉ Hơn</span></h1>
-            <p class="hero-desc">Khám phá phương pháp và công cụ tối ưu công việc đỉnh cao từ Tâm Vạn Phúc. Giúp bạn giải phóng thời gian, nhân đôi hiệu suất và đạt được sự tự do trong sự nghiệp.</p>
-            <a href="afl_b08327f13ac81560aef9d64707d0592420ac9cda" class="cta-btn">Nhận Giải Pháp Ngay <i class="fas fa-arrow-right"></i></a>
-        </section>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Nhân Đôi Hiệu Suất Làm Việc<br><span>Loại Bỏ Hoàn Toàn Sự Trì Trệ</span></h1>
+            <p>Khám phá hệ thống phương pháp và công cụ tối ưu hóa quy trình làm việc độc quyền từ hệ sinh thái Tâm Vạn Phúc. Làm ít hơn, đạt kết quả lớn hơn.</p>
+            <a href="afl_b08327f13ac81560aef9d64707d0592420ac9cda" class="btn">Bắt Đầu Tối Ưu Ngay</a>
+        </div>
+    </section>
 
-        <section class="features">
-            <div class="feature-card">
-                <i class="fas fa-bolt"></i>
-                <h3>Tăng Tốc Hiệu Suất</h3>
-                <p>Loại bỏ các điểm nghẽn trong quy trình làm việc hàng ngày, hoàn thành nhiều mục tiêu hơn trong thời gian ngắn hơn.</p>
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <div class="section-title">
+                <h2>Giải Pháp Toàn Diện Cho Công Việc</h2>
+                <p>Chúng tôi giúp bạn kiểm soát thời gian và năng lượng một cách khoa học nhất.</p>
             </div>
-            <div class="feature-card">
-                <i class="fas fa-brain"></i>
-                <h3>Tư Duy Tối Ưu</h3>
-                <p>Xây dựng hệ thống quản trị công việc cá nhân khoa học, rèn luyện tư duy sắc bén để giải quyết vấn đề nhanh chóng.</p>
+            <div class="grid">
+                <div class="card">
+                    <i class="fas fa-bolt"></i>
+                    <h3>Tăng Tốc Quy Trình</h3>
+                    <p>Ứng dụng các mô hình quản trị hiện đại giúp rút ngắn thời gian hoàn thành tác vụ nhưng vẫn đảm bảo chất lượng cao nhất.</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-brain"></i>
+                    <h3>Giảm Tải Áp Lực</h3>
+                    <p>Sắp xếp thứ tự ưu tiên thông minh, giải phóng não bộ khỏi trạng thái quá tải và căng thẳng kéo dài.</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-chart-line"></i>
+                    <h3>Bứt Phá Thu Nhập</h3>
+                    <p>Khi hiệu suất công việc được nâng cao, giá trị bạn tạo ra lớn hơn, cơ hội thăng tiến và tài chính sẽ tự động gia tăng.</p>
+                </div>
             </div>
-            <div class="feature-card">
-                <i class="fas fa-chart-line"></i>
-                <h3>Bứt Phá Sự Nghiệp</h3>
-                <p>Chuyển đổi từ một nhân sự quá tải thành một chuyên gia có giá trị cao, tạo ra bước ngoặt tài chính và vị thế.</p>
-            </div>
-        </section>
+        </div>
+    </section>
 
-        <section class="ecosystem">
+    <!-- Ecosystem Banner -->
+    <section class="ecosystem">
+        <div class="container">
             <h2>Đồng Hành Cùng Hệ Sinh Thái Tâm Vạn Phúc</h2>
-            <p>Chúng tôi cung cấp các giải pháp toàn diện từ tư duy, quy trình đến công cụ để giúp bạn kiến tạo một cuộc sống thịnh vượng và bình an.</p>
-            <a href="afl_b08327f13ac81560aef9d64707d0592420ac9cda" class="cta-btn">Khám Phá Ngay</a>
-        </section>
-    </div>
+            <p>Hàng ngàn chuyên gia và nhân sự xuất sắc đã thay đổi cách làm việc thành công. Đã đến lượt bạn làm chủ thời gian và sự nghiệp.</p>
+            <a href="afl_b08327f13ac81560aef9d64707d0592420ac9cda" class="btn">Khám Phá Ngay Hôm Nay</a>
+        </div>
+    </section>
 
+    <!-- Footer -->
     <footer>
-        <p>&copy; 2023 Tâm Vạn Phúc - Tối Ưu Công Việc. All rights reserved.</p>
+        <div class="container">
+            <p>&copy; 2024 Tâm Vạn Phúc - Ngách Tối Ưu Công Việc. All rights reserved.</p>
+            <p>Nền tảng phát triển cá nhân và tối ưu hóa hiệu suất hàng đầu.</p>
+        </div>
     </footer>
 
 </body>
