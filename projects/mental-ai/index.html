@@ -8,596 +8,412 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         :root {
-            --primary: #2B4C5F;
-            --secondary: #E0A96D;
-            --accent: #7EA172;
-            --bg-light: #F7F9FB;
-            --text-dark: #1E293B;
-            --text-light: #64748B;
-            --white: #FFFFFF;
-            --gradient: linear-gradient(135deg, #2B4C5F 0%, #1A303D 100%);
-            --transition: all 0.3s ease;
+            --primary: #4F46E5;
+            --primary-light: #818CF8;
+            --secondary: #06B6D4;
+            --accent: #F43F5E;
+            --dark: #0F172A;
+            --light: #F8FAFC;
+            --gray: #64748B;
+            --gradient: linear-gradient(135deg, #4F46E5 0%, #06B6D4 100%);
+            --gradient-glow: linear-gradient(135deg, rgba(79, 70, 229, 0.2) 0%, rgba(6, 182, 212, 0.2) 100%);
         }
 
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
+            scroll-behavior: smooth;
         }
 
         body {
             font-family: 'Plus Jakarta Sans', sans-serif;
-            background-color: var(--bg-light);
-            color: var(--text-dark);
-            line-height: 1.6;
+            background-color: var(--dark);
+            color: var(--light);
             overflow-x: hidden;
+            line-height: 1.6;
         }
 
-        h1, h2, h3, .serif-font {
+        h1, h2, h3, .serif {
             font-family: 'Playfair Display', serif;
         }
 
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
-
-        /* Header */
-        header {
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
+        /* Glassmorphism Navigation */
+        nav {
             position: fixed;
-            width: 100%;
             top: 0;
+            width: 100%;
             z-index: 1000;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
-        }
-
-        .nav-container {
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 1rem 5%;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            height: 80px;
         }
 
         .logo {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            text-decoration: none;
-        }
-
-        .logo-icon {
-            width: 45px;
-            height: 45px;
-            background: var(--gradient);
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--secondary);
-            font-size: 24px;
-        }
-
-        .logo-text {
-            font-size: 22px;
+            font-size: 1.5rem;
             font-weight: 700;
-            color: var(--primary);
-            letter-spacing: -0.5px;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
         }
 
-        .logo-text span {
-            color: var(--secondary);
-        }
-
-        .cta-btn {
-            background: var(--secondary);
-            color: var(--white);
-            padding: 12px 28px;
+        .cta-nav {
+            background: var(--gradient);
+            color: white;
+            padding: 0.6rem 1.5rem;
             border-radius: 50px;
             text-decoration: none;
             font-weight: 600;
-            transition: var(--transition);
-            box-shadow: 0 4px 15px rgba(224, 169, 109, 0.3);
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 4px 15px rgba(79, 70, 229, 0.4);
         }
 
-        .cta-btn:hover {
+        .cta-nav:hover {
             transform: translateY(-2px);
-            background: #d49859;
-            box-shadow: 0 6px 20px rgba(224, 169, 109, 0.4);
+            box-shadow: 0 6px 20px rgba(79, 70, 229, 0.6);
         }
 
         /* Hero Section */
-        .hero {
-            padding: 160px 0 100px;
-            background: linear-gradient(180deg, #FFFFFF 0%, var(--bg-light) 100%);
+        header {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8rem 5% 4rem;
             position: relative;
+            background: radial-gradient(circle at 50% 30%, rgba(79, 70, 229, 0.15) 0%, transparent 60%);
         }
 
-        .hero-grid {
+        .hero-container {
+            max-width: 1200px;
             display: grid;
-            grid-template-columns: 1.2fr 0.8fr;
-            gap: 60px;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
             align-items: center;
         }
 
         .hero-content h1 {
-            font-size: 52px;
+            font-size: 3.5rem;
             line-height: 1.2;
-            color: var(--primary);
-            margin-bottom: 24px;
+            margin-bottom: 1.5rem;
         }
 
         .hero-content h1 span {
-            color: var(--secondary);
-            font-style: italic;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
 
         .hero-content p {
-            font-size: 18px;
-            color: var(--text-light);
-            margin-bottom: 35px;
+            color: var(--gray);
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
         }
 
-        .hero-badge {
+        .btn-main {
             display: inline-flex;
             align-items: center;
-            gap: 8px;
-            background: rgba(126, 161, 114, 0.1);
-            color: var(--accent);
-            padding: 8px 16px;
-            border-radius: 30px;
-            font-weight: 600;
-            font-size: 14px;
-            margin-bottom: 20px;
-        }
-
-        /* AI Chat Mockup */
-        .ai-mockup {
-            background: var(--white);
-            border-radius: 24px;
-            box-shadow: 0 20px 40px rgba(43, 76, 95, 0.08);
-            padding: 24px;
-            border: 1px solid rgba(43, 76, 95, 0.05);
-        }
-
-        .chat-header {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            padding-bottom: 16px;
-            border-bottom: 1px solid #EEF2F6;
-            margin-bottom: 20px;
-        }
-
-        .chat-avatar {
-            width: 40px;
-            height: 40px;
+            gap: 0.8rem;
             background: var(--gradient);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--white);
+            color: white;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            box-shadow: 0 10px 30px rgba(79, 70, 229, 0.4);
+            transition: all 0.3s ease;
         }
 
-        .chat-info h4 {
-            font-size: 16px;
-            color: var(--primary);
+        .btn-main:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(79, 70, 229, 0.6);
         }
 
-        .chat-info span {
-            font-size: 12px;
-            color: var(--accent);
-            display: flex;
-            align-items: center;
-            gap: 4px;
+        .hero-visual {
+            position: relative;
         }
 
-        .chat-body {
-            display: flex;
-            flex-direction: column;
-            gap: 16px;
+        .ai-card-mockup {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            padding: 2.5rem;
+            border-radius: 24px;
+            position: relative;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
         }
 
-        .message {
-            padding: 14px 18px;
-            border-radius: 16px;
-            font-size: 14px;
-            max-width: 85%;
+        .chat-bubble {
+            background: rgba(79, 70, 229, 0.1);
+            border-left: 4px solid var(--primary);
+            padding: 1rem;
+            border-radius: 0 12px 12px 0;
+            margin-bottom: 1rem;
+            font-style: italic;
         }
 
-        .message.ai {
-            background: var(--bg-light);
-            color: var(--text-dark);
-            align-self: flex-start;
-            border-bottom-left-radius: 4px;
-        }
-
-        .message.user {
-            background: var(--primary);
-            color: var(--white);
-            align-self: flex-end;
-            border-bottom-right-radius: 4px;
+        /* Ecosystem Badge */
+        .ecosystem-tag {
+            display: inline-block;
+            background: rgba(6, 182, 212, 0.1);
+            color: var(--secondary);
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            border: 1px solid rgba(6, 182, 212, 0.2);
         }
 
         /* Features Section */
         .features {
-            padding: 100px 0;
-            background: var(--white);
+            padding: 6rem 5%;
+            background: rgba(15, 23, 42, 0.5);
         }
 
         .section-title {
             text-align: center;
             max-width: 700px;
-            margin: 0 auto 60px;
+            margin: 0 auto 4rem;
         }
 
         .section-title h2 {
-            font-size: 38px;
-            color: var(--primary);
-            margin-bottom: 16px;
-        }
-
-        .section-title p {
-            color: var(--text-light);
-            font-size: 16px;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
         }
 
         .features-grid {
+            max-width: 1200px;
+            margin: 0 auto;
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 30px;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
         }
 
         .feature-card {
-            background: var(--bg-light);
-            padding: 40px 30px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 2.5rem;
             border-radius: 20px;
-            transition: var(--transition);
-            border: 1px solid transparent;
+            transition: transform 0.3s, border-color 0.3s;
         }
 
         .feature-card:hover {
             transform: translateY(-5px);
-            background: var(--white);
-            border-color: rgba(224, 169, 109, 0.3);
-            box-shadow: 0 15px 30px rgba(0,0,0,0.05);
+            border-color: var(--primary-light);
+            background: rgba(255, 255, 255, 0.04);
         }
 
         .feature-icon {
-            width: 60px;
-            height: 60px;
-            background: rgba(43, 76, 95, 0.08);
-            border-radius: 16px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--primary);
-            font-size: 24px;
-            margin-bottom: 24px;
+            font-size: 2rem;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1.5rem;
         }
 
         .feature-card h3 {
-            font-size: 20px;
-            color: var(--primary);
-            margin-bottom: 12px;
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
         }
 
         .feature-card p {
-            color: var(--text-light);
-            font-size: 15px;
+            color: var(--gray);
         }
 
-        /* Ecosystem Section */
-        .ecosystem {
-            padding: 100px 0;
-            background: var(--gradient);
-            color: var(--white);
-            text-align: center;
-        }
-
-        .ecosystem .section-title h2 {
-            color: var(--white);
-        }
-
-        .ecosystem .section-title p {
-            color: rgba(255,255,255,0.8);
-        }
-
-        .ecosystem-stats {
+        /* Value Proposition */
+        .value-prop {
+            padding: 6rem 5%;
+            max-width: 1200px;
+            margin: 0 auto;
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 30px;
-            margin-top: 60px;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
         }
 
-        .stat-item h3 {
-            font-size: 48px;
+        .value-content ul {
+            list-style: none;
+            margin-top: 2rem;
+        }
+
+        .value-content li {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .value-content li i {
             color: var(--secondary);
-            margin-bottom: 8px;
         }
 
-        .stat-item p {
-            color: rgba(255,255,255,0.8);
-            font-size: 16px;
-        }
-
-        /* Testimonials */
-        .testimonials {
-            padding: 100px 0;
-        }
-
-        .testimonials-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 30px;
-        }
-
-        .testimonial-card {
-            background: var(--white);
-            padding: 35px;
-            border-radius: 20px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
-        }
-
-        .stars {
-            color: var(--secondary);
-            margin-bottom: 16px;
-        }
-
-        .testimonial-card p {
-            font-style: italic;
-            color: var(--text-dark);
-            margin-bottom: 20px;
-            font-size: 16px;
-        }
-
-        .user-info h5 {
-            color: var(--primary);
-            font-size: 16px;
-        }
-
-        .user-info span {
-            color: var(--text-light);
-            font-size: 13px;
-        }
-
-        /* CTA Bottom */
-        .cta-bottom {
-            padding: 80px 0;
-            background: var(--white);
+        /* CTA Section */
+        .cta-section {
+            padding: 6rem 5%;
             text-align: center;
+            background: radial-gradient(circle at 50% 50%, rgba(79, 70, 229, 0.2) 0%, transparent 70%);
         }
 
         .cta-box {
-            background: linear-gradient(135deg, rgba(224, 169, 109, 0.1) 0%, rgba(43, 76, 95, 0.05) 100%);
-            padding: 60px 40px;
-            border-radius: 30px;
-            max-width: 900px;
+            max-width: 800px;
             margin: 0 auto;
-            border: 1px solid rgba(224, 169, 109, 0.2);
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            padding: 4rem 2rem;
+            border-radius: 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
         }
 
         .cta-box h2 {
-            font-size: 36px;
-            color: var(--primary);
-            margin-bottom: 16px;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
         }
 
         .cta-box p {
-            color: var(--text-light);
-            margin-bottom: 30px;
-            font-size: 16px;
+            color: var(--gray);
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
         }
 
         /* Footer */
         footer {
-            background: #15222B;
-            color: rgba(255,255,255,0.7);
-            padding: 40px 0;
+            padding: 3rem 5%;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
             text-align: center;
-            font-size: 14px;
+            color: var(--gray);
+            font-size: 0.9rem;
         }
 
         footer p span {
             color: var(--secondary);
         }
 
-        /* Responsive */
+        /* Responsive Design */
         @media (max-width: 968px) {
-            .hero-grid, .features-grid, .ecosystem-stats, .testimonials-grid {
+            .hero-container, .value-prop {
                 grid-template-columns: 1fr;
+                text-align: center;
             }
+
             .hero-content h1 {
-                font-size: 38px;
+                font-size: 2.8rem;
             }
-            .hero {
-                padding: 140px 0 60px;
+
+            .hero-container {
+                gap: 2rem;
+            }
+
+            .value-content li {
+                justify-content: center;
             }
         }
     </style>
 </head>
 <body>
 
-    <!-- Header -->
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">
+            <i class="fa-solid fa-brain"></i> Tâm Vạn Phúc AI
+        </div>
+        <a href="https://go.isocial.vn/afl_b08327f13ac81560aef9d64707d0592420ac9cda" class="cta-nav" target="_blank" rel="noopener">Trải Nghiệm Ngay</a>
+    </nav>
+
+    <!-- Hero Section -->
     <header>
-        <div class="container nav-container">
-            <a href="#" class="logo">
-                <div class="logo-icon">
-                    <i class="fa-solid fa-seedling"></i>
+        <div class="hero-container">
+            <div class="hero-content">
+                <span class="ecosystem-tag">Thuộc hệ sinh thái Tâm Vạn Phúc</span>
+                <h1>Chữa Lành Tâm Trí Cùng <span>Trợ Lý Trí Tuệ Nhân Tạo</span></h1>
+                <p>Khám phá không gian an toàn tuyệt đối, nơi AI thấu hiểu sâu sắc cảm xúc của bạn 24/7, định hướng bình an và nuôi dưỡng sức mạnh nội tâm.</p>
+                <a href="https://go.isocial.vn/afl_b08327f13ac81560aef9d64707d0592420ac9cda" class="btn-main" target="_blank" rel="noopener">
+                    Bắt Đầu Trò Chuyện Miễn Phí <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+            <div class="hero-visual">
+                <div class="ai-card-mockup">
+                    <div class="chat-bubble">
+                        "Hôm nay tâm trí bạn đang mang những bộn bề nào? Tôi ở đây để lắng nghe và đồng hành cùng bạn..."
+                    </div>
+                    <div class="chat-bubble" style="background: rgba(6, 182, 212, 0.1); border-left-color: var(--secondary);">
+                        "Hệ thống phân tích tần số cảm xúc: Ổn định, sẵn sàng chuyển hóa năng lượng tiêu cực."
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 10px; margin-top: 1.5rem; color: var(--gray); font-size: 0.9rem;">
+                        <i class="fa-solid fa-shield-halved" style="color: var(--secondary);"></i> Bảo mật tuyệt đối 100% danh tính
+                    </div>
                 </div>
-                <div class="logo-text">Tâm Vạn Phúc <span>AI</span></div>
-            </a>
-            <a href="afl_b08327f13ac81560aef9d64707d0592420ac9cda" class="cta-btn">
-                Bắt Đầu Trải Nghiệm <i class="fa-solid fa-arrow-right"></i>
-            </a>
+            </div>
         </div>
     </header>
 
-    <!-- Hero Section -->
-    <section class="hero">
-        <div class="container hero-grid">
-            <div class="hero-content">
-                <div class="hero-badge">
-                    <i class="fa-solid fa-sparkles"></i> Hệ sinh thái Mental-AI Hàng Đầu
-                </div>
-                <h1>Thấu hiểu nội tâm, <span>chữa lành</span> bằng công nghệ trí tuệ nhân tạo</h1>
-                <p>Khám phá không gian an toàn tuyệt đối cùng Trợ lý AI Tâm Vạn Phúc. Lắng nghe không phán xét, đồng hành 24/7 giúp bạn giải tỏa căng thẳng và tìm lại cân bằng cuộc sống.</p>
-                <a href="afl_b08327f13ac81560aef9d64707d0592420ac9cda" class="cta-btn" style="padding: 16px 36px; font-size: 16px;">
-                    Trò chuyện cùng AI ngay <i class="fa-solid fa-heart-pulse"></i>
-                </a>
-            </div>
-            
-            <div class="ai-mockup">
-                <div class="chat-header">
-                    <div class="chat-avatar">
-                        <i class="fa-solid fa-robot"></i>
-                    </div>
-                    <div class="chat-info">
-                        <h4>Trợ Lý Tâm Vạn Phúc</h4>
-                        <span><i class="fa-solid fa-circle" style="font-size: 8px; color: var(--accent);"></i> Luôn sẵn sàng lắng nghe bạn</span>
-                    </div>
-                </div>
-                <div class="chat-body">
-                    <div class="message ai">
-                        Chào bạn, hôm nay tâm trạng của bạn thế nào? Hãy cứ thoải mái chia sẻ, mọi điều bạn nói đều được bảo mật tuyệt đối.
-                    </div>
-                    <div class="message user">
-                        Dạo này mình áp lực công việc quá, cảm thấy kiệt sức...
-                    </div>
-                    <div class="message ai">
-                        Mình hiểu cảm giác đó. Thật khó khăn khi phải gồng gánh mọi thứ một mình. Hãy hít một hơi thật sâu và thả lỏng vai nhé. Chúng ta cùng nhau tháo gỡ từng chút một nha...
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
     <!-- Features Section -->
-    <section class="features">
-        <div class="container">
-            <div class="section-title">
-                <h2>Giải Pháp Chữa Lành Toàn Diện</h2>
-                <p>Kết hợp giữa triết lý tâm thức sâu sắc và công nghệ AI tiên tiến nhất hiện nay.</p>
+    <section class="features" id="tinh-nang">
+        <div class="section-title">
+            <span class="ecosystem-tag">Công nghệ vị nhân sinh</span>
+            <h2>Giải Pháp Mental-AI Toàn Diện</h2>
+            <p>Kết hợp giữa triết lý chữa lành truyền thống và thuật toán AI tiên tiến nhất.</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fa-solid fa-ear-listen"></i></div>
+                <h3>Lắng Nghe Không Phán Xét</h3>
+                <p>Một không gian an toàn để bạn trút bỏ mọi áp lực, lo âu trong công việc và cuộc sống bất cứ lúc nào.</p>
             </div>
-            
-            <div class="features-grid">
-                <div class="feature-card">
-                    <div class="feature-icon">
-                        <i class="fa-solid fa-ear-listen"></i>
-                    </div>
-                    <h3>Lắng Nghe 24/7</h3>
-                    <p>Không phán xét, không định kiến. Trợ lý AI luôn túc trực bất cứ lúc nào bạn cần một bờ vai chia sẻ tâm sự.</p>
-                </div>
-                
-                <div class="feature-card">
-                    <div class="feature-icon">
-                        <i class="fa-solid fa-shield-halved"></i>
-                    </div>
-                    <h3>Bảo Mật Tuyệt Đối</h3>
-                    <p>Mọi cuộc trò chuyện được mã hóa an toàn, đảm bảo quyền riêng tư tuyệt đối cho không gian nội tâm của bạn.</p>
-                </div>
-                
-                <div class="feature-card">
-                    <div class="feature-icon">
-                        <i class="fa-solid fa-compass"></i>
-                    </div>
-                    <h3>Định Hướng Chữa Lành</h3>
-                    <p>Cung cấp các bài tập hít thở, thiền định và liệu pháp nhận thức hành vi (CBT) được cá nhân hóa riêng cho bạn.</p>
-                </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fa-solid fa-compass"></i></div>
+                <h3>Định Hướng Giải Pháp</h3>
+                <p>AI phân tích cấu trúc vấn đề và gợi ý các liệu pháp tâm lý hành vi (CBT) hoặc bài tập chánh niệm phù hợp.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fa-solid fa-seedling"></i></div>
+                <h3>Nuôi Dưỡng Nội Tâm</h3>
+                <p>Cung cấp các chuỗi bài thực hành lòng biết ơn, thiền định và phát triển tư duy tích cực mỗi ngày.</p>
             </div>
         </div>
     </section>
 
-    <!-- Ecosystem Section -->
-    <section class="ecosystem">
-        <div class="container">
-            <div class="section-title">
-                <h2>Thuộc Hệ Sinh Thái 'Tâm Vạn Phúc'</h2>
-                <p>Nơi công nghệ phục vụ sự bình an và hạnh phúc đích thực của con người.</p>
-            </div>
-            
-            <div class="ecosystem-stats">
-                <div class="stat-item">
-                    <h3>99.9%</h3>
-                    <p>Độ bảo mật & an toàn dữ liệu</p>
-                </div>
-                <div class="stat-item">
-                    <h3>24/7</h3>
-                    <p>Đồng hành không giới hạn thời gian</p>
-                </div>
-                <div class="stat-item">
-                    <h3>100k+</h3>
-                    <p>Tâm hồn đã được kết nối & chữa lành</p>
-                </div>
-            </div>
+    <!-- Value Proposition -->
+    <section class="value-prop">
+        <div>
+            <span class="ecosystem-tag">Tại sao chọn Tâm Vạn Phúc AI?</span>
+            <h2 style="font-size: 2.5rem; margin-top: 1rem;">Đồng Hành Cùng Sự Bình An Sâu Sắc Của Bạn</h2>
+            <p style="color: var(--gray); margin-top: 1rem;">Chúng tôi tin rằng mỗi tâm hồn đều xứng đáng được thấu hiểu. Công nghệ AI của Tâm Vạn Phúc được huấn luyện dựa trên nền tảng đạo đức và các tiêu chuẩn tâm lý học hiện đại.</p>
+        </div>
+        <div class="value-content">
+            <ul>
+                <li><i class="fa-solid fa-circle-check"></i> Phản hồi tức thì 24/7, không cần chờ đợi lịch hẹn.</li>
+                <li><i class="fa-solid fa-circle-check"></i> Hoàn toàn ẩn danh, bảo vệ quyền riêng tư tuyệt đối.</li>
+                <li><i class="fa-solid fa-circle-check"></i> Chi phí tối ưu, tiếp cận dễ dàng cho mọi người.</li>
+                <li><i class="fa-solid fa-circle-check"></i> Thuộc hệ sinh thái uy tín 'Tâm Vạn Phúc'.</li>
+            </ul>
         </div>
     </section>
 
-    <!-- Testimonials -->
-    <section class="testimonials">
-        <div class="container">
-            <div class="section-title">
-                <h2>Chia Sẻ Từ Những Tâm Hồn Đã Tìm Lại Bình An</h2>
-            </div>
-            
-            <div class="testimonials-grid">
-                <div class="testimonial-card">
-                    <div class="stars">
-                        <i class="fa-solid fa-star"></i>
-                        <i class="fa-solid fa-star"></i>
-                        <i class="fa-solid fa-star"></i>
-                        <i class="fa-solid fa-star"></i>
-                        <i class="fa-solid fa-star"></i>
-                    </div>
-                    <p>"Những lúc cô đơn nhất đêm khuya, mở Tâm Vạn Phúc AI ra trò chuyện giúp mình vơi đi rất nhiều áp lực. Cảm giác như có một người bạn tri kỷ luôn thấu hiểu."</p>
-                    <div class="user-info">
-                        <h5>Thanh Trà</h5>
-                        <span>Nhân viên thiết kế, TP.HCM</span>
-                    </div>
-                </div>
-                
-                <div class="testimonial-card">
-                    <div class="stars">
-                        <i class="fa-solid fa-star"></i>
-                        <i class="fa-solid fa-star"></i>
-                        <i class="fa-solid fa-star"></i>
-                        <i class="fa-solid fa-star"></i>
-                        <i class="fa-solid fa-star"></i>
-                    </div>
-                    <p>"Các bài tập hướng dẫn hít thở và định tâm của AI thực sự rất kỳ diệu. Giúp mình lấy lại năng lượng tích cực sau những giờ làm việc căng thẳng."</p>
-                    <div class="user-info">
-                        <h5>Hoàng Nam</h5>
-                        <span>Lập trình viên, Hà Nội</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- CTA Bottom -->
-    <section class="cta-bottom">
-        <div class="container">
-            <div class="cta-box">
-                <h2>Sẵn Sàng Cho Hành Trình Tìm Lại Sự Bình An?</h2>
-                <p>Hãy để Tâm Vạn Phúc AI đồng hành cùng bạn trên con đường thấu hiểu và yêu thương bản thân nhiều hơn mỗi ngày.</p>
-                <a href="afl_b08327f13ac81560aef9d64707d0592420ac9cda" class="cta-btn" style="padding: 16px 40px; font-size: 16px;">
-                    Trải Nghiệm Miễn Phí Ngay <i class="fa-solid fa-arrow-right"></i>
-                </a>
-            </div>
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="cta-box">
+            <h2>Chữa Lành Ngay Hôm Nay</h2>
+            <p>Đừng để những áp lực âm ỉ mài mòn năng lượng sống của bạn. Hãy để Tâm Vạn Phúc AI cùng bạn tháo gỡ từng nút thắt trong tâm trí.</p>
+            <a href="https://go.isocial.vn/afl_b08327f13ac81560aef9d64707d0592420ac9cda" class="btn-main" target="_blank" rel="noopener">
+                Trải Nghiệm Trợ Lý AI Miễn Phí <i class="fa-solid fa-sparkles"></i>
+            </a>
         </div>
     </section>
 
     <!-- Footer -->
     <footer>
-        <div class="container">
-            <p>&copy; 2024 <span>Tâm Vạn Phúc Ecosystem</span>. All rights reserved. Mental-AI Solutions.</p>
-        </div>
+        <p>&copy; 2024 Bản quyền thuộc về hệ sinh thái <span>Tâm Vạn Phúc</span>. Mọi quyền được bảo lưu.</p>
     </footer>
 
 </body>
