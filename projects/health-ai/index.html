@@ -3,285 +3,335 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Trợ Lý Sức Khỏe AI - Tâm Vạn Phúc</title>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <title>AI HealthCare - Trợ Lý Sức Khỏe Thông Minh | Tâm Vạn Phúc</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         :root {
-            --primary: #00d2ff;
-            --secondary: #3a7bd5;
+            --primary: #0284c7;
+            --primary-dark: #0369a1;
+            --accent: #10b981;
             --dark: #0f172a;
             --light: #f8fafc;
-            --accent: #10b981;
-            --gradient: linear-gradient(135deg, #00d2ff 0%, #3a7bd5 100%);
+            --gradient: linear-gradient(135deg, #0284c7 0%, #10b981 100%);
         }
+
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
             font-family: 'Montserrat', sans-serif;
         }
+
         body {
-            background-color: var(--dark);
-            color: var(--light);
-            overflow-x: hidden;
+            background-color: var(--light);
+            color: var(--dark);
             line-height: 1.6;
         }
+
+        /* Header */
         header {
-            background: rgba(15, 23, 42, 0.9);
-            backdrop-filter: blur(10px);
+            background: #fff;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
             position: fixed;
             width: 100%;
             top: 0;
             z-index: 1000;
-            border-bottom: 1px solid rgba(255,255,255,0.1);
         }
+
         .nav-container {
             max-width: 1200px;
             margin: 0 auto;
-            padding: 20px;
+            padding: 1rem 2rem;
             display: flex;
             justify-content: space-between;
             align-items: center;
         }
+
         .logo {
-            font-size: 24px;
             font-weight: 800;
-            background: var(--gradient);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-        .eco-tag {
-            font-size: 12px;
-            background: rgba(0, 210, 255, 0.1);
+            font-size: 1.5rem;
             color: var(--primary);
-            padding: 4px 12px;
-            border-radius: 20px;
-            border: 1px solid rgba(0, 210, 255, 0.3);
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-        .hero {
-            padding: 160px 20px 100px;
-            max-width: 1200px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: 1.2fr 0.8fr;
-            gap: 50px;
+            text-decoration: none;
+            display: flex;
             align-items: center;
+            gap: 10px;
         }
-        .hero-content h1 {
-            font-size: 48px;
-            font-weight: 800;
-            margin-bottom: 20px;
-            line-height: 1.2;
+
+        .logo span {
+            color: var(--accent);
         }
-        .hero-content h1 span {
-            background: var(--gradient);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-        .hero-content p {
-            font-size: 18px;
-            color: #94a3b8;
-            margin-bottom: 30px;
-        }
+
         .cta-btn {
-            display: inline-block;
             background: var(--gradient);
             color: white;
-            padding: 18px 40px;
-            font-size: 18px;
-            font-weight: 700;
-            text-decoration: none;
+            padding: 0.75rem 1.5rem;
             border-radius: 50px;
-            box-shadow: 0 10px 25px rgba(0, 210, 255, 0.4);
-            transition: all 0.3s ease;
-            text-transform: uppercase;
-            letter-spacing: 1px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 4px 15px rgba(2, 132, 199, 0.3);
         }
+
         .cta-btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 15px 30px rgba(0, 210, 255, 0.6);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(2, 132, 199, 0.4);
         }
-        .hero-image {
-            position: relative;
+
+        /* Hero Section */
+        .hero {
+            padding: 160px 2rem 100px;
+            background: linear-gradient(180deg, #e0f2fe 0%, #f8fafc 100%);
+            text-align: center;
         }
-        .ai-card {
-            background: linear-gradient(145deg, #1e293b, #0f172a);
-            border: 1px solid rgba(255,255,255,0.1);
-            padding: 30px;
-            border-radius: 20px;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
-            position: relative;
+
+        .hero-container {
+            max-width: 900px;
+            margin: 0 auto;
         }
-        .ai-card::before {
-            content: '';
-            position: absolute;
-            top: -2px; left: -2px; right: -2px; bottom: -2px;
+
+        .badge {
+            background: #dbeafe;
+            color: var(--primary);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            color: var(--dark);
+        }
+
+        .hero h1 span {
             background: var(--gradient);
-            z-index: -1;
-            border-radius: 22px;
-            opacity: 0.3;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
+
+        .hero p {
+            font-size: 1.125rem;
+            color: #475569;
+            margin-bottom: 2.5rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-large {
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--dark);
+            border: 2px solid #e2e8f0;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        /* Features Section */
         .features {
-            padding: 100px 20px;
+            padding: 100px 2rem;
             max-width: 1200px;
             margin: 0 auto;
         }
+
         .section-title {
             text-align: center;
-            font-size: 36px;
+            margin-bottom: 4rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
             font-weight: 700;
-            margin-bottom: 60px;
+            margin-bottom: 1rem;
         }
-        .section-title span {
-            background: var(--gradient);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+
+        .section-title p {
+            color: #64748b;
+            font-size: 1.1rem;
         }
-        .grid-features {
+
+        .grid {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 30px;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
         }
-        .feature-item {
-            background: rgba(30, 41, 59, 0.5);
-            border: 1px solid rgba(255,255,255,0.05);
-            padding: 40px 30px;
-            border-radius: 15px;
-            transition: 0.3s;
+
+        .card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+            transition: transform 0.3s;
+            border: 1px solid #f1f5f9;
         }
-        .feature-item:hover {
-            border-color: var(--primary);
+
+        .card:hover {
             transform: translateY(-5px);
         }
-        .feature-item i {
-            font-size: 40px;
+
+        .card-icon {
+            width: 60px;
+            height: 60px;
+            background: #e0f2fe;
             color: var(--primary);
-            margin-bottom: 20px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
         }
-        .feature-item h3 {
-            font-size: 20px;
-            margin-bottom: 15px;
+
+        .card h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
         }
-        .feature-item p {
-            color: #94a3b8;
-            font-size: 15px;
-        }
-        .stats-section {
-            background: linear-gradient(180deg, rgba(15, 23, 42, 0) 0%, rgba(30, 41, 59, 0.8) 100%);
-            padding: 80px 20px;
-            text-align: center;
-        }
-        .stats-grid {
-            max-width: 1000px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 40px;
-        }
-        .stat-num {
-            font-size: 48px;
-            font-weight: 800;
-            background: var(--gradient);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            margin-bottom: 10px;
-        }
-        .stat-desc {
-            color: #94a3b8;
-            font-size: 16px;
-        }
-        footer {
-            text-align: center;
-            padding: 40px 20px;
-            border-top: 1px solid rgba(255,255,255,0.1);
+
+        .card p {
             color: #64748b;
-            font-size: 14px;
+            font-size: 0.95rem;
         }
-        @media(max-width: 768px) {
-            .hero, .grid-features, .stats-grid {
-                grid-template-columns: 1fr;
-            }
-            .hero-content h1 {
-                font-size: 36px;
-            }
+
+        /* Ecosystem Banner */
+        .ecosystem {
+            background: var(--dark);
+            color: white;
+            padding: 80px 2rem;
+            text-align: center;
+        }
+
+        .ecosystem-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .ecosystem h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .ecosystem p {
+            color: #94a3b8;
+            margin-bottom: 2rem;
+        }
+
+        .brand-tag {
+            display: inline-block;
+            background: rgba(255,255,255,0.1);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin-bottom: 1.5rem;
+            color: var(--accent);
+        }
+
+        /* Footer */
+        footer {
+            background: #090d16;
+            color: #64748b;
+            padding: 40px 2rem;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
             .hero {
-                padding-top: 120px;
+                padding-top: 130px;
             }
         }
     </style>
 </head>
 <body>
 
+    <!-- Header -->
     <header>
         <div class="nav-container">
-            <div class="logo">Tâm Vạn Phúc</div>
-            <div class="eco-tag">Hệ Sinh Thái Health-AI</div>
+            <a href="#" class="logo">
+                <i class="fa-solid fa-heart-pulse"></i> Tâm Vạn Phúc <span>Health-AI</span>
+            </a>
+            <a href="https://afl_b08327f13ac81560aef9d64707d0592420ac9cda" class="cta-btn">Trải Nghiệm Ngay</a>
         </div>
     </header>
 
+    <!-- Hero Section -->
     <section class="hero">
-        <div class="hero-content">
-            <h1>Chăm Sóc Sức Khỏe Thông Minh Cùng <span>Trợ Lý AI</span></h1>
-            <p>Khám phá giải pháp y tế thông minh tích hợp công nghệ AI tiên tiến nhất từ hệ sinh thái Tâm Vạn Phúc. Đồng hành cùng sức khỏe bạn 24/7.</p>
-            <a href="afl_b08327f13ac81560aef9d64707d0592420ac9cda" class="cta-btn">Trải Nghiệm Ngay</a>
+        <div class="hero-container">
+            <span class="badge"><i class="fa-solid fa-wand-magic-sparkles"></i> Công nghệ Trí tuệ Nhân tạo Độc quyền</span>
+            <h1>Chăm Sóc Sức Khỏe Chủ Động Cùng <span>AI Thông Minh</span></h1>
+            <p>Hệ thống AI phân tích, dự báo và đưa ra phác đồ chăm sóc sức khỏe cá nhân hóa chính xác nhất thuộc hệ sinh thái Tâm Vạn Phúc.</p>
+            <div class="hero-buttons">
+                <a href="https://afl_b08327f13ac81560aef9d64707d0592420ac9cda" class="cta-btn btn-large">Kích Hoạt Trợ Lý AI</a>
+                <a href="#features" class="cta-btn btn-secondary btn-large">Khám Phá Thêm</a>
+            </div>
         </div>
-        <div class="hero-image">
-            <div class="ai-card">
-                <h3><i class="fa-solid fa-microchip" style="color: var(--primary); margin-right: 10px;"></i> AI Health Monitor</h3>
-                <p style="margin-top: 15px; color: #94a3b8;">Phân tích dữ liệu sinh tồn, đưa ra cảnh báo sớm và phác đồ chăm sóc sức khỏe cá nhân hóa theo thời gian thực.</p>
-                <div style="margin-top: 25px; display: flex; align-items: center; gap: 10px;">
-                    <i class="fa-solid fa-circle-check" style="color: var(--accent);"></i>
-                    <span style="font-size: 14px; font-weight: 600;">Độ chính xác chuẩn y khoa 99.8%</span>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="section-title">
+            <h2>Tính Năng Vượt Trội</h2>
+            <p>Ứng dụng công nghệ AI tiên tiến nhất vào y tế dự phòng</p>
+        </div>
+        <div class="grid">
+            <div class="card">
+                <div class="card-icon">
+                    <i class="fa-solid fa-brain"></i>
                 </div>
+                <h3>Chẩn Đoán Sớm</h3>
+                <p>Thuật toán AI phân tích các chỉ số cơ thể, nhận diện nguy cơ bệnh lý từ giai đoạn tiền lâm sàng.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">
+                    <i class="fa-solid fa-clipboard-user"></i>
+                </div>
+                <h3>Phác Đồ Cá Nhân Hóa</h3>
+                <p>Xây dựng chế độ dinh dưỡng, luyện tập và nghỉ ngơi riêng biệt dựa trên DNA và lối sống của bạn.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+                </div>
+                <h3>Theo Dõi 24/7</h3>
+                <p>Trợ lý ảo túc trực suốt ngày đêm, nhắc nhở uống thuốc, đo huyết áp và cảnh báo bất thường kịp thời.</p>
             </div>
         </div>
     </section>
 
-    <section class="features">
-        <h2 class="section-title">Tính Năng <span>Vượt Trội</span></h2>
-        <div class="grid-features">
-            <div class="feature-item">
-                <i class="fa-solid fa-stethoscope"></i>
-                <h3>Tư Vấn Tự Động</h3>
-                <p>Hỏi đáp mọi thắc mắc về sức khỏe với chuyên gia AI được huấn luyện từ cơ sở dữ liệu y tế khổng lồ.</p>
-            </div>
-            <div class="feature-item">
-                <i class="fa-solid fa-chart-line"></i>
-                <h3>Theo Dõi Chỉ Số</h3>
-                <p>Cập nhật huyết áp, nhịp tim, giấc ngủ và đưa ra biểu đồ tiến triển sức khỏe trực quan.</p>
-            </div>
-            <div class="feature-item">
-                <i class="fa-solid fa-shield-heart"></i>
-                <h3>Cảnh Báo Sớm</h3>
-                <p>Phát hiện các bất thường tiềm ẩn trong cơ thể trước khi chúng chuyển biến thành triệu chứng rõ rệt.</p>
-            </div>
+    <!-- Ecosystem Banner -->
+    <section class="ecosystem">
+        <div class="ecosystem-container">
+            <div class="brand-tag">HỆ SINH THÁI TÂM VẠN PHÚC</div>
+            <h2>Giải Pháp Sức Khỏe Toàn Diện Cho Gia Đình Bạn</h2>
+            <p>Kết hợp y học truyền thống và công nghệ AI hiện đại mang lại sự bình an và thịnh vượng sức khỏe.</p>
+            <a href="https://afl_b08327f13ac81560aef9d64707d0592420ac9cda" class="cta-btn btn-large">Nhận Tư Vấn Miễn Phí</a>
         </div>
     </section>
 
-    <section class="stats-section">
-        <div class="stats-grid">
-            <div>
-                <div class="stat-num">50K+</div>
-                <div class="stat-desc">Người dùng tin tưởng</div>
-            </div>
-            <div>
-                <div class="stat-num">24/7</div>
-                <div class="stat-desc">Hỗ trợ liên tục</div>
-            </div>
-            <div>
-                <div class="stat-num">99.8%</div>
-                <div class="stat-desc">Độ chính xác AI</div>
-            </div>
-        </div>
-    </section>
-
+    <!-- Footer -->
     <footer>
-        <p>&copy; 2024 Tâm Vạn Phúc - Hệ Sinh Thái Health-AI. Bảo lưu mọi quyền.</p>
+        <p>&copy; 2024 Tâm Vạn Phúc Health-AI. Bảo lưu mọi quyền.</p>
     </footer>
 
 </body>
