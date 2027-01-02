@@ -1,21 +1,20 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-    <aside></aside>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Góc Lofi Tâm Vạn Phúc - Âm Thanh Chữa Lành Tâm Hồn</title>
+    <title>Tâm Vạn Phúc - Không Gian Lofi Chữa Lành Tâm Hồn</title>
     <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         :root {
             --bg-color: #121216;
             --card-bg: rgba(255, 255, 255, 0.05);
-            --accent-color: #ff9a9e;
-            --accent-gradient: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%, #feada6 100%);
-            --text-color: #ffffff;
-            --text-secondary: #b3b3b3;
-            --border-color: rgba(255, 255, 255, 0.1);
+            --primary-color: #ffb7b2;
+            --secondary-color: #ffdac1;
+            --text-color: #f0f0f0;
+            --text-muted: #b3b3b3;
+            --accent: #e2f0cb;
         }
 
         * {
@@ -30,413 +29,309 @@
             color: var(--text-color);
             overflow-x: hidden;
             background-image: 
-                radial-gradient(circle at 10% 20%, rgba(255, 154, 158, 0.1) 0%, transparent 40%),
-                radial-gradient(circle at 90% 80%, rgba(161, 196, 253, 0.1) 0%, transparent 40%);
-            background-attachment: fixed;
-        }
-
-        /* Header */
-        header {
+                radial-gradient(circle at 10% 20%, rgba(255, 183, 178, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(199, 206, 234, 0.08) 0%, transparent 40%);
+            min-height: 100vh;
             display: flex;
+            flex-direction: column;
             justify-content: space-between;
-            align-items: center;
-            padding: 20px 5%;
-            border-bottom: 1px solid var(--border-color);
-            background: rgba(18, 18, 22, 0.8);
-            backdrop-filter: blur(10px);
-            position: fixed;
-            width: 100%;
-            top: 0;
-            z-index: 1000;
         }
 
-        .logo {
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        /* Header / Brand */
+        .brand {
+            margin-bottom: 30px;
+            animation: fadeInDown 1s ease;
+        }
+
+        .brand h2 {
             font-size: 1.2rem;
-            font-weight: 700;
-            background: var(--accent-gradient);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .brand-system {
-            font-size: 0.8rem;
-            color: var(--text-secondary);
-            border-left: 1px solid var(--border-color);
-            padding-left: 10px;
+            letter-spacing: 3px;
+            color: var(--primary-color);
+            text-transform: uppercase;
+            margin-bottom: 5px;
         }
 
         /* Hero Section */
         .hero {
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            padding: 120px 20px 60px;
-            max-width: 800px;
-            margin: 0 auto;
-        }
-
-        .hero h1 {
-            font-size:.5rem;
-            margin-bottom: 20px;
-            line-height: 1.3;
-            background: var(--accent-gradient);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .hero p {
-            font-size: 1.1rem;
-            color: var(--text-secondary);
             margin-bottom: 40px;
-            line-height: 1.6;
+            animation: fadeIn 1.2s ease;
         }
 
-        /* Lofi Player Widget */
-        .player-card {
-            background: var(--card-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 20px;
-            padding: 30px;
-            width: 100%;
-            max-width: 450px;
-            backdrop-filter: blur(20px);
-            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
-            margin-bottom: 40px;
-            position: relative;
+        .hero-img-container {
+            width: 180px;
+            height: 180px;
+            margin: 0 auto 25px;
+            border-radius: 50%;
             overflow: hidden;
-        }
-
-        .vinyl-container {
-            width: 150px;
-            height: 150px;
-            margin: 0 auto 20px;
+            border: 3px solid var(--primary-color);
+            box-shadow: 0 0 30px rgba(255, 183, 178, 0.3);
             position: relative;
         }
 
-        .vinyl {
+        .hero-img-container img {
             width: 100%;
             height: 100%;
-            border-radius: 50%;
-            background: #000;
-            border: 5px solid #222;
-            position: relative;
-            box-shadow: 0 0 20px rgba(0,0,0,0.5);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            animation: rotate 10s linear infinite;
-            animation-play-state: paused;
+            object-fit: cover;
+            animation: rotateVinyl 20s linear infinite;
         }
 
-        .vinyl.playing {
-            animation-play-state: running;
-        }
-
-        .vinyl::before {
-            content: '';
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            border-radius: 50%;
-            background: repeating-radial-gradient(#111, #111 2px, #222 3px, #111 4px);
-            opacity: 0.7;
-        }
-
-        .vinyl-center {
-            width: 50px;
-            height: 50px;
-            background: var(--accent-gradient);
-            border-radius: 50%;
-            position: relative;
-            z-index: 2;
-            border: 3px solid #fff;
-        }
-
-        @keyframes rotate {
+        @keyframes rotateVinyl {
             from { transform: rotate(0deg); }
             to { transform: rotate(360deg); }
         }
 
+        .hero h1 {
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .hero p {
+            font-size: 1.05rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* Music Player Widget */
+        .player-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            animation: fadeInUp 1s ease;
+        }
+
         .track-info {
-            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 15px;
         }
 
         .track-title {
             font-size: 1.1rem;
-            font-weight: 650;
-            margin-bottom: 5px;
+            font-weight: 600;
+            color: var(--secondary-color);
+            text-align: left;
         }
 
         .track-artist {
-            font-size: 0.9rem;
-            color: var(--text-secondary);
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            text-align: left;
         }
 
-        .player-controls {
+        .equalizer {
             display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 20px;
+            align-items: flex-end;
+            height: 20px;
+            gap: 3px;
         }
 
-        .control-btn {
-            background: none;
-            border: none;
+        .bar {
+            width: 3px;
+            background: var(--primary-color);
+            animation: bounce 1.2s infinite ease-in-out alternate;
+        }
+
+        .bar:nth-child(2) { animation-delay: 0.2s; }
+        .bar:nth-child(3) { animation-delay: 0.4s; }
+        .bar:nth-child(4) { animation-delay: 0.6s; }
+
+        @keyframes bounce {
+            0% { height: 4px; }
+            100% { height: 20px; }
+        }
+
+        .audio-controls {
+            width: 100%;
+        }
+
+        audio {
+            width: 100%;
+            accent-color: var(--primary-color);
+            border-radius: 10px;
+        }
+
+        /* Action Links / Affiliate */
+        .links-section {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+
+        .btn-link {
+            background: linear-gradient(135deg, rgba(255, 183, 178, 0.2), rgba(255, 218, 193, 0.2));
             color: var(--text-color);
-            font-size: 1.2rem;
-            cursor: pointer;
-            transition: 0.3s;
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
+            padding: 16px 24px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.05rem;
+            border: 1px solid rgba(255, 255, 255, 0.15);
             display: flex;
             align-items: center;
             justify-content: center;
-            background: rgba(255,255,255,0.05);
-        }
-
-        .control-btn:hover {
-            background: rgba(255,255,255,0.15);
-            color: var(--accent-color);
-        }
-
-        .play-pause-btn {
-            font-size: 1.5rem;
-            width: 60px;
-            height: 60px;
-            background: var(--accent-gradient);
-            color: #121216;
-        }
-
-        .play-pause-btn:hover {
-            opacity: 0.9;
-            color: #121216;
-            transform: scale(1.05);
-        }
-
-        /* CTA Button */
-        .cta-btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            padding: 16px 36px;
-            font-size: 1.1rem;
-            font-weight: 600;
-            text-decoration: none;
-            color: #121216;
-            background: var(--accent-gradient);
-            border-radius: 50px;
-            box-shadow: 0 10px 25px rgba(255, 154, 158, 0.3);
+            gap: 12px;
             transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
             position: relative;
             overflow: hidden;
         }
 
-        .cta-btn:hover {
+        .btn-link:hover {
             transform: translateY(-3px);
-            box-shadow: 0 15px 30px rgba(255, 154, 158, 0.5);
+            background: linear-gradient(135deg, rgba(255, 183, 178, 0.4), rgba(255, 218, 193, 0.4));
+            border-color: var(--primary-color);
+            box-shadow: 0 6px 20px rgba(255, 183, 178, 0.3);
         }
 
-        /* Features Section */
-        .features {
-            padding: 80px 20px;
-            max-width: 1000px;
-            margin: 0 auto;
+        .btn-link.primary {
+            background: linear-gradient(135deg, #ffb7b2, #ffdac1);
+            color: #121216;
+            font-weight: 700;
         }
 
-        .section-title {
-            text-align: center;
-            font-size: 2rem;
-            margin-bottom: 50px;
-            font-weight: 600;
+        .btn-link.primary:hover {
+            background: linear-gradient(135deg, #ffa39e, #ffceb3);
+            box-shadow: 0 6px 25px rgba(255, 183, 178, 0.5);
         }
 
-        .feature-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 30px;
-        }
-
-        .feature-card {
-            background: var(--card-bg);
-            border: 1px solid var(--border-color);
-            padding: 30px;
-            border-radius: 20px;
-            backdrop-filter: blur(10px);
-            transition: 0.3s;
-        }
-
-        .feature-card:hover {
-            transform: translateY(-5px);
-            border-color: rgba(255, 154, 158, 0.3);
-        }
-
-        .feature-icon {
-            font-size: 2rem;
-            margin-bottom: 20px;
-            background: var(--accent-gradient);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .feature-card h3 {
+        .btn-link i {
             font-size: 1.2rem;
-            margin-bottom: 10px;
         }
 
-        .feature-card p {
-            color: var(--text-secondary);
+        /* Features / Quotes */
+        .quote-box {
+            font-style: italic;
+            color: var(--text-muted);
+            margin-bottom: 30px;
             font-size: 0.95rem;
-            line-height: 1.5;
+            border-left: 3px solid var(--primary-color);
+            padding-left: 15px;
+            text-align: left;
+            background: rgba(255,255,255,0.02);
+            padding: 15px;
+            border-radius: 0 10px 10px 0;
         }
 
         /* Footer */
         footer {
-            text-align: center;
-            padding: 40px 20px;
-            border-top: 1px solid var(--border-color);
-            color: var(--text-secondary);
-            font-size: 0.9rem;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            padding: 20px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
         }
 
-        footer p {
-            margin-bottom: 10px;
+        footer span {
+            color: var(--primary-color);
         }
 
-        .ecosystem-link {
-            color: var(--accent-color);
-            text-decoration: none;
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
         /* Responsive */
-        @media (max-width: 768px) {
+        @media (max-width: 600px) {
             .hero h1 {
-                font-size: 2rem;
+                font-size: 1.8rem;
             }
-            .brand-system {
-                display: none;
+            .container {
+                padding: 20px 15px;
             }
         }
     </style>
 </head>
 <body>
 
-    <header>
-        <div class="logo">
-            <i class="fa-solid fa-headphones-simple"></i> Tâm Vạn Phúc
+    <div class="container">
+        <!-- Brand Header -->
+        <div class="brand">
+            <h2>Tâm Vạn Phúc</h2>
         </div>
-        <div class="brand-system">Hệ sinh thái Chữa lành & Bình an</div>
-    </header>
 
-    <section class="hero">
-        <h1>Giai Điệu Lofi Chữa Lành Tâm Hồn</h1>
-        <p>Thả lỏng tâm trí, buông bỏ muộn phiền và tìm lại sự bình yên trong từng nốt nhạc lofi dịu êm cùng Tâm Vạn Phúc.</p>
-        
-        <!-- Interactive Lofi Player Simulation -->
+        <!-- Hero Section -->
+        <div class="hero">
+            <div class="hero-img-container">
+                <img src="https://images.unsplash.com/photo-1518609878373-06d740f60d8b?auto=format&fit=crop&w=400&q=80" alt="Lofi Girl Chill">
+            </div>
+            <h1>Giai Điệu Lofi Chữa Lành</h1>
+            <p>Dừng lại một chút, hít một hơi thật sâu và thả hồn vào những giai điệu lofi êm dịu. Nơi tâm hồn tìm về sự bình yên giữa dòng đời vội vã.</p>
+        </div>
+
+        <!-- Music Player -->
         <div class="player-card">
-            <div class="vinyl-container">
-                <div class="vinyl" id="vinyl">
-                    <div class="vinyl-center"></div>
+            <div class="track-info">
+                <div>
+                    <div class="track-title">Cà Phê Sáng & Mưa Bay (Sample)</div>
+                    <div class="track-artist">Tâm Vạn Phúc Lofi Radio</div>
+                </div>
+                <div class="equalizer">
+                    <div class="bar"></div>
+                    <div class="bar"></div>
+                    <div class="bar"></div>
+                    <div class="bar"></div>
                 </div>
             </div>
-            <div class="track-info">
-                <div class="track-title" id="track-title">Cà Phê Sáng & Mưa Bay</div>
-                <div class="track-artist">Tâm Vạn Phúc Lofi Radio</div>
-            </div>
-            <div class="player-controls">
-                <button class="control-btn" id="prev-btn"><i class="fa-solid fa-backward-step"></i></button>
-                <button class="control-btn play-pause-btn" id="play-btn"><i class="fa-solid fa-play" id="play-icon"></i></button>
-                <button class="control-btn" id="next-btn"><i class="fa-solid fa-forward-step"></i></button>
+            <div class="audio-controls">
+                <!-- Sử dụng audio không bản quyền minh họa -->
+                <audio controls loop>
+                    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+                    Trình duyệt của bạn không hỗ trợ thẻ audio.
+                </audio>
             </div>
         </div>
 
-        <a href="https://afl_b08327f13ac81560aef9d64707d0592420ac9cda" class="cta-btn" target="_blank" rel="nofollow">
-            <span>Trải Nghiệm Toàn Bộ Không Gian Lofi</span>
-            <i class="fa-solid fa-arrow-right"></i>
-        </a>
-    </section>
-
-    <section class="features">
-        <h2 class="section-title">Không Gian Dành Riêng Cho Bạn</h2>
-        <div class="feature-grid">
-            <div class="feature-card">
-                <div class="feature-icon"><i class="fa-solid fa-mug-hot"></i></div>
-                <h3>Tập Trung & Làm Việc</h3>
-                <p>Những giai điệu không lời nhẹ nhàng giúp tăng cường độ tập trung, xua tan căng thẳng khi học tập và làm việc.</p>
-            </div>
-            <div class="feature-card">
-                <div class="feature-icon"><i class="fa-solid fa-moon"></i></div>
-                <h3>Thư Giãn & Dỗ Giấc Ngủ</h3>
-                <p>Âm thanh mưa rơi kết hợp lofi chậm rãi đưa bạn vào giấc ngủ sâu và bình yên sau một ngày dài mệt mỏi.</p>
-            </div>
-            <div class="feature-card">
-                <div class="feature-icon"><i class="fa-solid fa-spa"></i></div>
-                <h3>Kết Nối Nội Tâm</h3>
-                <p>Một góc nhỏ thuộc hệ sinh thái Tâm Vạn Phúc, nơi bạn tìm thấy sự tĩnh lặng và nuôi dưỡng năng lượng tích cực mỗi ngày.</p>
-            </div>
+        <div class="quote-box">
+            "Âm nhạc là tiếng vọng của tâm hồn. Khi lời nói trở nên vô nghĩa, lofi sẽ thay bạn ôm ấp những mệt mỏi thường ngày."
         </div>
-    </section>
 
+        <!-- Action / Affiliate Links -->
+        <div class="links-section">
+            <a href="https://s.shopee.vn/afl_b08327f13ac81560aef9d64707d0592420ac9cda" class="btn-link primary" target="_blank" rel="noopener">
+                <i class="fa-solid fa-headphones-simple"></i> Nghe Trọn Bộ Playlist Lofi Độc Quyền
+            </a>
+            
+            <a href="https://s.shopee.vn/afl_b08327f13ac81560aef9d64707d0592420ac9cda" class="btn-link" target="_blank" rel="noopener">
+                <i class="fa-solid fa-mug-hot"></i> Góc Chill: Sách & Nến Thơm Thư Giãn
+            </a>
+
+            <a href="https://s.shopee.vn/afl_b08327f13ac81560aef9d64707d0592420ac9cda" class="btn-link" target="_blank" rel="noopener">
+                <i class="fa-solid fa-heart"></i> Đồng Hành Cùng Quỹ Tâm Vạn Phúc
+            </a>
+        </div>
+    </div>
+
+    <!-- Footer -->
     <footer>
-        <p>&copy; 2024 Tâm Vạn Phúc. All rights reserved.</p>
-        <p>Thuộc hệ sinh thái <a href="#" class="ecosystem-link">Tâm Vạn Phúc</a> - Đồng hành cùng sự bình an nội tại.</p>
+        <p>&copy; 2024 <span>Tâm Vạn Phúc</span>. All rights reserved. Made with peace & chill.</p>
     </footer>
 
-    <script>
-        const playBtn = document.getElementById('play-btn');
-        const playIcon = document.getElementById('play-icon');
-        const vinyl = document.getElementById('vinyl');
-        const trackTitle = document.getElementById('track-title');
-        const prevBtn = document.getElementById('prev-btn');
-        const nextBtn = document.getElementById('next-btn');
-
-        const playlist = [
-            { title: "Cà Phê Sáng & Mưa Bay", artist: "Tâm Vạn Phúc Lofi Radio" },
-            { title: "Hiên Nhà Nhìn Mưa Rơi", artist: "Tâm Vạn Phúc Chillhop" },
-            { title: "Gác Nhỏ Đêm Buồn", artist: "Tâm Vạn Phúc Study Beats" }
-        ];
-
-        let currentTrack = 0;
-        let isPlaying = false;
-
-        function togglePlay() {
-            isPlaying = !isPlaying;
-            if (isPlaying) {
-                vinyl.classList.add('playing');
-                playIcon.classList.remove('fa-play');
-                playIcon.classList.add('fa-pause');
-            } else {
-                vinyl.classList.remove('playing');
-                playIcon.classList.remove('fa-pause');
-                playIcon.classList.add('fa-play');
-            }
-        }
-
-        function updateTrack() {
-            trackTitle.textContent = playlist[currentTrack].title;
-            if (isPlaying) {
-                vinyl.classList.add('playing');
-            }
-        }
-
-        playBtn.addEventListener('click', togglePlay);
-
-        nextBtn.addEventListener('click', () => {
-            currentTrack = (currentTrack + 1) % playlist.length;
-            updateTrack();
-        });
-
-        prevBtn.addEventListener('click', () => {
-            currentTrack = (currentTrack - 1 + playlist.length) % playlist.length;
-            updateTrack();
-        });
-    </script>
 </body>
 </html>
